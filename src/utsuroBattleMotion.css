@@ -1,0 +1,18 @@
+/* The first-form puppet owns all character motion. No parent float or recoil
+   may move its damage labels or restart its animation clock. */
+.battle-screen--utsuro .battle-target{animation:none!important}
+.battle-screen--utsuro .battle-enemy--hit{animation:none!important}
+/* The frame's drop-shadow is drawn inside each form (WebGL shadow texture / pre-rendered layer), so the
+   moving portrait is no longer re-filtered every frame. Keep the stacking context the filter used to create. */
+.battle-screen--utsuro .battle-enemy{filter:none;isolation:isolate}
+.utsuro-avatar:not([data-ready=true]) .utsuro-avatar-fallback{filter:drop-shadow(0 8px 12px #0008)}
+.utsuro-avatar{position:absolute;inset:0;pointer-events:none}
+.battle-screen--utsuro .utsuro-avatar-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:utsuro-fallback-breathe 5s ease-in-out infinite;transition:opacity .15s}
+.utsuro-avatar[data-ready=true] .utsuro-avatar-fallback{opacity:0;animation-play-state:paused}
+.utsuro-avatar-mesh{position:absolute;left:-16%;top:-16%;width:132%;height:132%;opacity:0;transition:opacity .15s}
+.utsuro-avatar[data-ready=true] .utsuro-avatar-mesh{opacity:1}
+.utsuro-avatar[data-paused=true] .utsuro-avatar-fallback{animation-play-state:paused}
+.utsuro-void-canvas{position:absolute;inset:0;width:100%;height:100%}
+.battle-screen--utsuro .battle-boss-plate{background:linear-gradient(90deg,#100b1c00,#100b1ccc 20%,#100b1ccc 80%,#100b1c00)}
+@keyframes utsuro-fallback-breathe{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.battle-screen--utsuro .utsuro-avatar-fallback{animation:none}.utsuro-avatar-mesh,.utsuro-avatar-fallback{transition:none}}

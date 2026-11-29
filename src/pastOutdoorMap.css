@@ -1,0 +1,268 @@
+/* 現代の会場マップと同じHUD・全面キャンバス。過去の色合いだけを穏やかに残す。 */
+.past-journey { height: 100dvh; position: relative; overflow: hidden; color: #36453c; background: #e5e9db; }
+.past-journey-world { height: 100%; display: flex; flex-direction: column; }
+.past-journey button { cursor: pointer; }
+.past-journey button:disabled { cursor: not-allowed; opacity: .5; }
+.past-journey button:focus-visible { outline: 3px solid #72558b; outline-offset: 4px; }
+.past-journey-header { position: relative; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 20px; border-bottom: 1px solid #b8c3ad; background: #fffef6f2; }
+.past-journey-brand { display: flex; align-items: center; gap: 12px; }
+.past-journey-brand h1 { outline: none; font-family: 'Lora', 'Yu Mincho', serif; font-weight: 700; font-size: 22px; color: #596647; }
+.past-journey-brand > span { font-size: 12px; color: #7b7a69; }
+.past-journey-stats { display: flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: 20px; font-size: 11px; color: #65755e; }
+.past-journey-stats strong { font-size: 19px; padding-left: 5px; }
+.past-journey-stats button { min-height: 37px; border: 1px solid #cbb783; background: white; border-radius: 25px; padding: 6px 12px; font-size: 13px; font-weight: 700; }
+.past-journey-stats button > span { font-size: 11px; }
+.past-journey-switcher { display: flex; justify-content: center; width: 100%; gap: 4px; padding: 4px; border: 1px solid #b6c2ac; border-radius: 24px; background: #e8eee1; }
+.past-journey-switcher button { min-height: 36px; border-radius: 22px; padding: 7px 20px; font-size: 13px; font-weight: 700; color: #626f62; }
+.past-journey-switcher button[aria-pressed='true'] { background: linear-gradient(135deg, #778c64, #899c75); color: white; box-shadow: 0 2px 10px #778c6444; }
+.past-journey-objective { display: flex; align-items: center; gap: 16px; padding: 10px 20px; border-bottom: 1px solid #c9cbb5; background: #f8f5e8; }
+.past-journey-objective > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; min-width: 0; }
+.past-journey-objective > div > span { color: #907547; font-size: 10px; font-weight: 700; }
+.past-journey-objective strong { font-size: 12px; }
+.past-journey-objective button { margin-left: auto; flex-shrink: 0; padding: 7px 13px; background: #ece2bf; border: 1px solid #caba80; border-radius: 10px; font-size: 12px; font-weight: 700; min-height: 36px; }
+.past-journey-departments { font-size: 11px; color: #7e618a; white-space: nowrap; }
+.past-journey-map-area { flex: 1; min-height: 0; position: relative; background: radial-gradient(ellipse at 50% 0%, #f3f3e8, #dbe3d0 75%); }
+.past-journey-viewport { position: absolute; inset: 0 0 65px; display: flex; overflow: auto; overscroll-behavior: contain; padding: 16px; user-select: none; cursor: grab; }
+.past-journey-viewport:active { cursor: grabbing; }
+.past-journey-canvas { position: relative; flex-shrink: 0; margin: auto; container-type: inline-size; border-radius: 16px; background: #f0eada; box-shadow: 0 18px 50px #63714533, 0 0 0 3px #b1bc99; }
+.past-journey-canvas--indoor { background: #f0f0e8; }
+.past-journey-border { position: absolute; inset: 1.5%; border: 2px solid #9b9d8d99; border-radius: 12px; pointer-events: none; }
+.past-journey-map-title { position: absolute; left: 2.5%; top: 3%; padding: .6cqw 1.2cqw; border: 1px solid #53644233; background: #eef0df; border-radius: .4cqw; font-size: 2.8cqw; font-weight: 900; line-height: 1; }
+.past-journey-map-subtitle { position: absolute; right: 3%; top: 3.5%; font-size: 1.5cqw; font-weight: 600; color: #6e7565; }
+.past-journey-canvas--indoor .past-journey-map-title { font-size: 2.4cqw; }
+.past-journey-canvas--indoor .past-journey-map-subtitle { top: 11%; left: 26%; right: auto; }
+.past-journey-base { position: absolute; inset: 0; filter: saturate(.5) sepia(.12); pointer-events: none; }
+.past-journey-empty-booth { position: absolute; border-radius: .5cqw; border: .18cqw solid #aa966b; background: linear-gradient(155deg, #f2e9cb, #e6d6af); box-shadow: 0 .25cqw .5cqw #79653d18; }
+.past-journey-canvas--indoor .past-journey-empty-booth { border-color: #8ca49c; background: linear-gradient(155deg, #ebf3ec, #d6e3de); }
+.past-journey-facility { position: absolute; }
+.past-journey-zone { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: .7cqw; border: .2cqw dashed #9da99f; border-radius: .4cqw; background: #e6eae0; color: #738073; font-size: 1.3cqw; font-weight: 900; }
+.past-journey-zone--closed { border-color: #c3a253; background: repeating-linear-gradient(135deg, #f5edcf, #f5edcf 10px, #e9dfbb 10px, #e9dfbb 20px); color: #635b41; font-size: 1.8cqw; }
+.past-journey-stop { position: absolute; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4cqw; border: .22cqw solid #788b63; border-radius: .5cqw; padding: .5cqw; color: #394e31; background: linear-gradient(160deg, #cedcba, #e5ecd5); box-shadow: 0 .4cqw .7cqw #5c71431c; transition: box-shadow .15s, transform .15s; }
+.past-journey-stop:hover { transform: translateY(-.25cqw); }
+.past-journey-stop strong { font-size: 1.35cqw; font-weight: 900; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.past-journey-stop-icon { font-size: 2cqw; line-height: 1; }
+.past-journey-stop-status { position: absolute; top: -.8cqw; right: -.6cqw; min-width: 1.9cqw; height: 1.9cqw; display: grid; place-items: center; border-radius: 50%; border: .15cqw solid #fffdf3; background: #7e9169; color: white; font-size: 1.1cqw; }
+.past-journey-stop.is-locked { border-color: #ab9364; background: linear-gradient(155deg, #fff1ce, #eddaac); color: #7d6a4b; }
+.past-journey-stop.is-locked .past-journey-stop-status { background: #a69579; }
+.past-journey-stop.is-cleared { border-color: #9d83ae; background: linear-gradient(160deg, #e3dbea, #f1ebf4); color: #735e88; }
+.past-journey-stop.is-cleared .past-journey-stop-status { background: #9680a6; }
+.past-journey-next-marker { position: absolute; left: 50%; bottom: calc(100% + 1.1cqw); transform: translateX(-50%); white-space: nowrap; border-radius: 20px; padding: .35cqw .85cqw; background: #e8c55e; color: #514422; font-size: 1.2cqw; font-weight: 900; box-shadow: 0 2px 10px #a6853033; }
+.past-journey-next-marker::after { content: ''; position: absolute; top: 100%; left: calc(50% - .5cqw); border-left: .5cqw solid transparent; border-right: .5cqw solid transparent; border-top: .65cqw solid #e8c55e; }
+.past-journey-stop--gate { flex-direction: row; }
+.past-journey-stop--gate .past-journey-stop-icon { display: none; }
+.past-journey-stop--gate strong { font-size: 1.55cqw; white-space: nowrap; }
+.past-journey-stop--gate .past-journey-next-marker, .past-journey-stop[data-stop-id='PAST-HQ'] .past-journey-next-marker { left: auto; right: calc(100% + 1.1cqw); top: 50%; bottom: auto; transform: translateY(-50%); }
+.past-journey-stop--gate .past-journey-next-marker::after, .past-journey-stop[data-stop-id='PAST-HQ'] .past-journey-next-marker::after { top: calc(50% - .5cqw); left: 100%; border: .5cqw solid transparent; border-right: 0; border-left: .65cqw solid #e8c55e; }
+.past-journey-stop[data-stop-id='PAST-HQ'] strong { font-size: 1.2cqw; white-space: nowrap; }
+.past-journey-stop[data-stop-id='PAST-ONI'] { background: linear-gradient(150deg, #eee2f1, #cfc4df); border-color: #9681a4; color: #5e486e; gap: .3cqw; }
+.past-journey-stop[data-stop-id='PAST-ONI'] strong { font-size: clamp(8px, 1.1cqw, 14px); line-height: 1.3; }
+.past-council-stairs-icon { width: 3cqw; height: 2.4cqw; fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; }
+.past-map-conversation { position: absolute; inset: 0; z-index: 50; }
+.past-journey-indoor-door { position: absolute; left: 37%; top: 39%; width: 37%; height: 8%; font-size: 1.5cqw; font-weight: 700; border: .18cqw dashed #869575; border-radius: .5cqw; background: #f9faeb; color: #5b7151; }
+.past-journey-zoom { position: absolute; right: 14px; bottom: 10px; display: flex; align-items: center; gap: 5px; padding: 4px; border: 1px solid #b3bda4; border-radius: 16px; background: #fffdf5f5; box-shadow: 0 4px 14px #52634620; }
+.past-journey-zoom button { min-width: 42px; height: 42px; border: 1px solid #bec8b0; border-radius: 50%; font-size: 20px; font-weight: 700; color: #63754f; }
+.past-journey-zoom button:first-child { font-size: 12px; border: 0; border-radius: 8px; }
+.past-journey-zoom output { min-width: 42px; text-align: center; color: #79816b; font-size: 12px; }
+.past-journey-dialog { width: min(480px, calc(100vw - 28px)); max-height: 85dvh; margin: auto; padding: 0; border: 1px solid #b9a6c3; border-radius: 18px; color: #374339; background: linear-gradient(160deg, #fffef8, #f4eff7); box-shadow: 0 20px 80px #293b2544; }
+/* A slightly deeper veil instead of a backdrop blur; the map below holds still while it is up. */
+.past-journey-dialog::backdrop { background: #243b2866; }
+.past-journey-dialog[open] { animation: slide-up .3s ease-out both; }
+.past-journey-dialog[open]::backdrop { animation: past-map-fade-in .3s ease-out both; }
+.past-journey-dialog.is-closing { animation: past-dialog-out .18s ease-in both; }
+.past-journey-dialog.is-closing::backdrop { animation: past-map-fade-in .18s ease-in reverse both; }
+.past-journey-canvas { animation: past-map-fade-in .35s ease-out both; }
+.past-journey-primary, .past-journey-secondary, .past-journey-dialog header button,
+.past-journey-switcher button, .past-journey-objective button, .past-journey-stats button {
+  transition: transform .15s ease, filter .15s ease, background-color .15s ease;
+}
+@media (hover: hover) {
+  .past-journey-primary:hover:not(:disabled), .past-journey-secondary:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+}
+.past-journey-primary:active:not(:disabled), .past-journey-secondary:active:not(:disabled),
+.past-journey-dialog header button:active, .past-journey-switcher button:active:not(:disabled),
+.past-journey-objective button:active, .past-journey-stats button:active:not(:disabled),
+.past-journey-stop:active { transform: scale(.96); }
+@keyframes past-map-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.past-entrance-fade { position: absolute; inset: 0; z-index: 100; background: #142b24; }
+.past-entrance-fade--out { animation: past-map-fade-in .55s ease-in-out both; }
+.past-entrance-fade--in { animation: past-entrance-reveal .55s ease-in-out both; }
+@keyframes past-entrance-reveal { from { opacity: 1; } to { opacity: 0; } }
+@keyframes past-dialog-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(18px); } }
+@media (prefers-reduced-motion: reduce) {
+  .past-entrance-fade { animation-duration: 1ms; }
+  .past-journey-dialog[open], .past-journey-dialog[open]::backdrop, .past-journey-canvas { animation: none; }
+  .past-journey button { transition: none; }
+}
+.past-journey-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 23px; border-bottom: 1px solid #dacfdf; }
+.past-journey-dialog h2 { font-size: 21px; font-weight: 900; }
+.past-journey-dialog header button { width: 40px; height: 40px; flex-shrink: 0; font-size: 27px; color: #7d8478; }
+.past-journey-details { padding: 20px 24px 24px; }
+.past-journey-location { font-size: 11px; color: #897397; }
+.past-journey-details p { margin: 15px 0; font-size: 14px; line-height: 1.85; }
+.past-journey-details .past-journey-lock-reason { padding: 12px; background: #f5ead3; border-radius: 10px; color: #8c6b3b; font-size: 13px; }
+.past-journey-details .past-journey-battle-note { color: #7a658b; font-size: 13px; }
+.past-journey-primary, .past-journey-secondary { width: 100%; min-height: 46px; margin-top: 10px; border-radius: 12px; font-size: 14px; font-weight: 900; }
+.past-journey-primary { background: linear-gradient(135deg, #d2b15b, #edd38b); color: #3f3929; border: 1px solid #d4b368; }
+.past-journey-secondary { border: 1px solid #bac3b1; color: #66745b; }
+.past-journey-stamps { display: grid; gap: 8px; padding: 0; list-style: none; }
+.past-journey-stamps li { display: flex; gap: 12px; align-items: center; padding: 10px 12px; background: #eee6f0; border-radius: 9px; font-size: 13px; }
+.past-journey-stamps small { margin-left: auto; color: #8c7b98; font-size: 11px; }
+.past-journey-save { padding: 8px 20px; background: #f6e5d1; color: #90493a; font-size: 12px; }
+@media (max-width: 767px) {
+  .past-journey-header { padding: 10px 12px; gap: 8px; }
+  .past-journey-brand { gap: 7px; }
+  .past-journey-brand h1 { font-size: 20px; }
+  .past-journey-brand > span { font-size: 10px; }
+  .past-journey-stats { gap: 8px; }
+  .past-journey-stats > span { display: none; }
+  .past-journey-stats button { font-size: 12px; }
+  .past-journey-switcher button { padding: 7px 12px; font-size: 11px; flex: 1; }
+  .past-journey-objective { padding: 9px 12px; gap: 7px; flex-wrap: wrap; }
+  .past-journey-objective > div { flex: 1; display: block; }
+  .past-journey-objective strong { display: block; font-size: 11px; }
+  .past-journey-departments { font-size: 10px; }
+  .past-journey-objective button { font-size: 11px; padding-inline: 10px; }
+  .past-journey-viewport { padding: 12px; }
+  .past-journey-dialog h2 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .past-journey-stop { transition: none; } }
+
+/* 現在の操作先だけを強調し、進行・会場に合わせて誘導を切り替える。 */
+.past-navigation-guide { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 2px solid #ddbb58; background: #fff7d9; animation: past-guide-enter .3s ease-out; }
+.past-navigation-guide > span { font-size: 28px; }
+.past-navigation-guide strong { font-size: 14px; color: #765219; }
+.past-navigation-guide p { margin: 3px 0 0; font-size: 12px; line-height: 1.65; color: #655332; }
+.past-navigation-guide.is-reminder { background: #fff0bc; }
+.past-journey-switcher .past-guide-target { background: #ffedaa; color: #684619; outline: 3px solid #d7a637; outline-offset: 1px; }
+.past-journey-stop.is-next { z-index: 6; outline: 3px solid #e5b540; outline-offset: 3px; animation: past-guide-pulse 1.6s ease-in-out infinite; }
+.past-journey-stop.is-next .past-journey-next-marker { background: #ffe18a; font-size: max(11px, 1.2cqw); }
+.past-journey-stop.is-next .past-journey-next-marker::before { content: '👇 '; }
+@keyframes past-guide-pulse { 50% { box-shadow: 0 0 0 9px #edc35955, 0 0 24px #e8b74266; } }
+@keyframes past-guide-enter { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 767px) {
+  .past-navigation-guide { padding: 8px 12px; gap: 8px; }
+  .past-navigation-guide > span { font-size: 23px; }
+  .past-navigation-guide strong { font-size: 12px; }
+  .past-navigation-guide p { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .past-navigation-guide, .past-journey-switcher .past-guide-target, .past-journey-stop.is-next { animation: none; }
+}
+
+/* The same breathing light as available booths on the present-day map. */
+.past-journey-stop.is-available { border-color: #609568; background: linear-gradient(155deg, #e4f3ce, #cbe9c9); box-shadow: 0 0 12px #76a76855, inset 0 1px 0 #fff9; }
+.past-stop-glow { position: absolute; inset: -1px; border-radius: inherit; color: #75a96c; pointer-events: none; }
+.past-journey-stop.is-available .past-journey-stop-status { background: #538958; }
+@media (prefers-reduced-motion: reduce) {
+  .past-journey-stop .past-stop-glow { animation: none; box-shadow: 0 0 12px 3px #75a96c99; }
+}
+/* The breathing ring cross-fades two fixed glows (opacity only, on the compositor) instead of repainting an animated box-shadow. */
+@media (prefers-reduced-motion: no-preference) {
+  .past-journey .past-stop-glow.pulse-ring { animation: past-glow-dim 2s ease-in-out infinite; box-shadow: none !important; }
+  .past-journey .past-stop-glow.pulse-ring::before, .past-journey .past-stop-glow.pulse-ring::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: inherit; }
+  .past-journey .past-stop-glow.pulse-ring::before { box-shadow: 0 0 8px 2px currentColor; animation-name: past-glow-near; }
+  .past-journey .past-stop-glow.pulse-ring::after { box-shadow: 0 0 20px 8px currentColor; opacity: 0; animation-name: past-glow-far; }
+}
+@keyframes past-glow-dim { 50% { opacity: .85; } }
+@keyframes past-glow-near { 50% { opacity: 0; } }
+@keyframes past-glow-far { 50% { opacity: 1; } }
+/* Under a veil, a conversation or a full-screen scene the endless loops pause and later resume where they stopped.
+   They keep running while a cleared smoke or a won battle dissolves to reveal the map. */
+.past-journey:not(:has(.purify-dialog[data-returning='true'], .battle-screen[data-returning-to-map='true'])) .past-journey-world[data-covered] :is(.pulse-ring, .past-smoke-plume i, .past-smoke-pool-symbol, .past-smoke-path path, .past-time-hole-body *, .past-tutorial-target) { animation-play-state: paused; }
+
+/* 部門の初回クリア数に応じて、両会場を紫黒い侵食が覆う。 */
+.past-journey {
+  --corruption-opacity: 0;
+  --corruption-surround: transparent;
+  --corruption-brightness: 1;
+  --corruption-saturation: 1;
+}
+.past-journey[data-corruption='1'] {
+  --corruption-opacity: .38;
+  --corruption-surround: #30223b70;
+  --corruption-brightness: .88;
+  --corruption-saturation: .8;
+}
+.past-journey[data-corruption='2'] {
+  --corruption-opacity: .68;
+  --corruption-surround: #170d29bd;
+  --corruption-brightness: .72;
+  --corruption-saturation: .6;
+}
+.past-journey[data-corruption='3'] {
+  --corruption-opacity: .92;
+  --corruption-surround: #090611ed;
+  --corruption-brightness: .52;
+  --corruption-saturation: .38;
+}
+.past-journey-map-area::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--corruption-surround);
+  pointer-events: none;
+  transition: background-color 1.8s ease;
+}
+.past-journey-canvas { isolation: isolate; }
+.past-journey-base {
+  filter: saturate(calc(.5 * var(--corruption-saturation))) sepia(.12) brightness(var(--corruption-brightness));
+  transition: filter 1.8s ease;
+}
+.past-journey-corruption {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--corruption-opacity);
+  background:
+    radial-gradient(ellipse at 2% 18%, #10071ff2 0%, #44224ab3 18%, transparent 48%),
+    radial-gradient(ellipse at 98% 76%, #0b071cf5 0%, #382048c9 22%, transparent 52%),
+    radial-gradient(ellipse at 25% 105%, #291033ed 0%, transparent 48%),
+    radial-gradient(ellipse at 72% -10%, #241537e6 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 45%, #1a102452 10%, #080511e6 100%);
+  box-shadow: inset 0 0 9cqw 3cqw #0c071b;
+  transition: opacity 1.8s ease;
+}
+/* 操作先は侵食の手前に残し、暗闇の中でも進行できるようにする。 */
+.past-journey-indoor-door { z-index: 5; }
+.past-journey[data-corruption]:not([data-corruption='0']) .past-journey-stop,
+.past-journey[data-corruption]:not([data-corruption='0']) .past-journey-indoor-door {
+  color: #eee5f7;
+  border-color: #b09acb;
+  background: linear-gradient(155deg, #453350, #251e38);
+  box-shadow: 0 0 15px #b08acf40, inset 0 1px 0 #e5d2ff26;
+}
+.past-journey[data-corruption]:not([data-corruption='0']) .past-stop-glow { color: #c1a0df; }
+.past-journey[data-corruption]:not([data-corruption='0']) .past-journey-stop.is-available .past-journey-stop-status { background: #73558f; }
+/* 未クリアの部門は淡い藤色で照らし、クリア済みの暗いブースと区別する。 */
+.past-journey[data-corruption]:not([data-corruption='0']) .past-journey-stop.is-available:is([data-stop-id='PAST-INTERNAL'], [data-stop-id='PAST-EXTERNAL'], [data-stop-id='PAST-PUBLICITY']) {
+  color: #38294d;
+  border-color: #f1deff;
+  background: linear-gradient(155deg, #f0e5fa, #c9b2e0);
+  box-shadow: 0 0 14px 3px #d5b5f299, 0 0 30px 8px #b58ad645, inset 0 1px 0 #fff;
+}
+.past-journey[data-corruption]:not([data-corruption='0']) .past-journey-stop.is-available:is([data-stop-id='PAST-INTERNAL'], [data-stop-id='PAST-EXTERNAL'], [data-stop-id='PAST-PUBLICITY']) .past-stop-glow {
+  color: #ecd2ff;
+  box-shadow: 0 0 12px 3px #d5b5f280;
+}
+/* 解放済み・未クリアの龍だけは、侵食の中で金色の道しるべになる。 */
+.past-journey[data-corruption] .past-journey-stop[data-stop-id='PAST-DRAGON'].is-available {
+  color: #493014;
+  border-color: #fff1b0;
+  background: linear-gradient(155deg, #fffbea, #ffe6a0 55%, #efbd58);
+  box-shadow: 0 0 18px 5px #ffe6a0b3, 0 0 55px 18px #e9b64f66, inset 0 1px 0 #fff;
+}
+.past-journey[data-corruption] .past-journey-stop[data-stop-id='PAST-DRAGON'].is-available .past-stop-glow {
+  color: #ffe6a0;
+  box-shadow: 0 0 18px 5px #ffe6a099;
+}
+.past-journey[data-corruption] .past-journey-stop[data-stop-id='PAST-DRAGON'].is-available .past-journey-stop-status {
+  color: #493014;
+  border-color: #fff8d7;
+  background: #ffe6a0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .past-journey-map-area::before, .past-journey-base, .past-journey-corruption { transition: none; }
+}
+.past-dragon-gate-target { position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%); white-space:nowrap; padding:4px 9px; border:1px solid #e1c777; border-radius:6px; background:#342b23; color:#fff0b4; font-size:12px; font-weight:900; box-shadow:0 3px 10px #0005; }

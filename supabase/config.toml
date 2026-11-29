@@ -1,0 +1,3 @@
+[functions.toryusai-save-code]
+# handler.ts verifies the supplied publishable key before any database access.
+verify_jwt = false

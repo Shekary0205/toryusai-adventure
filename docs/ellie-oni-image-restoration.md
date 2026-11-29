@@ -1,0 +1,18 @@
+# エリーちゃん・学友会の鬼の画像補修
+
+- Tool: built-in image_gen (transparent image edits, one call per character)
+- Ellie original: `src/assets/ellie.png` (350 × 454, preserved)
+- Ellie result: `src/assets/ellie-hd.png` (1101 × 1428, alpha transparency)
+- Oni original: `src/assets/gakuyukai-oni.png` (416 × 286, preserved)
+- Oni result: `src/assets/gakuyukai-oni-hd.png` (1506 × 1044, alpha transparency)
+- Used by: `src/App.tsx` through the existing `ellieImg` and `oniImg` imports, covering dialogue portraits, battle encounters, and Ellie's companion displays.
+- AI restorations, not recovered originals: minor differences in linework, patterns and lettering are possible.
+- Validation: visually inspected both generated illustrations, confirmed dimensions and alpha transparency, and passed `npm run build`.
+
+## Ellie final prompt
+
+Use case: precise-object-edit. Input image is the EDIT TARGET: Ellie-chan, the existing KPAL mascot game sprite. Restore this exact low-resolution hand-drawn illustration as a crisp high-resolution transparent PNG, approximately 1024x1328 pixels. Change only image quality: smooth jagged edges and remove compression artifacts, stray pixels and dirty cutout fringes. Preserve the original character identity, proportions, full-body pose, exact framing, asymmetrical pink frilled-lizard head, smiling open coral-pink mouth, visible oval eye and eyelashes, two green leaves on the thin sprout stem on top, white floral patterns across the pink frill and body, cream upper chest, necklace chain, brown wooden sign hanging on chest, long thin arms and fingers, long legs, feet, curved pink tail and soft hand-colored pink shading. Preserve the lettering on the sign: yellow uppercase 'KPAL', partly obscured by the arm in the same position as the source. Preserve all original placements and shapes; keep the gentle hand-drawn style and black outlines without thickening or redesigning. Entire original silhouette including sprout, fingers, feet and tail tip visible with modest transparent margins matching the original. No background, no drop shadow, no glow, no white halo, no added objects, no new text. True transparent alpha in all empty space; white flower designs and pale areas on the character remain opaque.
+
+## Oni final prompt
+
+Use case: precise-object-edit. Input image is the EDIT TARGET: the existing Gakuyukai oni mascot graphic. Restore this exact low-resolution black-and-white emblem as a crisp high-resolution PNG with transparent background, approximately 1456x1008 pixels. Preserve the original wide aspect ratio, composition, margins, every major contour and relative placement. Change ONLY raster quality: smooth jagged edges and remove compression blur and stray cutout pixels. The graphic is a stylized frontal oni demon face: two white pointed horns with black outlines, scalloped hairline, three forehead crease marks, lowered solid black eyes, broad hooked nose, stylized mouth with the same row of triangular teeth and black cheek/mouth shapes, outlined ears with hoop earrings, circular white ring surrounding the head, and the same two asymmetric white spiral smoke/cloud curls at lower left and upper right. Keep exactly the same facial expression, distinctive shapes, pure opaque white face and horns, opaque black details, and bold flat monochrome graphic style. Do not add shading, colors, texture, new facial features, words, or extra horns. Do not redesign or make it realistic. ALL white regions of the emblem remain opaque white and all original black linework remains black. Only the outer background and originally empty gaps are transparent. No glow, no shadow, no white fringe outside the silhouette. Entire emblem visible, preserve original cropping and framing.

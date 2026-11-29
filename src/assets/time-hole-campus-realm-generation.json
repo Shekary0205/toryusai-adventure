@@ -1,0 +1,28 @@
+{
+  "generator": "Built-in image_gen",
+  "asset": "src/assets/time-hole-campus-realm.png",
+  "editSource": "src/assets/time-hole-realm.png",
+  "references": [
+    {
+      "kind": "user-provided",
+      "description": "高崎健康福祉大学の白い校舎と緑の窓、植栽の写真"
+    },
+    {
+      "kind": "official",
+      "description": "1号館",
+      "url": "https://www.takasaki-u.ac.jp/assets/images/guide/guide-facility-img01.webp"
+    },
+    {
+      "kind": "official",
+      "description": "2号館",
+      "url": "https://www.takasaki-u.ac.jp/assets/images/guide/guide-facility-img02.webp"
+    },
+    {
+      "kind": "official",
+      "description": "10号館",
+      "url": "https://www.takasaki-u.ac.jp/assets/images/guide/guide-facility-img09.webp"
+    }
+  ],
+  "referencePage": "https://www.takasaki-u.ac.jp/guide/facility.html",
+  "prompt": "Edit the FIRST image, the existing fantastical time-hole landscape, using the other four images ONLY as university architecture references.\n\nKeep the existing background's exceptional painterly game-art quality, deep indigo and lavender cloud banks, cyan and warm gold light, horizontal rivers of time, floating rock islands, distant circular clock motifs, sense of infinite depth, and wide horizontal scrolling composition. Keep its original 3:2 landscape aspect ratio. The result must be a cohesive richly detailed painted environment, not a photographic collage.\n\nThe requested change: completely replace EVERY castle, pagoda, traditional Japanese roof, medieval tower and fantasy palace with a large number of recognizable modern Japanese UNIVERSITY CAMPUS BUILDINGS inspired by Takasaki University of Health and Welfare (Kendai).\nReference images 2 and 3 show the primary identity: a six-story flat-roof white rectangular academic building, strong white grid facade, regular wide GREEN / TEAL GLASS window bands, pale concrete side walls. Reinterpret this distinctive structure faithfully in the painting.\nReference image 4 shows a low two-story ELLIPTICAL glass student/library building, pale vertical mullions, green glass, a flat roof, brick courtyard.\nReference image 5 shows a modern warm terracotta academic block with rectilinear wings and a central SQUARE CLOCK TOWER with a FLAT CAP, narrow rectangular windows. Keep this unmistakably a modern university building, not a castle or church.\n\nCreate an entire campus scattered through the time hole: roughly 18 to 24 campus blocks at different depths, spread throughout the upper and lower thirds and both LEFT and RIGHT edges. At least five prominent medium/large white grid-and-green-window university buildings with clearly legible architecture; a few low rounded glass halls; two modern terracotta clock-tower blocks; additional smaller academic wings in the distance. Some are fragments of campus on floating stone islands with trees, red hedges, paths and brick plazas. Introduce small university-festival details: white pop-up stall tents, tiny cheerful pennant strings, warm lights in courtyards, as tasteful secondary details. A joyful university festival lost in time, not an office city.\nPreserve a broad dark open horizontal flight lane around the middle of the image so a side-scrolling shooting game remains readable. Distribute campus architecture across the entire width so narrow portrait crops ALSO clearly show university buildings. Campus buildings should be visible and substantial, not indistinct silhouettes. Keep the mystical luminous atmosphere rather than turning the scene into daylight.\nNo pointed roofs, no pagodas, no castles remaining, no characters, no dragon, no enemies, no weapons, no UI, no captions, no readable words or signs, no watermark. Beautiful polished premium fantasy game background with the university architecture integrated naturally into the existing composition."
+}

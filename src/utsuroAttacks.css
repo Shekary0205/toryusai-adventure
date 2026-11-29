@@ -1,0 +1,77 @@
+.utsuro-attack-cinematic {
+  position: absolute; inset: 0; z-index: 32; overflow: hidden; pointer-events: none;
+  --attack-opacity: 0; --attack-progress: 0;
+  color: var(--attack-light); opacity: var(--attack-opacity); isolation: isolate;
+}
+.utsuro-attack-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #080510ef, #100b21a6 24%, #09061224 48%, #0906128c 68%, #09061219);
+  box-shadow: inset 0 0 100px #09041199;
+}
+.utsuro-attack-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.utsuro-attack-heading {
+  position: absolute; top: max(64px, 9%); left: 50%; translate: -50% 0;
+  width: min(88%, 590px); text-align: center;
+  /* Was filter: drop-shadow(0 2px 8px #080510); as a text shadow it no longer re-filters the
+     heading each frame while the progress rule below grows. */
+  text-shadow: 0 2px 8px #080510;
+}
+.utsuro-attack-eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 10px; letter-spacing: .2em; color: var(--attack-color); }
+.utsuro-attack-eyebrow i { flex: 1; max-width: 68px; height: 1px; background: linear-gradient(90deg, transparent, var(--attack-color)); opacity: .5; }
+.utsuro-attack-eyebrow i:last-child { rotate: 180deg; }
+.utsuro-attack-eyebrow span { font: 9px Georgia, serif; letter-spacing: .16em; color: #dfd0bf; }
+.utsuro-attack-name { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+.utsuro-attack-name > span { font: 28px Georgia, serif; color: var(--attack-color); text-shadow: 0 0 20px var(--attack-color), 0 2px 8px #080510; }
+.utsuro-attack-name strong { font-family: 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-size: clamp(28px, 4.7vw, 54px); font-weight: 600; letter-spacing: .16em; text-shadow: 0 0 28px var(--attack-color), 0 4px 10px #000, 0 2px 8px #080510; }
+.utsuro-attack-heading p { margin: 9px 0 12px; font-size: clamp(10px, 1.5vw, 12px); letter-spacing: .12em; color: #e0d7e9; }
+.utsuro-attack-rule { width: min(65%, 270px); height: 1px; margin: auto; background: #d9c9ee25; }
+.utsuro-attack-rule i { display: block; width: 100%; height: 100%; transform: scaleX(var(--attack-progress)); transform-origin: left; background: var(--attack-light); box-shadow: 0 0 8px var(--attack-color); }
+.utsuro-attack-target { display: block; margin-top: 10px; font-size: 10px; letter-spacing: .12em; color: #d7c9e1; }
+.utsuro-attack-target b { margin: 0 10px; font-weight: 400; color: var(--attack-color); }
+.utsuro-attack-result {
+  position: absolute; top: 65%; left: 50%; translate: -50% -50%; width: min(90%, 560px);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 12px; text-align: center;
+  background: linear-gradient(90deg, transparent, #0b081cef 20%, #0b081cef 80%, transparent);
+  border-block: 1px solid color-mix(in srgb, var(--attack-color) 35%, transparent);
+}
+.utsuro-attack-result strong { font-size: clamp(16px, 2.6vw, 23px); letter-spacing: .16em; font-weight: 700; }
+.utsuro-attack-result span { font-size: 11px; color: #d1c6de; }
+.utsuro-attack-cinematic[data-guarded=true] .utsuro-attack-result strong { color: #b4f7d7; }
+.utsuro-attack-cinematic[data-stage=impact] .utsuro-attack-shade { background: linear-gradient(180deg, #080510ed, #100b2166 25%, transparent 70%); }
+.utsuro-attack-signatures { position: absolute; top: 74%; left: 50%; translate: -50% 0; display: flex; gap: 18px; color: #a29ab866; font: 17px Georgia, serif; }
+.utsuro-attack-signatures span[data-current=true] { color: var(--attack-light); text-shadow: 0 0 15px var(--attack-color); }
+.battle-screen--utsuro[data-utsuro-attacking=true] .battle-question-panel,
+.battle-screen--utsuro[data-utsuro-attacking=true] .battle-boss-plate,
+.battle-screen--utsuro[data-utsuro-attacking=true] .utsuro-battle-whisper { visibility: hidden; }
+/* Give the caster the full stage while the player cannot answer. Keep the party
+   cards in place so the attack's destination and the HP loss remain readable. */
+@media (min-height: 621px), (max-width: 699px) {
+  .battle-screen--utsuro[data-utsuro-attacking=true] .battle-question-panel { height: 0; min-height: 0; padding: 0; border: 0; overflow: hidden; }
+}
+.battle-screen--utsuro .utsuro-party-damage {
+  position: absolute; z-index: 36; top: -18px; left: 50%; translate: -50% 0;
+  font-size: clamp(22px, 4vw, 32px); font-weight: 900; color: #ffe3ed;
+  text-shadow: 0 2px 2px #4a1429, 0 0 14px #c04b9c; pointer-events: none;
+  animation: utsuro-damage-rise .8s ease-out both;
+}
+@keyframes utsuro-damage-rise { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 22% { opacity: 1; transform: translateY(-5px) scale(1.15); } 40%, 100% { opacity: 1; transform: translateY(-8px) scale(1); } }
+@media (max-height: 700px) and (max-width: 600px) {
+  .utsuro-attack-heading { top: 56px; }
+  .utsuro-attack-name strong { font-size: 28px; }
+  .utsuro-attack-name { margin-top: 6px; }
+  .utsuro-attack-heading p { margin-block: 6px; }
+  .utsuro-attack-result { top: 60%; padding-block: 10px; }
+  .utsuro-attack-signatures { top: 70%; }
+}
+@media (min-width: 700px) and (max-height: 620px) {
+  .utsuro-attack-heading { left: 23%; top: 58px; width: 42%; }
+  .utsuro-attack-name strong { font-size: 27px; }
+  .utsuro-attack-heading p { font-size: 10px; }
+  .utsuro-attack-result { left: 73%; top: 46%; width: 48%; }
+  .utsuro-attack-signatures { left: 73%; top: 64%; }
+  .utsuro-attack-shade { background: linear-gradient(180deg, #080510e6, #0b071c45 55%, #09061222); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battle-screen--utsuro .utsuro-party-damage { animation: none; }
+}

@@ -1,0 +1,9 @@
+.battle-timing-zone { position: absolute; top: 0; bottom: 0; }
+.battle-timing-zone[data-timing-zone='good'] { background: #4ade801a; border-inline: 2px dashed #4ade8080; }
+.battle-timing-zone[data-timing-zone='perfect'] { background: #f5b30126; border-inline: 2px dashed #f5b301; }
+.battle-timing-zone > span { position: absolute; inset: 0; display: grid; place-items: center; color: #f5b301; font-size: 9px; font-weight: 900; letter-spacing: .05em; }
+.battle-timing-zone--edge { animation: timing-edge-arrive 550ms ease-out both; }
+
+@keyframes timing-edge-arrive { from { opacity: .2; filter: brightness(2); } to { opacity: 1; filter: none; } }
+@media (max-width: 360px) { .battle-timing-zone > span { font-size: 7px; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) { .battle-timing-zone--edge { animation: none !important; } }

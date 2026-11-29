@@ -1,0 +1,149 @@
+.party-dialog { margin: auto; padding: 0; width: min(860px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); border: 1px solid #b9a1cb; border-radius: 24px; background: #faf8f0; color: #353d33; box-shadow: 0 24px 100px #171d3155; }
+.party-dialog::backdrop { background: #172620b8; }
+.party-dialog button { cursor: pointer; }
+.party-dialog button:disabled { cursor: default; }
+.party-dialog button:focus-visible { outline: 3px solid #785096; outline-offset: 3px; }
+.party-sheet { display: flex; flex-direction: column; max-height: calc(100dvh - 34px); }
+.party-heading { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; padding: 20px 28px 16px; border-bottom: 1px solid #e0d9cd; background: linear-gradient(110deg, #f5f0e0, #eee7f4); }
+.party-eyebrow { display: block; color: #80658f; font-size: 10px; font-weight: 900; letter-spacing: .17em; margin-bottom: 4px; }
+.party-heading h2 { font-family: 'Lora', 'Yu Mincho', serif; font-size: 26px; font-weight: 900; outline: none; }
+.party-close { width: 44px; height: 44px; font-size: 28px; border-radius: 50%; background: #fff8; color: #766777; }
+.party-content { padding: 18px 28px 10px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b8a7c4 transparent; }
+.party-content::-webkit-scrollbar { display: block; width: 5px; }
+.party-content::-webkit-scrollbar-thumb { background: #b8a7c4; border-radius: 5px; }
+.party-coach { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid #d8c994; border-radius: 14px; background: #fff5d9; margin-bottom: 18px; }
+.party-coach > img { width: 58px; height: 76px; object-fit: contain; flex-shrink: 0; }
+.party-coach h3 { font-size: 15px; font-weight: 900; color: #675035; margin: 5px 0; }
+.party-coach p { font-size: 12px; line-height: 1.8; color: #74684c; }
+.party-jump { min-height: 32px; margin-top: 4px; font-size: 11px; font-weight: 800; color: #7d602b; text-decoration: underline; text-underline-offset: 3px; }
+.party-steps { display: flex; flex-wrap: wrap; gap: 5px 12px; color: #a1967c; font-size: 10px; font-weight: 800; }
+.party-steps .is-current { color: #825520; }
+.party-steps .is-done { color: #558260; }
+.party-coach--done { background: #edf5e8; border-color: #bed0b1; }
+.party-section-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 14px 0 9px; }
+.party-section-title h3 { font-size: 14px; font-weight: 900; }
+.party-section-title h3 span { margin-left: 7px; font-size: 12px; color: #897395; }
+.party-section-title p { font-size: 10px; color: #868875; }
+.party-active-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.party-member { position: relative; min-width: 0; display: flex; flex-direction: column; align-items: center; border: 1px solid #dbd8cc; border-radius: 16px; overflow: hidden; padding: 10px 10px 0; background: radial-gradient(ellipse at 50% 35%, #efeee6, #fffef9 70%); color: #3b4438; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.party-member:not(:disabled):hover { border-color: var(--member-color); box-shadow: 0 4px 15px #4c463a18; transform: translateY(-2px); }
+.past-journey .party-member:disabled { opacity: 1; }
+.party-member-top { align-self: stretch; display: flex; align-items: center; justify-content: space-between; color: var(--member-color); font-size: 12px; font-weight: 900; }
+.party-member-top small { font-size: 10px; background: #f0ebe5; border-radius: 5px; padding: 3px 7px; }
+.party-member > img { height: 100px; width: 100%; object-fit: contain; margin: 4px 0; filter: drop-shadow(0 5px 5px #463a291c); }
+.party-member > strong { font-size: 13px; font-weight: 900; text-align: center; }
+.party-member-stats { display: flex; justify-content: center; gap: 15px; margin: 8px 0; font-size: 10px; color: #87816e; }
+.party-member-stats b { color: #514c40; font-size: 14px; }
+.party-member-special { display: grid; gap: 3px; width: 100%; text-align: center; padding: 9px 2px; border-top: 1px solid #e9e3d6; font-size: 10px; line-height: 1.5; color: #77725e; }
+.party-member-special b { color: var(--member-color); font-weight: 800; }
+.party-member-special-flavor { color: #75677a; }
+.party-member-action { width: calc(100% + 20px); padding: 7px 2px; margin-top: auto; text-align: center; background: #eeeee3; color: #787967; font-size: 10px; font-weight: 800; }
+.party-member.is-selected { border-color: #9472aa; box-shadow: 0 0 0 2px #9472aa; }
+.party-member.is-selected .party-member-action { background: #e9dff1; color: #76568e; }
+.party-member.is-target { border: 2px solid #bd9950; padding: 9px 9px 0; }
+.party-member.is-target .party-member-action { background: #f5e2a4; color: #735627; }
+.party-reserve-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.party-member--reserve { display: grid; grid-template-columns: 75px minmax(0, 1fr); padding-top: 10px; text-align: left; }
+.party-member--reserve .party-member-top { grid-column: 1/-1; }
+.party-member--reserve > img { grid-column: 1; grid-row: 2/5; height: 85px; }
+.party-member--reserve > strong { text-align: left; }
+.party-member--reserve .party-member-stats { justify-content: flex-start; gap: 12px; margin: 3px 0; }
+.party-member--reserve .party-member-special { padding: 4px 0 7px; text-align: left; border: 0; }
+.party-member--reserve .party-member-action { grid-column: 1/-1; margin-left: -10px; background: #eae3ef; color: #75548b; }
+.party-announcement { min-height: 2.8em; font-size: 11px; line-height: 1.65; color: #7a725d; margin-top: 12px; }
+.party-next-note { padding: 18px 12px; margin-top: 20px; font-size: 13px; line-height: 1.8; text-align: center; color: #607055; background: #edf1e5; border-radius: 12px; }
+.party-footer { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 14px 28px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid #e0d9cd; background: #fffdf7; }
+.party-footer-note { margin-right: auto; font-size: 11px; color: #897d68; }
+.party-footer-note button { min-height: 44px; text-decoration: underline; color: #79618b; }
+.party-confirm, .party-cancel { min-height: 46px; padding: 10px 22px; border-radius: 11px; font-size: 13px; font-weight: 900; }
+.party-confirm { background: linear-gradient(110deg, #d9b558, #f1d887); color: #4c4025; border: 1px solid #c5a653; box-shadow: 0 3px 10px #b69a4220; }
+.party-confirm:disabled { background: #eae7df; border-color: #ded8cb; color: #9c978a; box-shadow: none; }
+.party-cancel { color: #777869; border: 1px solid #d8d5c8; }
+.past-journey-header.is-party-tutorial { z-index: 60; }
+.party-tutorial-curtain { position: absolute; inset: 0; z-index: 50; background: #192b2859; }
+.party-map-button, .past-journey-stats .party-map-button { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; min-height: 42px; background: #f1e9f8; border: 1px solid #b7a0cc; color: #74528d; }
+.past-journey-stats .party-map-button.is-new { outline: 3px solid #e9c258; outline-offset: 3px; background: #fff3c8; color: #785623; }
+.party-map-guide { width: 100%; border: 1px solid #d7c58a; border-radius: 12px; padding: 12px 16px; background: #fff7de; }
+.party-map-guide strong { color: #705329; font-size: 15px; }
+.party-map-guide p { font-size: 12px; line-height: 1.8; color: #7d7156; margin-top: 4px; }
+/* Follow the next actionable control, including each formation tutorial step. */
+.past-journey .past-tutorial-target, .party-dialog .past-tutorial-target {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid #e4ab22;
+  outline-offset: 2px;
+  animation: past-tutorial-pulse 1.4s ease-in-out infinite;
+}
+/* The rest and peak glows are drawn once on pseudo-elements and cross-faded, so the pulse runs on transform and opacity alone.
+   The old box-shadow and brightness keyframes repainted the whole card, image shadow included, every frame.
+   The peak layer also carries a pale wash under the content, standing in for the old brightness(1.12) flash.
+   Each layer's border box matches the target's, so the rings start outside its border and the wash stays inside it. */
+@media (prefers-reduced-motion: no-preference) {
+  .past-journey .past-tutorial-target, .party-dialog .past-tutorial-target { box-shadow: none !important; }
+  .past-journey .past-tutorial-target::before, .party-dialog .past-tutorial-target::before,
+  .past-journey .past-tutorial-target::after, .party-dialog .past-tutorial-target::after { content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; pointer-events: none; animation: inherit; }
+  .past-journey .past-tutorial-target::before, .party-dialog .past-tutorial-target::before { box-shadow: 0 0 0 2px #f6c84766, 0 0 10px #edb52c55; animation-name: past-tutorial-rest; }
+  .past-journey .past-tutorial-target::after, .party-dialog .past-tutorial-target::after { border: 1px solid transparent; background: rgba(255, 253, 240, .3) padding-box; box-shadow: 0 0 0 6px #f6c84744, 0 0 26px #edb52cbb, inset 0 0 18px #ffe29366; opacity: 0; animation-name: past-tutorial-peak; }
+  .party-dialog .party-member.is-target.past-tutorial-target::before, .party-dialog .party-member.is-target.past-tutorial-target::after { inset: -2px; border-width: 2px; }
+  /* A warmer wash keeps the gold confirm button saturated as it brightens, as the filter did. */
+  .party-dialog .party-confirm.past-tutorial-target::after { background-color: rgba(255, 248, 125, .3); }
+  /* The card clips its action strip; with the glow outside it, the strip takes the card's inner corner radius instead. */
+  .party-dialog .party-member.past-tutorial-target { overflow: visible; }
+  .party-dialog .party-member.past-tutorial-target .party-member-action { border-radius: 0 0 15px 15px; }
+  /* Without the clip, the strip spans exactly the padding box (the 2px gold border leaves 18px of padding, not 20px). */
+  .party-dialog .party-member.is-target.past-tutorial-target .party-member-action { width: calc(100% + 18px); border-radius: 0 0 14px 14px; }
+}
+@keyframes past-tutorial-pulse { 50% { transform: scale(1.025); } }
+@keyframes past-tutorial-rest { 50% { opacity: 0; } }
+@keyframes past-tutorial-peak { 50% { opacity: 1; } }
+@media (max-width: 600px) {
+  .party-dialog { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); border-radius: 18px; }
+  .party-sheet { max-height: calc(100dvh - 18px); }
+  .party-heading { padding: 14px 16px 12px; }
+  .party-heading h2 { font-size: 22px; }
+  .party-content { padding: 12px; }
+  .party-coach { padding: 10px; gap: 8px; margin-bottom: 12px; }
+  .party-coach > img { width: 40px; height: 60px; }
+  .party-coach h3 { font-size: 13px; }
+  .party-coach p { font-size: 11px; }
+  .party-steps { gap: 5px; font-size: 9px; }
+  .party-active-grid { gap: 6px; }
+  .party-member { padding: 7px 5px 0; border-radius: 11px; }
+  .party-member.is-target { padding: 6px 4px 0; }
+  .party-dialog .party-member.past-tutorial-target .party-member-action { border-radius: 0 0 10px 10px; }
+  .party-dialog .party-member.is-target.past-tutorial-target .party-member-action { width: calc(100% + 8px); border-radius: 0 0 9px 9px; }
+  .party-member > img { height: 73px; }
+  .party-member > strong { font-size: 10px; }
+  .party-member-stats { gap: 6px; font-size: 9px; }
+  .party-member-stats b { font-size: 12px; }
+  .party-member-special { font-size: 9px; padding: 7px 0; min-height: 47px; }
+  .party-member-action { font-size: 9px; width: calc(100% + 10px); }
+  .party-reserve-grid { grid-template-columns: 1fr; }
+  .party-member--reserve { grid-template-columns: 70px 1fr; }
+  .party-member--reserve > strong { font-size: 13px; }
+  .party-member--reserve > img { height: 76px; }
+  .party-member--reserve .party-member-special { min-height: auto; font-size: 10px; }
+  .party-member--reserve .party-member-action { margin-left: -5px; }
+  .party-footer { flex-wrap: wrap; gap: 8px; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); }
+  .party-footer-note { width: 100%; }
+  .party-footer-note button { min-height: 32px; }
+  .party-confirm, .party-cancel { flex: 1; padding: 10px 12px; font-size: 12px; }
+  .party-map-guide { padding: 10px 12px; }
+  .past-journey-stats:has(.party-map-button) { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+}
+@media (max-height: 520px) {
+  .party-heading { padding: 8px 16px; }
+  .party-heading h2 { font-size: 20px; }
+  .party-eyebrow { display: none; }
+  .party-content { padding: 10px 16px; }
+  .party-coach { padding: 8px 12px; margin-bottom: 10px; }
+  .party-coach > img { width: 34px; height: 44px; }
+  .party-coach h3 { margin: 3px 0; font-size: 13px; }
+  .party-coach p { font-size: 11px; }
+  .party-member > img { height: 60px; }
+  .party-footer { padding: 8px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .past-journey .past-tutorial-target, .party-dialog .past-tutorial-target { animation: none; box-shadow: 0 0 0 3px #f6c84766, 0 0 14px #edb52c66; }
+  .party-member { transition: none; }
+}

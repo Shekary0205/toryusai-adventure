@@ -1,0 +1,145 @@
+.magic-memory-overture { position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate; }
+.magic-memory-rays { position: absolute; width: 190%; aspect-ratio: 1; left: -45%; top: -45%; background: repeating-conic-gradient(from 15deg, transparent 0deg 17deg, #e9d7a315 18deg 24deg, transparent 25deg 40deg); mask-image: radial-gradient(circle, #000, transparent 67%); animation: magic-memory-revolve 22s linear infinite; z-index: -1; }
+.magic-memory-ring { position: absolute; width: 67%; aspect-ratio: 1; left: 50%; top: 32%; translate: -50% -50%; border: 1px solid #f8dfa877; border-radius: 50%; outline: 1px dashed #e9d7b944; outline-offset: -13px; box-shadow: 0 0 50px #dfb97622; animation: magic-memory-circle 3500ms ease-out both; }
+.magic-memory-ring-outer { width: 86%; animation-delay: 300ms; border-color: #ba95c94d; outline-offset: 12px; }
+.magic-memory-book { position: absolute; width: clamp(105px, 23vw, 158px); height: 48%; max-height: 210px; left: 50%; top: 5%; translate: -50% 0; perspective: 800px; z-index: 2; animation: magic-book-arrive 2200ms cubic-bezier(.18, 1, .3, 1) both; }
+.magic-memory-cover { position: absolute; inset: 0; border: 2px solid #e9cf99; border-left: 8px solid #806441; border-radius: 3px 7px 7px 3px; outline: 1px solid #9c7b5355; outline-offset: -13px; background: radial-gradient(ellipse at 40% 40%, #fff0c9, #baa783); color: #614457; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 55px #f5d9a355, 10px 15px 20px #08051799; transform-origin: left center; animation: magic-book-open 3.5s ease both; }
+.magic-memory-cover small { font-family: serif; font-size: 21px; letter-spacing: .22em; }
+.magic-memory-cover strong { font-family: serif; font-size: clamp(24px, 5vw, 36px); letter-spacing: .15em; white-space: nowrap; }
+.magic-memory-cover span { border-top: 1px solid #987b5988; padding-top: 7px; font-size: 10px; }
+.magic-memory-cover i { color: #9c7741; font-style: normal; font-size: 23px; }
+.magic-memory-page { position: absolute; inset: 3px -5px 2px 7px; background: repeating-linear-gradient(#f7eacc 0 3px, #cbb890 4px 5px); border-radius: 3px; transform: rotate(4deg); }
+.magic-memory-pictures { position: absolute; inset: 0; }
+.magic-memory-pictures > div { position: absolute; left: 50%; top: 22%; width: clamp(60px, 15vw, 94px); height: clamp(70px, 17vw, 108px); padding: 5px 5px 16px; background: #efdfbc; box-shadow: 0 6px 20px #100818aa; display: flex; flex-direction: column; align-items: center; animation: magic-memory-fly 2500ms calc(600ms + var(--memory-i) * 200ms) ease-out both; }
+.magic-memory-pictures img { width: 100%; height: 95%; object-fit: contain; filter: sepia(.75); }
+.magic-memory-pictures small { font-size: 7px; color: #6d5764; }
+.magic-memory-title { z-index: 3; position: absolute; inset: auto 0 4%; display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; animation: magic-cue-title 1s 900ms ease both; }
+.magic-memory-title small { font-size: 9px; letter-spacing: .23em; color: #c4accf; }
+.magic-memory-title strong { font-family: serif; color: #ffebbc; font-size: clamp(22px, 4.5vw, 30px); line-height: 1.4; text-shadow: 0 2px 20px #e5bf6e44; }
+.magic-memory-title > span { color: #d5b7d3; font-size: 11px; letter-spacing: .13em; }
+.magic-show[data-scene='runes-reveal'] .magic-playfield, .magic-show[data-scene='runes-ready'] .magic-playfield { min-height: 370px; }
+.magic-show[data-scene='runes-complete'] .magic-pamphlet, .magic-show[data-memory-visible='true'] .magic-pamphlet, .magic-show[data-scene='portal-smoke'] .magic-pamphlet { width: 105px; height: 145px; top: 24%; animation: magic-pamphlet-awaken 1700ms ease-in-out both; z-index: 4; }
+.magic-show[data-scene='runes-complete'] .magic-rune-path { stroke-width: 1.4; filter: drop-shadow(0 0 4px #fff1b5); }
+.magic-show[data-memory-visible='true'] .magic-theater { background: radial-gradient(ellipse at 50% 42%, #85604477, #291b32 62%, #120e24); border-color: #efd39199; }
+.magic-show[data-memory-visible='true'] .magic-playfield { min-height: 300px; }
+.magic-show[data-memory-visible='true'] .magic-portal { width: 72%; height: 92%; left: 14%; top: 0; background: radial-gradient(ellipse, #fff0b955, #e5bd8044 34%, #efcf9744 54%, #ffe6aa88 60%, transparent 70%); animation: magic-portal-open 2s ease-out both; }
+.magic-show[data-memory-visible='true'] .magic-portal > i { border-color: #fff0bb99; }
+.magic-show[data-memory-visible='true'] .magic-portal > span { color: #ffe9b8; top: 11%; font-size: 19px; }
+.magic-show[data-memory-visible='true'] .magic-rune-board { opacity: .16; }
+.magic-show[data-scene='runes-success-talk'], .magic-show[data-scene='incident-talk'] { --dialogue-scene-backdrop: transparent; }
+.magic-show[data-scene='runes-success-talk'] .magic-show-inner, .magic-show[data-scene='incident-talk'] .magic-show-inner { filter: none; }
+.battle-screen:has(.magic-show[data-memory-visible='true']) .battle-toolbar { display: none; }
+.magic-show[data-memory-visible='true'] .magic-console { min-height: 76px; }
+.magic-show[data-memory-visible='true'] .magic-dark-smoke { z-index: 6; }
+.magic-show[data-memory-visible='true'][data-danger='true'] .magic-memory-success-copy { animation: magic-memory-caption-fade 900ms ease-out both; }
+.magic-show[data-memory-visible='true'] .magic-rune, .magic-show[data-scene='portal-smoke'] .magic-rune-board { visibility: hidden; }
+.magic-show[data-memory-success='true'] .magic-spectator > img, .magic-show[data-memory-success='true'] .magic-spectator > [role='img'] { animation: magic-audience-bob 550ms calc(var(--guest-i) * -80ms) ease-in-out infinite; }
+.magic-memory-success { position: absolute; inset: 0; isolation: isolate; overflow: hidden; pointer-events: none; animation: magic-smoke-arrive 1800ms ease-out both; }
+.magic-memory-festival { position: absolute; width: 100%; height: 70%; left: 0; top: 7%; opacity: .75; filter: drop-shadow(0 0 9px #ffd38a77); }
+.magic-memory-guests { position: absolute; inset: 19% 10% 27%; display: flex; justify-content: space-between; align-items: flex-end; }
+.magic-memory-guests img { width: 24%; height: 100%; object-fit: contain; opacity: .82; filter: sepia(.65) drop-shadow(0 0 16px #ffe6a8); animation: magic-host-float 4s ease-in-out infinite; }
+.magic-memory-guests img:nth-child(2) { animation-delay: -2s; }
+.magic-memory-glimmer { position: absolute; left: var(--glimmer-x); top: var(--glimmer-y); color: #fff1be; font-size: 15px; font-style: normal; text-shadow: 0 0 12px #ffd27c; animation: magic-memory-glimmer 2400ms var(--glimmer-delay) ease-in-out infinite; }
+.magic-memory-success-copy { position: absolute; inset: auto 0 5%; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-shadow: 0 2px 12px #28172a; }
+.magic-memory-success-copy strong { font-family: serif; color: #fff1c5; font-size: clamp(18px, 4vw, 28px); }
+.magic-memory-success-copy span { color: #f3ddb5; font-size: clamp(9px, 2vw, 12px); }
+.magic-rune[data-closing='true'] { border: 3px solid #fff0b7; color: #fff4cc; box-shadow: 0 0 34px #ffe7a888; background: #77594e; animation: magic-close-ring 900ms ease-in-out infinite; }
+.magic-rune[data-closing='true']::after { content: 'ここへ戻る'; position: absolute; top: -25px; left: 50%; translate: -50%; white-space: nowrap; color: #fff0be; font-size: 10px; font-weight: 900; }
+.magic-dark-smoke { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; isolation: isolate; transition: opacity 2.4s ease, transform 2.4s ease; animation: magic-smoke-arrive 1700ms ease-out both; }
+.magic-smoke-bank { position: absolute; width: 86%; height: 70%; bottom: -20%; background: radial-gradient(ellipse, #06050bf5 20%, #0a0712dd 42%, #51355766 60%, transparent 74%); filter: blur(8px); animation: magic-smoke-surge 6s ease-in-out infinite alternate; }
+.magic-smoke-bank-left { left: -40%; transform-origin: 0 100%; }
+.magic-smoke-bank-right { right: -40%; animation-delay: -3s; transform-origin: 100% 100%; }
+.magic-smoke-cloud { position: absolute; left: var(--smoke-x); top: var(--smoke-y); width: var(--smoke-size); aspect-ratio: 1; border-radius: 43% 57% 62% 38% / 59% 41% 59% 41%; background: radial-gradient(ellipse at 44% 64%, #08060bf2 26%, #0a0712d9 48%, #49324b77 65%, #96709513 72%, transparent 76%); filter: blur(5px); box-shadow: inset 10px 3px 16px #85608d33; animation: magic-smoke-billow 5.7s var(--smoke-delay) ease-in-out infinite; }
+/* Clipped to the stage (the smoke box clips it anyway), so the strands' one layer is no larger than the stage. */
+.magic-dark-smoke > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.magic-dark-smoke > svg path { fill: none; stroke-linecap: round; stroke-dasharray: 1000; animation: magic-smoke-tendril 5.5s ease-in-out infinite alternate; }
+.magic-dark-smoke[data-held='true'] { opacity: .72; }
+.magic-smoke-drift { position: absolute; inset: 0; }
+/* The retreat fades the whole smoke but grows only the clouds by transform; the strands follow the clouds' scale in their own paint
+   (MagicFinaleEffects.tsx), so their every-frame repaint stays at the stage's size. */
+.magic-dark-smoke[data-retreat='true'] { animation: magic-smoke-retreat 2600ms ease-in both; }
+.magic-dark-smoke[data-retreat='true'] > .magic-smoke-drift { animation: magic-smoke-spread 2600ms ease-in both; }
+.magic-dark-smoke > svg > g { transform-origin: 300px 250px; }
+/* The retreat has faded the smoke out (2.6s of rescue-seal's 3s) before the closing talk, so its layers and strands stop there. */
+.magic-show[data-scene='finale-talk'] .magic-dark-smoke > * { display: none; }
+.magic-dark-smoke[data-erupting='true'] { z-index: 6; }
+/* Talking over the smoke: a dark veil instead of blurring the whole animated stage every frame.
+   incident-talk was never blurred (see above), so it stays clear. The veil spans the viewport's width like the talk veil
+   in magicStarCatch.css (.magic-show clips it while talking), so wide screens show no seam at the stage's edges. */
+.magic-show[data-danger='true'][data-dialogue='true']:not([data-scene='incident-talk']) .magic-show-inner { filter: none; position: relative; }
+.magic-show[data-danger='true'][data-dialogue='true']:not([data-scene='incident-talk']) .magic-show-inner::after { content: ''; position: absolute; inset: 0 min(0px, calc(50% - 50vw)); z-index: 20; background: #0a0814b3; pointer-events: none; }
+/* Same smoke drawn from pre-blurred images (tools/make_magic_smoke.py): each image already holds the gradient, shape, inset shadow and blur, padded by 3x the blur.
+   Each one sits in a canvas (.magic-smoke-art, see MagicFinaleEffects.tsx) placed over its element's box plus that padding. */
+.magic-dark-smoke[data-baked] .magic-smoke-bank, .magic-dark-smoke[data-baked] .magic-smoke-cloud, .magic-dark-smoke[data-baked] .magic-smoke-burst { background: none; filter: none; box-shadow: none; border-radius: 0; }
+/* The baked ring drops its border: Chrome rounds 9px to whole device pixels (8.76px at DPR 2.625), which would shift the canvas. */
+.magic-dark-smoke[data-baked] .magic-smoke-shockwave { border: 0; box-shadow: none; }
+.magic-smoke-art { position: absolute; display: block; max-width: none; pointer-events: none; }
+.magic-smoke-bank > .magic-smoke-art { left: -7.742%; top: -7.619%; width: 115.484%; height: 115.238%; }
+.magic-smoke-cloud > .magic-smoke-art { left: -15px; top: -15px; width: calc(100% + 30px); height: calc(100% + 30px); }
+.magic-smoke-burst > .magic-smoke-art { left: -12px; top: -12px; width: calc(100% + 24px); height: calc(100% + 24px); }
+/* The ring's image spans its 150px box plus 60px of glow on each side. */
+.magic-smoke-shockwave > .magic-smoke-art { left: -60px; top: -60px; width: 270px; height: 270px; }
+.magic-smoke-eruption { position: absolute; inset: 0; }
+.magic-smoke-burst { position: absolute; left: 50%; top: 43%; width: var(--burst-size); aspect-ratio: 1; border-radius: 42% 58% 65% 35% / 55% 38% 62% 45%; background: radial-gradient(ellipse at 42% 38%, #70627599, #221c2af2 28%, #08070afc 53%, #241a2acc 64%, transparent 74%); box-shadow: inset 8px 10px 22px #a08aa033; filter: blur(4px); animation: magic-smoke-explode 2600ms var(--burst-delay) cubic-bezier(.12, .62, .2, 1) both; }
+.magic-smoke-shockwave { position: absolute; left: 50%; top: 43%; width: 150px; aspect-ratio: 1; border: 9px solid #c5a4cb66; border-radius: 50%; box-shadow: 0 0 40px #9781aa55, inset 0 0 30px #211429; animation: magic-smoke-shockwave 1400ms 180ms ease-out both; }
+.magic-smoke-blackout { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 43%, #09070ceb 15%, #0a070ddd 50%, #17101bbb); animation: magic-smoke-blackout 3800ms ease-in-out both; }
+.magic-show[data-scene='portal-smoke'] .magic-theater { animation: magic-smoke-stage-jolt 800ms 350ms ease-out both; }
+.magic-show[data-scene='portal-smoke'] .magic-spotlight { opacity: .08; transition: opacity 700ms; }
+.magic-theater:has(.magic-dark-smoke) .magic-playfield, .magic-theater:has(.magic-dark-smoke) .magic-audience { z-index: 3; }
+.magic-show-dialogue .magic-dark-smoke { z-index: 0; }
+.magic-show-dialogue .magic-cooperation { z-index: 1; }
+.magic-cooperation { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; animation: magic-ward-enter 1100ms ease-out both; }
+.magic-ward-halo { position: absolute; inset: 8% 10%; background: radial-gradient(ellipse, #f3d5a422, transparent 55%, #f9ddac44 66%, transparent 68%); border-radius: 50%; animation: magic-ward-breathe 2.5s ease-in-out infinite alternate; }
+.magic-ward-dome { position: absolute; inset: 7% 8%; border: 2px solid #ffdf9988; border-radius: 50% 50% 35% 35%; box-shadow: inset 0 0 50px #f9dca52b, 0 0 40px #f9dca536; background: linear-gradient(120deg, transparent 20%, #fbebbc13 40%, transparent 65%); }
+/* Its own layer: the flowing dashes repaint it every frame, which otherwise re-rasterized the dome's wide blurred shadows with it. */
+.magic-cooperation > svg { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.magic-team-beam { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 12 10; animation: magic-team-flow 900ms linear infinite; }
+.magic-team-ryu { color: #a9ecb2; stroke: #b7f1b9; }
+.magic-team-suketto { color: #f1acbd; stroke: #ffc2d2; }
+.magic-team-suketto > .magic-team-beam { stroke-width: 5; animation-delay: -300ms; }
+.magic-team-ellie { color: #c49bec; stroke: #dfb9ff; }
+.magic-team-ellie > .magic-team-beam { animation-delay: -600ms; }
+.magic-cooperation .magic-team-beam-glow { stroke: currentColor; stroke-width: 11; stroke-opacity: .3; }
+.magic-cooperation ellipse { fill: none; stroke: #ffe6b07a; stroke-width: 1; stroke-dasharray: 5 13; animation: magic-team-flow 3s linear infinite; }
+.magic-ward-motes { position: absolute; left: 50%; top: 44%; }
+.magic-ward-motes i { position: absolute; font-size: 20px; font-style: normal; color: #ffe9b9; animation: magic-ward-mote 2300ms var(--ward-delay) ease-out infinite; }
+.magic-cooperation[data-complete='true'] .magic-ward-dome { border-width: 3px; border-color: #fff0c8; box-shadow: 0 0 70px #ffe5a566, inset 0 0 70px #fff1c055; }
+.magic-ward-complete { position: absolute; top: 48%; left: 0; right: 0; text-align: center; color: #fff1c6; font-family: serif; font-size: clamp(19px, 4vw, 30px); text-shadow: 0 2px 18px #120817; animation: magic-cue-title 900ms ease both; }
+.magic-show-dialogue .magic-ward-complete { top: 20%; }
+@keyframes magic-memory-revolve { to { rotate: 360deg; } }
+@keyframes magic-memory-circle { from { opacity: 0; scale: .25; rotate: -90deg; } to { opacity: 1; scale: 1; rotate: 30deg; } }
+@keyframes magic-book-arrive { from { opacity: 0; transform: translateY(150px) rotateY(-80deg) rotate(-25deg) scale(.25); } to { opacity: 1; transform: rotate(-7deg); } }
+@keyframes magic-book-open { 0%, 45% { transform: rotateY(0); } 70%, 100% { transform: rotateY(-24deg); } }
+@keyframes magic-memory-fly { 0% { opacity: 0; transform: translate(-50%, -50px) scale(.3); } 25% { opacity: .9; } 100% { opacity: .82; transform: translate(calc(-50% + var(--memory-x)), 25px) rotate(var(--memory-rotation)); } }
+@keyframes magic-pamphlet-awaken { from { transform: translateY(30px) scale(.5) rotate(-8deg); opacity: .4; } to { transform: scale(1.15) rotate(4deg); opacity: 1; filter: drop-shadow(0 0 25px #f8dfa5aa); } }
+@keyframes magic-pamphlet-tremble { from { transform: rotate(-5deg) translateX(-3px); } to { transform: rotate(5deg) translateX(3px); } }
+@keyframes magic-memory-glimmer { 0%, 100% { opacity: .2; transform: translateY(5px) scale(.6); } 50% { opacity: 1; transform: translateY(-6px) scale(1.15); } }
+@keyframes magic-memory-caption-fade { to { opacity: 0; } }
+@keyframes magic-smoke-explode { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.08); } 12% { opacity: 1; } 65% { opacity: .97; } 100% { opacity: 0; transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y))) scale(3.2) rotate(var(--burst-turn)); } }
+@keyframes magic-smoke-shockwave { from { opacity: 0; transform: translate(-50%, -50%) scale(.1); } 18% { opacity: .85; } to { opacity: 0; transform: translate(-50%, -50%) scale(7); } }
+@keyframes magic-smoke-blackout { 0%, 12% { opacity: 0; } 42%, 66% { opacity: .92; } 100% { opacity: 0; } }
+@keyframes magic-smoke-stage-jolt { 0%, 100% { transform: translate(0, 0); } 15% { transform: translate(-5px, 2px); } 30% { transform: translate(5px, -3px); } 48% { transform: translate(-4px, -1px); } 65% { transform: translate(3px, 2px); } 82% { transform: translate(-1px, 0); } }
+@keyframes magic-close-ring { 50% { transform: scale(1.12); box-shadow: 0 0 40px #ffdc9aaa; } }
+@keyframes magic-smoke-arrive { from { opacity: 0; } to { opacity: 1; } }
+@keyframes magic-smoke-surge { from { transform: translateY(25%) scale(1); } to { transform: translateY(-25%) scale(1.4); } }
+@keyframes magic-smoke-billow { 0% { opacity: .1; transform: translate(-50%, 55%) scale(.55) rotate(0); } 30%, 70% { opacity: .9; } 100% { opacity: .1; transform: translate(calc(-50% + var(--smoke-drift)), -135%) scale(1.8) rotate(55deg); } }
+/* stroke-opacity, not opacity: an opacity animation makes Chrome give each of the 21 strokes its own layer, re-rasterized every frame. */
+@keyframes magic-smoke-tendril { from { stroke-dashoffset: 930; stroke-opacity: .25; } to { stroke-dashoffset: 0; stroke-opacity: .85; } }
+@keyframes magic-smoke-retreat { from { opacity: .8; } to { opacity: 0; } }
+@keyframes magic-smoke-spread { to { transform: scale(1.65); } }
+@keyframes magic-ward-enter { from { opacity: 0; transform: scale(.65); } to { opacity: 1; transform: scale(1); } }
+@keyframes magic-ward-breathe { to { opacity: .6; scale: 1.06; } }
+@keyframes magic-team-flow { to { stroke-dashoffset: -44; } }
+@keyframes magic-ward-mote { from { opacity: 0; transform: rotate(var(--ward-angle)) translateX(30px) scale(.4); } 25% { opacity: .9; } to { opacity: 0; transform: rotate(var(--ward-angle)) translateX(235px) scale(1); } }
+@media (max-width: 420px) { .magic-memory-pictures > div { --memory-x: calc((var(--memory-i) * 2 - 1) * 86px) !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .magic-memory-book { transform: rotate(-7deg); }
+  .magic-memory-pictures > div { transform: translate(calc(-50% + var(--memory-x)), 25px) rotate(var(--memory-rotation)); }
+  .magic-dark-smoke[data-retreat='true'] { opacity: 0; }
+  .magic-smoke-cloud { opacity: .65; transform: translate(-50%, -30%); }
+  .magic-ward-motes { display: none; }
+  .magic-memory-glimmer { display: none; }
+  .magic-show[data-memory-visible='true'][data-danger='true'] .magic-memory-success-copy { opacity: 0; }
+  .magic-smoke-burst, .magic-smoke-shockwave { display: none; }
+  .magic-smoke-blackout { opacity: .65; }
+}

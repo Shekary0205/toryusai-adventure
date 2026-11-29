@@ -1,0 +1,16 @@
+{
+  "generator": "Built-in image_gen",
+  "sourceReference": "/Users/shekary/Downloads/大行列ドラゴン.jpg",
+  "assets": [
+    {
+      "path": "src/assets/gyoretsu-dragon-flight.png",
+      "purpose": "龍縛のいぶきでタイミングバーを横断する竜",
+      "prompt": "Use case: stylized-concept.\nAsset type: premium 2D Japanese fantasy RPG attack sprite, transparent PNG.\nInput image: reference for the identity of the pale mint-green 大行列ドラゴン (Great Queue Dragon). Create a NEW dynamic horizontal flying pose of this SAME dragon.\nPrimary request: a beautifully drawn long serpentine eastern dragon surging RIGHT, ready to sweep across a timing bar in a game. The face on the RIGHT, trailing tail to the LEFT. Whole dragon fully visible, no cropping. Long stretched sinuous body in a shallow elegant S curve, broad horizontal silhouette occupying a wide landscape canvas. Retain the reference's forked pale antler-like horns, streamlined muzzle, pointed swept-back ears, creamy pale jade scales, darker blue-teal underbelly, ivory dorsal fins and leaf-like tail tuft. Graceful small clawed forelegs tucked into the flow. Confident protective expression, luminous narrow eye, not monstrous or scary.\nStyle/medium: exquisitely polished hand-drawn cel-shaded anime RPG character art, graceful precise contour work, articulated overlapping scales, layered luminous jade shading, subtle warm rim highlights, readable at small sizes. Consistent with reference but significantly more refined rendering.\nComposition: isolated single side-view character on transparent background. Head at far right, tail tapering far left. Horizontal traveling pose rather than upright or circular coiled pose. Clear negative space around silhouette. No scene, NO timing bar, no UI.\nConstraints: real transparency, no black or white backdrop, no checkerboard painted into image. No text, no watermark, no wings, no additional dragons, no flame breath, no detached body parts."
+    },
+    {
+      "path": "src/assets/gyoretsu-dragon-standing.png",
+      "purpose": "添付立ち絵を背景透過して戦闘と会話に使用",
+      "prompt": "Use case: background-extraction.\nAsset type: transparent full-body game character sprite.\nInput image: edit target, the user's original Great Queue Dragon illustration.\nRemove ONLY the black background from the supplied image, including black background in the spaces between the coils, legs and tail. Preserve the exact dragon drawing, pose, silhouette, proportions, facial expression, pale mint/cream colors, teal shadows, scales, horns, outlines and leaf-tufted tail. Do not redesign or change the character. Whole original coiled standing dragon fully in frame, no cropping. Clean precise antialiased edges without black fringe. Real transparent background, no painted checkerboard, no scene, no added shadows, no added effects, no text."
+    }
+  ]
+}

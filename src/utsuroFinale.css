@@ -1,0 +1,63 @@
+.utsuro-finale { position: absolute; inset: 0; background: #07050e; overflow: hidden; isolation: isolate; color: #f0e8fb; }
+.utsuro-finale-aurora { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #944db42b, transparent 58%); pointer-events: none; }
+.utsuro-finale-remnant { position: absolute; left: 50%; top: 39%; translate: -50% -50%; width: min(38vw, 200px); height: min(38dvh, 280px); }
+.utsuro-finale-remnant img { width: 100%; height: 100%; object-fit: contain; opacity: .1; filter: grayscale(1); transform: scale(.55); }
+.utsuro-finale-remnant i { position: absolute; left: 50%; top: 50%; width: 15px; height: 32px; translate: -50% -50%; border-radius: 50%; background: #08040b; box-shadow: 0 0 30px #b77edc55, 0 0 80px #b77edc30; }
+.utsuro-finale-silence { position: absolute; top: 56%; inset-inline: 12px; text-align: center; }
+.utsuro-finale-silence span, .utsuro-finale-label small, .utsuro-retry-message > span { color: #b29ac8; font: 9px Georgia, serif; letter-spacing: .35em; }
+.utsuro-finale-silence p { margin-top: 12px; font: 22px 'Yu Mincho', serif; letter-spacing: .14em; color: #d3bedf; }
+.utsuro-finale-dialogue { position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 12px; right: 12px; }
+.utsuro-finale-dialogue .utsuro-opening-dialogue { margin-bottom: 0; }
+.utsuro-finale-form { position: absolute; left: 50%; top: 40%; width: min(92vw, 730px); height: min(67dvh, 118vw, 730px); translate: -50% -50%; }
+.utsuro-finale-form img { width: 100%; height: 100%; object-fit: contain; animation: utsuro-second-breathe 4s steps(12, end) infinite; filter: drop-shadow(0 0 25px #b877ce30); }
+.utsuro-finale-label { position: absolute; top: 76%; inset-inline: 14px; text-align: center; z-index: 2; }
+.utsuro-finale-label h2 { font: 700 clamp(25px, 4vw, 42px) 'Yu Mincho', serif; letter-spacing: .12em; margin: 8px 0; }
+.utsuro-finale-label p { font-size: 12px; color: #c4b3cf; line-height: 1.7; margin: 6px 0; }
+.utsuro-finale-actions { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); left: 12px; right: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.utsuro-finale-actions button { border: 1px solid #b295746f; border-radius: 6px; padding: 11px 15px; color: #edd7b7; background: #20162de8; font-size: 12px; cursor: pointer; }
+.utsuro-finale-actions button:hover { background: #3a2750; }
+.utsuro-finale-actions button:focus-visible { outline: 2px solid #e8c68d; outline-offset: 3px; }
+.utsuro-retry-message { position: absolute; inset: 30% 15px auto; text-align: center; }
+.utsuro-retry-message h2 { font: clamp(26px, 5vw, 44px) 'Yu Mincho', serif; margin: 24px 0; }
+.utsuro-retry-message p { font-size: 13px; line-height: 2; color: #c5b6d1; }
+
+.utsuro-finale-cinematic { position: absolute; inset: 0; z-index: 65; overflow: hidden; outline: none; isolation: isolate; }
+.utsuro-finale-cinematic canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.utsuro-cinema-bars { position: absolute; inset: 0; pointer-events: none; border-block: min(6dvh, 48px) solid #040209; box-shadow: inset 0 0 65px #02010688; }
+.utsuro-cinema-caption { position: absolute; left: 12px; right: 12px; bottom: 15%; text-align: center; color: #f6e7ff; text-shadow: 0 3px 12px #000, 0 0 25px #000; }
+.utsuro-cinema-caption > span { font: 9px Georgia, serif; letter-spacing: .3em; color: #c5a3d1; }
+.utsuro-cinema-caption h2 { margin: 12px 0; font: 800 clamp(24px, 4.6vw, 56px)/1.3 'Yu Mincho', serif; letter-spacing: .1em; animation: utsuro-cel-title .4s steps(4, end) both; }
+.utsuro-cinema-caption p { font-size: 12px; color: #ccb6d7; min-height: 1.8em; }
+.utsuro-finale-cinematic[data-mode='defeat'] .utsuro-cinema-caption { bottom: 22%; }
+.utsuro-finale-cinematic[data-beat='last-hit'] .utsuro-cinema-caption, .utsuro-finale-cinematic[data-beat='fracture'] .utsuro-cinema-caption { bottom: 18%; }
+.utsuro-finale-cinematic[data-beat='shatter'] .utsuro-cinema-caption h2 { color: #ffe2ab; }
+.utsuro-finale-cinematic[data-beat='aftermath'] .utsuro-cinema-caption h2 { font-size: 28px; }
+/* The cinematic owns Utsuro's silhouette from the finishing blow onward. */
+.battle-screen--utsuro[data-utsuro-pressure='broken'] .battle-target { animation: none !important; opacity: 1; transform: none; }
+.battle-screen--utsuro[data-utsuro-defeat='true'] .battle-target { visibility: hidden; }
+.battle-screen--utsuro[data-utsuro-defeat='true'] :is(.battle-commands, .battle-toolbar, .battle-boss-plate, .utsuro-battle-whisper) { opacity: 0; pointer-events: none; transition: opacity .25s steps(3, end); }
+@keyframes utsuro-cel-title { from { opacity: 0; transform: translateY(12px) scale(1.08); } to { opacity: 1; transform: none; } }
+@keyframes utsuro-second-breathe { 50% { transform: translateY(-4px) rotate(.4deg); } }
+@media (min-aspect-ratio: 13/10) {
+  .utsuro-finale-form { left: 31%; top: 48%; height: min(86dvh, 730px); width: 50%; }
+  .utsuro-finale-label { left: 56%; right: 16px; top: 28%; }
+  .utsuro-finale-label h2 { font-size: 28px; }
+  .utsuro-finale-actions { left: 53%; bottom: max(22px, env(safe-area-inset-bottom)); }
+  .utsuro-finale-remnant { left: 26%; top: 43%; }
+  .utsuro-finale-silence { left: 0; right: 50%; top: 63%; }
+  .utsuro-finale-dialogue { left: 44%; bottom: 18%; }
+  .utsuro-finale-cinematic[data-mode='transform'] .utsuro-cinema-caption { left: 56%; right: 12px; bottom: 28%; }
+  .utsuro-cinema-caption h2 { font-size: 28px; }
+  .utsuro-finale-cinematic[data-mode='defeat'] .utsuro-cinema-caption { bottom: 12%; }
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  .utsuro-finale-label { top: 72%; }
+  .utsuro-finale-label h2 { font-size: 25px; margin: 6px 0; }
+  .utsuro-finale-label p { font-size: 11px; }
+  .utsuro-finale-actions { bottom: 12px; gap: 6px; }
+  .utsuro-finale-actions button { padding: 9px 10px; font-size: 11px; }
+  .utsuro-finale-silence { top: 47%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .utsuro-finale *, .utsuro-finale-cinematic * { animation: none !important; transition: none !important; }
+}

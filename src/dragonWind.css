@@ -1,0 +1,29 @@
+.dragon-wind-attack { position:absolute; inset:0; z-index:42; pointer-events:none; overflow:hidden; }
+.dragon-wind-pressure { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 35%,transparent 20%,#080c11bb); animation:dragon-wind-pressure var(--wind-duration) both; }
+.dragon-wind-streams { position:absolute; inset:-8%; animation:dragon-wind-envelope var(--wind-duration) both; }
+.dragon-wind-streams svg { width:100%; height:100%; filter:drop-shadow(0 0 5px #cbd8c655); }
+.dragon-wind-streams path { stroke:#c5d3c47a; stroke-width:2; stroke-linecap:round; stroke-dasharray:220 150 40 700; animation:dragon-wind-ribbon .65s var(--ribbon-delay) linear infinite; }
+.dragon-wind-streams path:nth-child(3n) { stroke:#e7e1c455; stroke-width:12; stroke-dasharray:80 800; }
+.dragon-wind-front { position:absolute; inset:-30%; background:linear-gradient(112deg,transparent 30%,#909e9022 44%,#d3d8c333 48%,#080e1277 52%,transparent 65%); animation:dragon-wind-front 1.1s .65s cubic-bezier(.4,0,.3,1) both; }
+.dragon-wind-debris i { position:absolute; left:-8%; width:var(--debris-size); height:calc(var(--debris-size) * .45); background:#999581; box-shadow:1px 1px #080e11; clip-path:polygon(0 30%,70% 0,100% 65%,25% 100%); animation:dragon-wind-debris .95s var(--debris-delay) linear 2 both; }
+.dragon-wind-debris i:nth-child(3n) { background:#252b2b; height:var(--debris-size); }
+.dragon-wind-debris i:nth-child(5n) { width:22px; height:3px; background:#766448; }
+.dragon-wind-shock { position:absolute; left:50%; top:78%; width:60%; height:18%; border:2px solid #c7d1ba77; border-radius:50%; animation:dragon-wind-shock .65s var(--wind-hit) ease-out both; }
+.battle-screen--dragon[data-dragon-wind='true'] .dragon-dead-tree-sway { animation:dragon-wind-tree .35s ease-in-out infinite alternate; }
+.battle-screen--dragon[data-dragon-wind='true'] .dragon-grass-strand { animation:dragon-wind-grass .25s ease-in-out infinite alternate; }
+.battle-screen--dragon[data-dragon-wind='true'] .dragon-black-smoke { animation:dragon-wind-smoke .8s .7s ease-in-out 3; }
+.battle-screen--dragon[data-dragon-wind='true'] .battle-allies { animation:dragon-wind-party .5s 1.4s both; }
+@keyframes dragon-wind-pressure { 0%,100% { opacity:0; } 25%,70% { opacity:1; } }
+@keyframes dragon-wind-envelope { 0%,14%,100% { opacity:0; transform:scale(.95); } 30%,75% { opacity:1; transform:scale(1.03); } }
+@keyframes dragon-wind-ribbon { to { stroke-dashoffset:-1110; } }
+@keyframes dragon-wind-front { from { transform:translateX(-90%) rotate(-8deg); opacity:0; } 30%,70% { opacity:1; } to { transform:translateX(90%) rotate(5deg); opacity:0; } }
+@keyframes dragon-wind-debris { 0% { transform:translate(0,0) rotate(0); opacity:0; } 15%,80% { opacity:.9; } 100% { transform:translate(120vw,var(--debris-y)) rotate(420deg); opacity:0; } }
+@keyframes dragon-wind-shock { from { opacity:0; transform:translate(-50%,-50%) scale(.2); } 15% { opacity:1; } to { opacity:0; transform:translate(-50%,-50%) scale(2.5); } }
+@keyframes dragon-wind-tree { from { transform:rotate(4deg); } to { transform:rotate(9deg) skewX(2deg); } }
+@keyframes dragon-wind-grass { from { transform:rotate(-30deg); } to { transform:rotate(-48deg); } }
+@keyframes dragon-wind-smoke { to { transform:translateX(20%); opacity:.3; } }
+@keyframes dragon-wind-party { 0%,100% { transform:none; } 20% { transform:translate(8px,2px); } 45% { transform:translate(-5px,-2px); } 70% { transform:translate(3px,1px); } }
+@media(prefers-reduced-motion:reduce) {
+ .dragon-wind-streams,.dragon-wind-front,.dragon-wind-debris,.dragon-wind-shock { display:none; }
+ .battle-screen--dragon[data-dragon-wind='true'] .dragon-dead-tree-sway,.battle-screen--dragon[data-dragon-wind='true'] .dragon-grass-strand,.battle-screen--dragon[data-dragon-wind='true'] .dragon-black-smoke,.battle-screen--dragon[data-dragon-wind='true'] .battle-allies { animation:none; }
+}

@@ -1,0 +1,37 @@
+.dragon-fire-overlay { position: absolute; inset: 0; z-index: 42; pointer-events: none; overflow: hidden; }
+.dragon-fire-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dragon-fire-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 65%, #ff4d0817, #13030066); animation: dragon-fire-shade 4.4s both; }
+.dragon-fire-title { position: absolute; top: 15%; left: 0; right: 0; text-align: center; padding: 15px; font: 900 clamp(25px,5vw,40px)/1.3 'Yu Mincho',serif; letter-spacing: .18em; color: #fff1bc; text-shadow: 0 0 18px #ff6a16; background: linear-gradient(90deg,transparent,#34100bdd,transparent); border-block: 1px solid #ffa63f44; animation: dragon-fire-title 1.25s both; }
+.battle-screen--dragon[data-dragon-fire='true'] .battle-enemy > img { animation: dragon-fire-exhale 4.4s both; transform-origin: 50% 80%; }
+.battle-screen--dragon[data-dragon-fire='true'] .battle-enemy::before, .battle-screen--dragon[data-dragon-fire='true'] .battle-enemy::after { animation: dragon-fire-exhale-body 4.4s both; transform-origin: 50% var(--fx-o80); }
+/* The warm under-light is a fixed inset shadow that fades in and out, rather than an animated box-shadow repainting the whole stage each frame. */
+.battle-screen--dragon[data-dragon-fire='true'] .battle-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; box-shadow: inset 0 -70px 100px -50px #ff671f55; animation: dragon-fire-light 4.4s both; }
+.battle-screen--dragon[data-dragon-fire='true'][data-dragon-scorched='true'] .battle-allies > button { animation: dragon-fire-hit .55s both; }
+.dragon-party-damage { position: absolute; top: -21px; left: 50%; z-index: 3; color: #ffd78d; font-size: 26px; font-weight: 900; text-shadow: 0 2px 3px #280900,0 0 12px #ed4a15; animation: dragon-party-damage 2.65s both; }
+/* Warp only the silhouette vertically. Horizontal timing coordinates stay exact. */
+.battle-screen--dragon[data-dragon-scorched='true'] .battle-beat-track {
+  background: url('./assets/dragon-charcoal.svg') center / 100% 100%, #151616 !important;
+  border: 0 !important; border-radius: 0;
+  clip-path: polygon(0 24%,3% 8%,5% 29%,8% 14%,10% 45%,12% 12%,15% 23%,18% 3%,21% 34%,24% 18%,27% 42%,29% 14%,32% 26%,35% 6%,38% 32%,41% 17%,44% 9%,47% 24%,50% 8%,53% 20%,56% 13%,60% 30%,63% 6%,66% 21%,69% 42%,71% 11%,74% 26%,77% 6%,80% 32%,83% 17%,86% 44%,89% 13%,92% 25%,95% 6%,97% 31%,100% 16%,99% 78%,97% 96%,94% 69%,91% 86%,88% 97%,85% 57%,82% 88%,79% 75%,76% 98%,73% 64%,70% 90%,67% 78%,64% 96%,61% 66%,58% 87%,55% 78%,52% 96%,49% 85%,46% 92%,43% 73%,40% 96%,37% 64%,34% 90%,31% 78%,28% 98%,25% 55%,22% 87%,19% 73%,16% 96%,13% 80%,10% 98%,7% 67%,4% 92%,1% 77%);
+  box-shadow: inset 0 3px 4px #d5d6c82b,inset 0 -4px 5px #0009 !important;
+  transition: background .4s,border-radius .65s;
+}
+.battle-screen--dragon[data-dragon-scorched='true'] [data-timing-zone='good'] { background: #b7bab51c !important; border-color: #a0a49b !important; }
+.battle-screen--dragon[data-dragon-scorched='true'] [data-timing-zone='perfect'] { background: linear-gradient(165deg,#b3b5a62b,#30333044 55%,#777d7133) !important; border-color: #989b8a99 !important; border-style: dotted; mask-image: repeating-linear-gradient(172deg,#000 0 6px,#0007 7px,#000 9px); }
+.battle-screen--dragon[data-dragon-scorched='true'] [data-rhythm-marker] > div { background: #f5f5e9 !important; box-shadow: 0 0 8px #e2e6d2,0 0 3px white !important; }
+.battle-screen--dragon[data-dragon-scorched='true'] [data-timing-zone='perfect'] span { color: #a9ab9b !important; text-shadow: 1px 1px #080a09,-1px -1px #d9dace33; opacity: .7; animation: none !important; mask-image: repeating-linear-gradient(8deg,#000 0 2px,transparent 2.5px,#000 3.5px); }
+.battle-screen--dragon[data-dragon-scorched='true'] .battle-beat-track::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(174deg,#caccc033,transparent 30%,transparent 65%,#aeb2a32b),radial-gradient(ellipse at 9% 78%,#ad452a33,transparent 3%),radial-gradient(ellipse at 88% 22%,#ad452a22,transparent 2%); }
+@keyframes dragon-fire-shade { 0%,100% { opacity: 0; } 18%,75% { opacity: 1; } }
+@keyframes dragon-fire-title { 0% { opacity: 0; transform: scale(1.25); } 20%,65% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.95); } }
+@keyframes dragon-fire-exhale { 0%,100% { transform: none; filter: none; } 18% { transform: translate(6px,-6px) rotate(5deg); filter: drop-shadow(-7px 0 10px #ff7b3180); } 26%,65% { transform: translate(-8px,4px) rotate(-5deg); filter: drop-shadow(-10px 10px 13px #ff6b3577); } 80% { transform: translate(-2px,1px); } }
+/* The exhale's motion alone, for the still shadow under the portrait. */
+@keyframes dragon-fire-exhale-body { 0%,100% { transform: none; } 18% { transform: translate(6px,-6px) rotate(5deg); } 26%,65% { transform: translate(-8px,4px) rotate(-5deg); } 80% { transform: translate(-2px,1px); } }
+@keyframes dragon-fire-light { 0%,100% { opacity: 0; } 40%,65% { opacity: 1; } }
+@keyframes dragon-fire-hit { 0%,100% { translate: 0 0; } 20% { translate: -4px 2px; filter: brightness(1.8) sepia(.5); } 45% { translate: 4px -2px; } 70% { translate: -2px 1px; } }
+@keyframes dragon-party-damage { 0% { opacity: 0; transform: translate(-50%,10px) scale(.7); } 12%,70% { opacity: 1; transform: translate(-50%,-7px) scale(1); } 100% { opacity: 0; transform: translate(-50%,-23px); } }
+@media(prefers-reduced-motion:reduce) {
+  .battle-screen--dragon[data-dragon-fire='true'] .battle-enemy > img,.battle-screen--dragon[data-dragon-fire='true'] .battle-enemy::before,.battle-screen--dragon[data-dragon-fire='true'] .battle-enemy::after,.battle-screen--dragon[data-dragon-fire='true'][data-dragon-scorched='true'] .battle-allies > button { animation: none; }
+  .dragon-fire-title { animation: dragon-fire-shade 1.25s both; }
+  .dragon-party-damage { animation: dragon-fire-shade 2.65s both; transform: translateX(-50%); }
+  .battle-screen--dragon[data-dragon-scorched='true'] .battle-beat-track::after { animation: none; }
+}

@@ -1,0 +1,18 @@
+.past-time-passage { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:7; background:radial-gradient(ellipse at 50% 42%,#070919 8%,#252343d9 44%,#0b1024e6); animation:past-passage-reveal 1.5s ease-out both; }
+.past-time-passage-tunnel { position:absolute; inset:5% 10%; border-radius:50%; background:repeating-radial-gradient(ellipse at 50% 42%,transparent 0 9%,#b3a5dd22 10%,transparent 11% 20%); transform:perspective(450px) rotateX(15deg); }
+.past-time-memory { position:absolute; width:36%; max-width:340px; border:1px solid #e0d3aa88; border-radius:12px; background:#2d3549aa; box-shadow:0 0 30px #b5a3da22; opacity:.8; animation:past-memory-drift 7s ease-in-out infinite alternate; }
+.past-time-memory svg { width:100%; }
+.past-time-memory span { position:absolute; top:8%; left:0; right:0; text-align:center; color:#f6e4b6; font:700 clamp(11px,2vw,21px) serif; letter-spacing:.15em; }
+.past-time-memory--0 { left:3%; top:15%; rotate:-10deg; }
+.past-time-memory--1 { right:3%; top:24%; rotate:8deg; animation-delay:-3s; }
+.past-time-memory--2 { left:36%; top:7%; width:27%; opacity:.55; animation-delay:-5s; }
+.past-time-game { position:absolute; inset:0; z-index:60; background:#0b1024; }
+.past-time-game-card { position:absolute; z-index:8; top:57%; left:50%; translate:-50% 0; width:min(90%,480px); text-align:center; color:#f4e8cb; }
+.past-time-game-card h1 { font-size:28px; font-weight:900; margin-bottom:14px; }
+.past-time-game-card p { margin:10px 0; }
+.past-time-game-card button { margin-top:20px; padding:12px 25px; border:1px solid #c7b797; border-radius:10px; background:#514763; }
+@keyframes past-passage-reveal { from { opacity:0; } to { opacity:1; } }
+@keyframes past-memory-drift { to { transform:translateY(-8px); } }
+@media(prefers-reduced-motion:reduce) { .past-time-passage,.past-time-memory { animation:none; } }
+.past-time-passage--memories { right:22%; bottom:30%; background:linear-gradient(90deg,#10152a66,transparent); }
+.past-time-passage--memories .past-time-passage-tunnel { opacity:.3; }

@@ -1,0 +1,13 @@
+{
+  "generator": "Built-in image_gen",
+  "asset": "src/assets/time-hole-campus-realm-subtle.png",
+  "editSource": "src/assets/time-hole-realm.png",
+  "references": [
+    {
+      "kind": "user-provided",
+      "description": "高崎健康福祉大学の白い格子状の校舎と緑色の窓の写真"
+    }
+  ],
+  "intent": "元の深い藍色と紫の雲を保ち、少数の校舎を背景に溶け込ませる",
+  "prompt": "Use case: precise-object-edit.\nAsset: background for a horizontal side-scrolling game.\nImage 1 is the ORIGINAL EDIT TARGET and the strict reference for composition, brightness, color and atmosphere. Image 2 is an architectural reference ONLY.\n\nMake a restrained edit to Image 1: quietly weave a FEW modern Japanese university buildings into the existing fantastical time-hole landscape. The landscape must remain dominant. Preserve the original indigo darkness, muted violet clouds, silver-cyan streams, weathered floating rocks, delicate antique-gold clock rings and vast empty central flight corridor. Match the original exposure and saturation exactly; do not brighten the scene or introduce a warm festival glow.\n\nReplace only five of the small existing distant castle structures with university buildings inspired by Image 2: flat roofs, white structural grid and regular green glass window bands. Two buildings may be moderately legible, the others farther away and partly hidden in mist; each should be modestly sized, the largest about 8% of image width. Place them on the existing rock islands at varied distances near the upper and lower edges. Do not add sprawling campus islands or repeat a whole campus. Replace the remaining traditional rooftops with natural rock formations so there are no pagodas or castles left.\n\nIntegrate the few university buildings into the SAME painterly material and moonlit atmospheric perspective as the original: their white walls read as subdued slate blue and lavender in shadow, their green windows read as faint dark teal, lower portions dissolve behind violet cloud wisps, only very few dim windows. No crisp bright white facades, no orange floodlights, no extensive tents, no saturated green trees, no daylight collage. The buildings should feel discovered within the original dreamscape, not pasted on top or made the focal point. Keep original cloud shapes and their distribution, light rivers, clock arcs, negative space, overall scale, and 3:2 aspect ratio as unchanged as possible. No text, UI, characters or watermark."
+}

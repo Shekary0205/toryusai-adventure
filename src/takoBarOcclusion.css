@@ -1,0 +1,29 @@
+.tako-arm-layer { position: absolute; inset: 0; z-index: 32; pointer-events: none; overflow: hidden; }
+.tako-arm-band { position: absolute; left: 0; width: 100%; contain: layout paint; }
+.tako-arm-band canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: tako-arm-enter 1100ms 450ms cubic-bezier(.2,.7,.2,1) both; --arm-from: -105%; }
+.tako-arm-drift { position: absolute; inset: 0; transform-origin: 0 80%; }
+.tako-arm-drift:nth-child(2) { transform-origin: 100% 80%; }
+.tako-arm-drift:nth-child(2) canvas { --arm-from: 105%; animation-delay: 600ms; }
+/* 吸盤ごとの更新はせず、左右の足を別々の周期でゆっくり伸縮・しならせる。 */
+.tako-arm-layer[data-state='wrapped'] .tako-arm-drift { animation: tako-arm-undulate 3200ms ease-in-out infinite; will-change: transform; }
+.tako-arm-layer[data-state='wrapped'] .tako-arm-drift:nth-child(2) { animation-duration: 4100ms; animation-direction: reverse; }
+@keyframes tako-arm-undulate {
+  0%, 100% { transform: translate3d(0, 0, 0) skewY(0) scaleY(1); }
+  25% { transform: translate3d(0, -2px, 0) skewY(.22deg) scaleY(1.045); }
+  75% { transform: translate3d(0, 2px, 0) skewY(-.22deg) scaleY(.96); }
+}
+@keyframes tako-arm-enter { from { transform: translateX(var(--arm-from)); } to { transform: translateX(0); } }
+.tako-arm-layer[data-state='retracting'] .tako-arm-band { opacity: 0; transition: opacity 650ms ease; }
+.battle-screen--oni[data-past-tako='true'] .battle-answer-note { z-index: 40; }
+.tako-bind-announcement { position: absolute; top: var(--tako-notice-top, 40%); left: 50%; translate: -50% -50%; width: min(94%, 520px); padding: 10px 16px; text-align: center; color: #f5d8bf; background: linear-gradient(90deg, transparent, #221b25e8 18% 82%, transparent); text-shadow: 0 2px 7px #000; animation: tako-bind-call 1800ms ease both; }
+.tako-bind-announcement span { display: block; font-size: 10px; letter-spacing: .22em; }
+.tako-bind-announcement strong { display: block; font-size: clamp(22px, 5vw, 36px); font-weight: 900; letter-spacing: .1em; }
+.tako-bind-announcement small { font-size: 11px; }
+@keyframes tako-bind-call { 0% { opacity: 0; transform: translateY(12px) scale(.94); } 18%, 77% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+.battle-screen[data-tako-obscured='true'] .battle-beat-track { opacity: 0; }
+.tako-arm-layer[data-paused='true'] * { animation-play-state: paused !important; }
+.tako-arm-layer[data-state='retracting'] .tako-bind-announcement { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .tako-bind-announcement, .tako-arm-band canvas, .tako-arm-layer[data-state='wrapped'] .tako-arm-drift { animation: none; will-change: auto; }
+  .tako-arm-layer .tako-arm-band { transition: none; }
+}

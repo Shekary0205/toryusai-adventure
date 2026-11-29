@@ -1,0 +1,29 @@
+.dragon-tail-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 42; pointer-events: none; }
+.battle-screen--dragon[data-dragon-tail='true'] .battle-enemy > img { animation: dragon-tail-windup 2s both; transform-origin: 50% 85%; }
+.battle-screen--dragon[data-dragon-tail='true'] .battle-enemy::before, .battle-screen--dragon[data-dragon-tail='true'] .battle-enemy::after { animation: dragon-tail-windup 2s both; transform-origin: 50% var(--fx-o85); }
+.battle-screen--dragon[data-dragon-tail='true'][data-dragon-bar-gone='true'] .battle-question-panel { animation: dragon-tail-impact .45s both; }
+/* The track retains its layout and clock; only the marker survives visually. */
+.battle-screen--dragon[data-dragon-bar-gone='true'] .battle-beat-track {
+  background: none !important; border-color: transparent !important; box-shadow: none !important;
+  clip-path: none !important; border-radius: 0; overflow: visible; animation: none !important;
+}
+.battle-screen--dragon[data-dragon-bar-gone='true'] .battle-beat-track::after,
+.battle-screen--dragon[data-dragon-bar-gone='true'] [data-timing-zone],
+.battle-screen--dragon[data-dragon-bar-gone='true'] [data-timing-zone] > span { visibility: hidden !important; opacity: 0; }
+.battle-screen--dragon[data-dragon-bar-gone='true'] [data-rhythm-marker] > div {
+  background: linear-gradient(90deg,#287344,#61dc83 50%,#3f9f60) !important;
+  box-shadow: 0 0 5px #4ade8044 !important;
+  height: 24px; width: 10px; border-radius: 80% 12% 75% 20% / 65% 20% 70% 35%;
+  transform-origin: 50% 90%; opacity: .82;
+  animation: dragon-marker-wilt 1.8s ease-in-out infinite alternate;
+}
+@keyframes dragon-marker-wilt { from { transform: translateY(4px) rotate(-18deg) skewX(-12deg) scaleY(.75); } to { transform: translateY(6px) rotate(13deg) skewX(16deg) scaleY(.6); } }
+@keyframes dragon-tail-windup { 0%,100% { transform: none; } 30% { transform: rotate(-7deg) translateY(-7px); } 55% { transform: rotate(5deg) translateY(9px); } 70% { transform: rotate(-2deg); } }
+@keyframes dragon-tail-impact { 0%,100% { transform: none; } 20% { transform: translateY(5px); } 45% { transform: translate(-3px,-3px); } 70% { transform: translate(2px,1px); } }
+@media(prefers-reduced-motion:reduce) {
+ .battle-screen--dragon[data-dragon-tail='true'] .battle-enemy > img,
+ .battle-screen--dragon[data-dragon-tail='true'] .battle-enemy::before,
+ .battle-screen--dragon[data-dragon-tail='true'] .battle-enemy::after,
+ .battle-screen--dragon[data-dragon-tail='true'][data-dragon-bar-gone='true'] .battle-question-panel { animation: none; }
+ .battle-screen--dragon[data-dragon-bar-gone='true'] [data-rhythm-marker] > div { animation: none; transform: translateY(5px) rotate(15deg) skewX(12deg) scaleY(.65); }
+}

@@ -1,0 +1,14 @@
+.second-memory-layer{position:absolute;inset:0;z-index:5;background:#100918;overflow:auto;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center}
+.second-answer-result{font-size:11px;text-align:center;color:#e1c6a4;margin:4px 0 12px}
+.memory-game{width:min(100%,860px);flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.memory-game header{text-align:center;padding:4px 0 12px}.memory-game small{color:#df9ebc;letter-spacing:.2em;font-size:10px}.memory-game h2{font:800 clamp(21px,4vw,34px) serif;margin:8px 0}.memory-game header p{font-size:12px;line-height:1.65;margin:4px auto;max-width:540px;color:#d8bfd5}
+.memory-playfield{position:relative;width:100%;max-width:min(100%,calc(58dvh * 10 / 7));align-self:center;aspect-ratio:10/7;touch-action:none;border:0;border-radius:0;overflow:hidden;flex-shrink:0}
+.memory-playfield canvas{width:100%;height:100%;display:block}
+.memory-start{position:absolute;inset:0;background:#0b0718c9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;gap:18px}.memory-start p{font-size:13px;line-height:1.8;max-width:370px}
+.memory-game footer{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;min-height:68px;padding:12px 0}.memory-game footer b{font-size:14px;color:#ffe2b8}.memory-game footer span{font-size:10px;color:#bba4c4}
+
+.memory-game button{border:1px solid #cd9cb58a;border-radius:10px;color:#ffecdc;background:#35233d;padding:12px;cursor:pointer;font-weight:700;font-size:13px;touch-action:manipulation}
+.memory-game button:hover{background:#67405c}.memory-game button:focus-visible,.memory-playfield:focus-visible{outline:2px solid #ffe0a2;outline-offset:3px}.memory-game button:disabled{opacity:.5;cursor:wait}
+.second-memory-layer{z-index:70;color:#f9e7f3}
+.memory-feedback{flex-basis:100%;margin:0;font-size:11px;line-height:1.6;color:#dac8de;min-height:1.6em}
+@media(max-height:560px) and (min-aspect-ratio:13/10){.memory-game{display:grid;grid-template-columns:35% 1fr;column-gap:16px;align-items:center}.memory-game header{grid-column:1;grid-row:1}.memory-playfield{grid-column:2;grid-row:1/3;max-width:calc(73dvh * 10 / 7)}.memory-game footer{grid-column:1;grid-row:2}.memory-game h2{font-size:22px}}

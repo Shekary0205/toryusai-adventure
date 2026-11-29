@@ -1,0 +1,15 @@
+.star-ring-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.star-ring-orbit { fill: none; stroke: #dbd0ff44; stroke-width: 1; stroke-dasharray: 2 10; }
+.star-ring-target { fill: none; stroke: #ffe1a4; stroke-width: 2.5; }
+.star-ring-target-glow { fill: none; stroke: #ffda9629; stroke-width: 12; }
+.star-ring-target-halo { fill: none; stroke: #d39235; stroke-width: 8.5; stroke-opacity: .15; }
+.star-ring-target-halo + .star-ring-target-halo { stroke-width: 16.5; stroke-opacity: .07; }
+.star-ring-approach { fill: none; stroke: #d0b8ff; stroke-width: 3.5; }
+.star-ring-approach[data-close='true'] { stroke: #fff6d7; }
+.star-ring-approach-glow { fill: none; stroke: #a98bea; stroke-width: 15.5; stroke-opacity: .1; }
+.star-ring-approach-glow--1 { stroke-width: 29.5; stroke-opacity: .07; }
+.star-ring-approach-glow[data-close='true'] { stroke: #ffd790; stroke-width: 17.5; }
+.star-ring-approach-glow--1[data-close='true'] { stroke-width: 33.5; }
+.star-ring-burst { fill: none; stroke: #b8f5d2; stroke-width: 3; transform-origin: 160px 160px; animation: star-ring-release 470ms ease-out both; }
+@keyframes star-ring-release { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
+@media (prefers-reduced-motion: reduce) { .star-ring-burst { display: none; } }

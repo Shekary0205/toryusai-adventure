@@ -1,0 +1,18 @@
+/* Coordinates use the map canvas, so the portal stays over the gate while zooming. */
+.past-time-hole { position:absolute; left:80%; top:5%; width:20%; aspect-ratio:1; z-index:6; pointer-events:none; animation:past-hole-arrive 1.5s ease-out both; }
+.past-time-hole-body { position:absolute; inset:0; transform:rotate(-12deg) scaleX(.8); }
+.past-time-hole-halo { position:absolute; inset:-24%; border-radius:50%; background:radial-gradient(ellipse,#09081dc7 28%,#6648b761 46%,#b6a4ef20 58%,transparent 72%); animation:past-hole-breathe 4s ease-in-out infinite alternate; }
+.past-time-hole-vortex { position:absolute; inset:8%; border-radius:50%; background:repeating-conic-gradient(from 25deg,#15102f 0deg,#302258 38deg,#b9b3eaa6 58deg,#6248a7 70deg,#15102f 90deg); box-shadow:0 0 1.2cqw #a194ff99,inset 0 0 1.5cqw #d1d2ff80; animation:past-hole-turn 12s linear infinite; }
+.past-time-hole-core { position:absolute; inset:20%; border-radius:50%; background:radial-gradient(ellipse at 45% 45%,#02030b 35%,#080817 61%,#2f225dc9 78%,transparent); box-shadow:0 0 1.5cqw #080816; }
+.past-time-hole-ring { position:absolute; inset:6%; border:.25cqw solid #d5ddf5bb; border-left-color:#67618f55; border-bottom-color:#8c84bc44; border-radius:50%; box-shadow:0 0 .7cqw #9899e5; animation:past-hole-turn 8s linear infinite reverse; }
+.past-time-hole-ring--outer { inset:-3%; border-width:.12cqw; border-style:dashed; opacity:.5; animation-duration:24s; }
+.past-time-hole-mote { position:absolute; left:50%; top:50%; width:.4cqw; height:.2cqw; background:#e2dbff; box-shadow:0 0 .5cqw #c8adff; animation:past-hole-infall 3.8s var(--hole-delay) linear infinite; }
+.past-time-hole-shadow { position:absolute; left:1%; right:1%; bottom:-5%; height:18%; border-radius:50%; background:radial-gradient(ellipse,#0e102bb3,transparent 70%); }
+@keyframes past-hole-arrive { from { opacity:0; transform:scale(.6); } to { opacity:1; transform:scale(1); } }
+@keyframes past-hole-turn { to { rotate:360deg; } }
+@keyframes past-hole-breathe { to { opacity:.7; transform:scale(1.06); } }
+@keyframes past-hole-infall { from { opacity:0; transform:rotate(var(--hole-angle)) translateX(9cqw) scale(1); } 20% { opacity:.85; } to { opacity:0; transform:rotate(calc(var(--hole-angle) + 110deg)) translateX(3cqw) scale(.2); } }
+@media(prefers-reduced-motion:reduce) { .past-time-hole,.past-time-hole * { animation:none; } .past-time-hole-mote { display:none; } }
+button.past-time-hole { border:0; padding:0; background:transparent; cursor:pointer; pointer-events:auto; }
+button.past-time-hole:focus-visible { outline:3px solid #f4e2ad; outline-offset:6px; border-radius:50%; }
+button.past-time-hole:hover .past-time-hole-halo { filter:brightness(1.25); }

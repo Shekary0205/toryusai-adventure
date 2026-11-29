@@ -1,0 +1,12 @@
+{
+  "title": "藤龍祭2026出展紹介アドベンチャー",
+  "description": "高崎健康福祉大学の学園祭「藤龍祭」出展紹介アドベンチャー。会場マップを探索してブースをめぐり、スタンプを集めよう。",
+  "language": "ja",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

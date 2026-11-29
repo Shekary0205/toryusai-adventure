@@ -1,0 +1,28 @@
+.star-projectile-attack { position: absolute; inset: 0; z-index: 44; overflow: hidden; pointer-events: none; }
+.star-projectile-attack[data-active='false'] { visibility: hidden; }
+.star-throw-charge { position: absolute; top: 0; left: 0; width: 1px; height: 1px; color: #ffe18b; opacity: 0; }
+[data-charging='true'] .star-throw-charge { opacity: 1; }
+/* Glows are still gradients sized and scaled with each star, instead of drop-shadow / blur filters re-run every frame. */
+.star-throw-charge::before { content: ''; position: absolute; width: 68px; height: 68px; left: -34px; top: -34px; border-radius: 50%; background: radial-gradient(closest-side, #ffd88d75 35%, #ffd88d2f 50%, #ffd88d14 60%, #ffd88d06 70%, transparent 80%); transform: scale(calc(.35 + var(--star-charge, 0) * .8)); }
+.star-throw-charge > svg { position: absolute; width: 40px; height: 40px; left: -20px; top: -20px; transform: scale(calc(.35 + var(--star-charge, 0) * .8)) rotate(calc(var(--star-charge, 0) * 70deg)); }
+.star-throw-charge i { position: absolute; inset: -29px; border-radius: 50%; background: radial-gradient(circle, #fff0aa88, #bc8fe633 35%, transparent 70%); transform: scale(calc(.5 + var(--star-charge, 0) * .65)); }
+.star-throw-charge i:nth-of-type(2) { inset: -3px -42px; background: linear-gradient(90deg, transparent, #fff3d5, transparent); }
+.star-throw-charge i:nth-of-type(3) { inset: -42px -2px; background: linear-gradient(transparent, #fff3d5, transparent); }
+.thrown-star { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; color: var(--star-tint); will-change: transform; }
+.thrown-star-body { position: absolute; width: clamp(29px, 6vw, 43px); aspect-ratio: 1; translate: -50% -50%; transform: rotate(var(--star-spin)) scale(var(--star-size, 1)); }
+.thrown-star-body svg { display: block; width: 100%; height: 100%; }
+/* The old drop-shadow(0 0 5px tint) drop-shadow(0 2px 2px #372339aa), pre-rendered under the star (tools/make_star_glow.py): it turns and scales with the body as the filter did. */
+.thrown-star-body::before { content: ''; position: absolute; inset: -56.25%; z-index: -1; background: var(--star-glow) 0 0 / 100% 100% no-repeat; }
+/* The old 13px trail with blur(2px): 2px wider each side, the blurred side edges drawn by a mask (the ends are hidden by the star or transparent). */
+.thrown-star-trail { position: absolute; width: 17px; height: 85px; top: -75px; left: -8px; background: linear-gradient(transparent, color-mix(in srgb, var(--star-tint) 60%, transparent)); border-radius: 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #00000029 1px, #00000080 2px, #000000d6 3px, #000 4px, #000 calc(100% - 4px), #000000d6 calc(100% - 3px), #00000080 calc(100% - 2px), #00000029 calc(100% - 1px), transparent); mask-image: linear-gradient(90deg, transparent, #00000029 1px, #00000080 2px, #000000d6 3px, #000 4px, #000 calc(100% - 4px), #000000d6 calc(100% - 3px), #00000080 calc(100% - 2px), #00000029 calc(100% - 1px), transparent); transform: rotate(var(--star-trail-angle, 0deg)); transform-origin: bottom; }
+.thrown-star[data-hit='true'] .thrown-star-body { transform: scale(calc(1.1 + var(--star-burst) * .5)) rotate(var(--star-spin)); opacity: calc(1 - var(--star-burst) * 2); }
+.thrown-star[data-hit='true'] .thrown-star-trail { display: none; }
+.thrown-star-impact strong { position: absolute; left: 0; top: 0; translate: -50% -100%; transform: translateY(calc(var(--star-burst) * -28px)); color: #ffe1ba; font-size: clamp(20px, 5vw, 28px); font-weight: 900; text-shadow: 0 2px 0 #623047, 0 0 8px #1f1228; }
+.thrown-star-impact i { position: absolute; width: 6px; height: 6px; background: var(--star-tint); border: 1px solid #fff6d3; transform: translate(calc(var(--spark-x) * var(--star-burst)), calc(var(--spark-y) * var(--star-burst))) rotate(45deg) scale(calc(1 - var(--star-burst) * .5)); box-shadow: 0 0 7px var(--star-tint); }
+.battle-allies > button[data-star-hit] { animation: thrown-star-card-hit 380ms ease-out both !important; }
+.star-projectile-attack[data-paused='true'] *, .battle-screen:has(.star-projectile-attack[data-paused='true']) [data-star-hit] { animation-play-state: paused !important; }
+@keyframes thrown-star-card-hit { 0%, 100% { transform: none; } 20%, 60% { transform: translateX(-3px); border-color: #ffe0a3; filter: brightness(1.4); } 40%, 80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .battle-allies > button[data-star-hit] { animation: none !important; border-color: #ffe0a3 !important; }
+  .thrown-star-trail, .star-throw-charge i { display: none; }
+}

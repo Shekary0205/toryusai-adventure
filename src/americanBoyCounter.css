@@ -1,0 +1,116 @@
+.american-counter {
+  position: absolute; inset: 0; z-index: 44; overflow: hidden; pointer-events: none;
+  --ab-delay: 0ms; --ab-origin-x: 50%; --ab-origin-y: 30%;
+  --ab-target-x: 50%; --ab-target-y: 90%;
+  --ab-contact-y: 51%;
+  color: #fff6dc; isolation: isolate;
+}
+/* A single visible-time clock drives every layer and the damage callback. */
+.american-counter *, .american-counter *::before, .american-counter *::after {
+  animation-duration: var(--ab-duration);
+  animation-delay: var(--ab-delay);
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+.american-counter-shade {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, #25191dea, #130e21f5 74%);
+  animation-name: ab-shade;
+}
+.american-counter-speed {
+  position: absolute; inset: -65%; opacity: 0;
+  background: repeating-conic-gradient(from 7deg at 50% 50%, transparent 0deg 10deg, #ffe6aacc 10.1deg 10.5deg, transparent 10.8deg 19deg, #d7544377 19.2deg 20deg, transparent 20.3deg 26deg);
+  mask-image: radial-gradient(ellipse, transparent 10%, #000 42%, transparent 69%);
+  animation-name: ab-speed;
+}
+.american-counter-banner {
+  position: absolute; top: 9%; left: -5%; width: 110%; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 24px; border-block: 2px solid #ffd780;
+  background: linear-gradient(90deg, #9e322100, #a6382be8 24%, #742921f5 70%, #9e322100);
+  text-align: center; transform: rotate(-5deg); animation-name: ab-banner;
+}
+.american-counter-banner span { font-size: clamp(11px, 2.6vw, 14px); font-weight: 800; letter-spacing: .15em; }
+.american-counter-banner strong { font-size: clamp(25px, 6vw, 48px); font-weight: 1000; font-style: italic; line-height: 1.2; text-shadow: 3px 3px #541e21; }
+.american-counter-fighter {
+  position: absolute; left: 50%; top: 47%; width: min(72vw, 46dvh, 420px);
+  aspect-ratio: 1086 / 1449; translate: -50% -50%;
+  animation-name: ab-lunge; transform-origin: 50% 55%;
+}
+.american-counter-art { position: relative; width: 100%; height: 100%; }
+/* Body, arm and their pre-rendered drop-shadow(0 5px 2px #331a19) drop-shadow(0 0 26px #faba4744),
+   stacked shadows first. Each arm layer turns about the shoulder, in % of the art box. */
+.american-counter-art svg, .american-counter-arm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.american-counter-shadow { position: absolute; max-width: none; }
+.american-counter-arm { animation-name: ab-arm; }
+.american-counter-afterimage { position: absolute; inset: 0; animation-name: ab-afterimage; }
+.american-counter-afterimage img { width: 100%; height: 100%; object-fit: contain; filter: sepia(.4) drop-shadow(0 0 12px #ffcf75); }
+.american-counter-contact { position: absolute; left: 50%; top: var(--ab-contact-y); width: min(63vw, 44dvh, 360px); aspect-ratio: 1; translate: -50% -50%; }
+.american-counter-fist { position: absolute; inset: 6%; animation-name: ab-fist; }
+/* The shadow sits on the still drawing inside the moving fist, so it is not redrawn as the fist flies. */
+.american-counter-fist svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 0 #552717) drop-shadow(0 0 12px #ffe8ac88); }
+.american-counter-burst {
+  position: absolute; inset: -28%; background: #ffe9ac;
+  clip-path: polygon(50% 0,56% 30%,73% 9%,68% 35%,100% 23%,78% 46%,98% 62%,73% 62%,87% 91%,61% 76%,49% 100%,44% 73%,18% 93%,28% 66%,0 72%,24% 50%,3% 28%,33% 35%,27% 4%,45% 29%);
+  animation-name: ab-burst;
+}
+.american-counter-ring { position: absolute; inset: 4%; border: 6px solid #ffeec0; border-radius: 50%; box-shadow: 0 0 24px #ed9328, inset 0 0 20px #ed9328; animation-name: ab-ring; }
+.american-counter-ring--second { border-width: 2px; border-color: #df6f47; animation-name: ab-ring-second; }
+.american-counter-impact-word { position: absolute; top: 68%; left: 45%; width: max-content; font-size: clamp(42px, 12vw, 94px); font-weight: 1000; font-style: italic; line-height: 1; color: #fff2c9; -webkit-text-stroke: 2px #602d20; paint-order: stroke fill; text-shadow: 4px 5px #9d3725; animation-name: ab-word; }
+.american-counter-spark { position: absolute; top: 50%; left: 50%; width: 25%; height: 5px; border-radius: 50%; background: #ffda84; transform-origin: 0 50%; animation-name: ab-spark; }
+.american-counter-target { position: absolute; left: var(--ab-target-x); top: var(--ab-target-y); width: var(--ab-target-width); height: var(--ab-target-height); translate: -50% -50%; border: 3px solid #ffd884; border-radius: 15px; background: #f19a3322; box-shadow: 0 0 26px #ffbd6077; animation-name: ab-target; }
+.american-counter-target span { position: absolute; top: -32px; left: 50%; translate: -50% 0; font-size: 32px; line-height: 1; font-weight: 1000; color: #ffce90; text-shadow: 2px 2px #702b21, -2px -2px #702b21; }
+.american-counter-report { position: absolute; top: 73%; left: 50%; translate: -50% 0; width: min(92%, 500px); display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 10px 12px; border-block: 1px solid #eec47b99; background: linear-gradient(90deg, #21131e00, #21131eef 12%, #21131eef 88%, #21131e00); text-align: center; animation-name: ab-report; }
+.american-counter-report strong { font-size: clamp(14px, 3.5vw, 20px); font-weight: 900; }
+.american-counter-report span { font-size: clamp(10px, 2.5vw, 12px); color: #edc692; }
+.battle-screen[data-american-counter='true'] .battle-target { visibility: hidden; }
+.battle-allies > button[data-american-hit='true'] { animation: ab-card-hit 380ms ease-out both !important; }
+@keyframes ab-shade { 0% { opacity: 0; } 10%, 68% { opacity: .97; } 100% { opacity: 0; } }
+@keyframes ab-banner { 0% { opacity: 0; transform: translateX(-80%) rotate(-5deg); } 12%, 31% { opacity: 1; transform: rotate(-5deg); } 43%, 100% { opacity: 0; transform: translateX(50%) rotate(-5deg); } }
+@keyframes ab-lunge {
+  0% { left: var(--ab-origin-x); top: var(--ab-origin-y); transform: scale(.42); opacity: 0; }
+  13% { left: 50%; top: 47%; transform: scale(.9) rotate(calc(var(--ab-direction) * 5deg)); opacity: 1; }
+  30.59% { transform: translateX(calc(var(--ab-direction) * 12px)) scale(.84) rotate(calc(var(--ab-direction) * 9deg)); opacity: 1; }
+  44.71% { transform: translateX(calc(var(--ab-direction) * -18px)) scale(1.2) rotate(calc(var(--ab-direction) * -5deg)); opacity: 1; }
+  51% { transform: translateX(calc(var(--ab-direction) * -18px)) scale(1.2) rotate(calc(var(--ab-direction) * -5deg)); opacity: 1; }
+  73% { left: 50%; top: 47%; transform: scale(.92); opacity: .9; }
+  100% { left: var(--ab-origin-x); top: var(--ab-origin-y); transform: scale(.42); opacity: 0; }
+}
+@keyframes ab-arm { 0%, 12% { transform: none; } 30.59% { transform: rotate(calc(var(--ab-direction) * 18deg)) scale(.92); } 44.71%, 51% { transform: translate(calc(var(--ab-direction) * -8.2873%), 2.4155%) rotate(calc(var(--ab-direction) * -38deg)) scale(1.18); } 76%, 100% { transform: none; } }
+@keyframes ab-afterimage { 0%, 30% { opacity: 0; transform: scale(.9); } 36% { opacity: .45; } 57%, 100% { opacity: 0; transform: translateX(calc(var(--ab-direction) * 60px)) scale(.7); } }
+@keyframes ab-speed { 0%, 27% { opacity: 0; transform: scale(.6) rotate(-3deg); } 42%, 50% { opacity: .85; transform: scale(1) rotate(0); } 80%, 100% { opacity: 0; transform: scale(1.4) rotate(4deg); } }
+@keyframes ab-fist {
+  0%, 30.59% { opacity: 0; transform: translate(calc(var(--ab-direction) * 70%), -48%) scale(.12) rotate(calc(var(--ab-direction) * 30deg)); }
+  35% { opacity: 1; transform: translate(calc(var(--ab-direction) * 57%), -42%) scale(.24) rotate(calc(var(--ab-direction) * 22deg)); }
+  44.71%, 51% { opacity: 1; transform: scale(1.12) rotate(calc(var(--ab-direction) * -12deg)); }
+  59% { opacity: 1; transform: scale(1.04) rotate(calc(var(--ab-direction) * -8deg)); }
+  74%, 100% { opacity: 0; transform: translateY(15%) scale(.7); }
+}
+@keyframes ab-burst { 0%, 44.6% { opacity: 0; transform: scale(.15) rotate(-12deg); } 44.71%, 49% { opacity: .95; transform: scale(1) rotate(0); } 64%, 100% { opacity: 0; transform: scale(1.3) rotate(7deg); } }
+@keyframes ab-ring { 0%, 44.6% { opacity: 0; transform: scale(.2); } 44.71% { opacity: 1; transform: scale(.55); } 74%, 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes ab-ring-second { 0%, 48% { opacity: 0; transform: scale(.3); } 50% { opacity: .9; transform: scale(.8); } 85%, 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes ab-word { 0%, 44.6% { opacity: 0; transform: scale(1.8) rotate(-20deg); } 46%, 57% { opacity: 1; transform: scale(1) rotate(-12deg); } 79%, 100% { opacity: 0; transform: translateY(12px) scale(1.1) rotate(-9deg); } }
+@keyframes ab-spark { 0%, 44.6% { opacity: 0; transform: rotate(var(--ab-angle)) translateX(10px) scaleX(.1); } 46% { opacity: 1; } 70%, 100% { opacity: 0; transform: rotate(var(--ab-angle)) translateX(210px) scaleX(.3); } }
+@keyframes ab-target { 0%, 44.6% { opacity: 0; transform: scale(1); } 45%, 64% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes ab-report { 0%, 6% { opacity: 0; transform: translateY(8px); } 15%, 84% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ab-card-hit { 0%, 100% { transform: none; } 15%, 45% { transform: translateX(-5px) rotate(-2deg); } 30%, 60% { transform: translateX(5px) rotate(2deg); } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .american-counter { --ab-contact-y: 48%; }
+  .american-counter-banner { top: 5%; left: 4%; width: 42%; }
+  .american-counter-banner strong { font-size: 22px; }
+  .american-counter-report { top: auto; bottom: 7%; left: 25%; width: 46%; }
+  .american-counter-fighter { width: 43dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .american-counter-speed, .american-counter-afterimage, .american-counter-spark,
+  .american-counter-burst, .american-counter-ring, .american-counter-impact-word { display: none; }
+  .american-counter-fighter { animation-name: ab-reduced-fighter; }
+  .american-counter-arm { animation: none; }
+  .american-counter-fist { animation-name: ab-reduced-fist; transform: scale(.7); }
+  .american-counter-banner, .american-counter-report { animation-name: ab-shade; transform: none; }
+  .american-counter-target { animation-name: ab-reduced-fist; transform: none; }
+  .battle-allies > button[data-american-hit='true'] { animation: none !important; }
+  @keyframes ab-reduced-fighter { 0% { opacity: 0; } 14%, 75% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes ab-reduced-fist { 0%, 44.6% { opacity: 0; } 48%, 75% { opacity: 1; } 100% { opacity: 0; } }
+}

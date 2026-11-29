@@ -1,0 +1,6 @@
+.purify-dialog[data-returning='true'] { overflow: hidden; background: rgba(8, 14, 22, var(--smoke-return-veil, 1)); outline: none; }
+.purify-dialog[data-returning='true']::backdrop { background: transparent; }
+.purify-dialog[data-returning='true']::before { opacity: var(--smoke-return-veil, 1); }
+.purify-dialog[data-returning='true'] .purify-shell { opacity: var(--smoke-return-content, 1); pointer-events: none; }
+.smoke-return-veil { position: fixed; inset: 0; z-index: 30; overflow: hidden; touch-action: none; }
+.smoke-return-veil canvas { display: block; width: 100%; height: 100%; pointer-events: none; }

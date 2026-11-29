@@ -1,0 +1,212 @@
+.battle-screen--dragon {
+  background: radial-gradient(ellipse at 50% 24%, #244c42, #102b2b 44%, #0a151c 85%);
+}
+.battle-screen--dragon .battle-stage { gap: clamp(4px, 1.4cqh, 12px); }
+.battle-screen--dragon .battle-enemy {
+  width: auto;
+  height: clamp(90px, 69cqh, 430px);
+  aspect-ratio: 3 / 4;
+  /* The shadow and glows are pre-blurred images (tools/make_dragon_assets.py) under the portrait, moving with
+     the same animation as the image, instead of a drop-shadow re-blurred around the breathing image every frame.
+     Its size never depended on content, so it can be the container its pseudo-elements query. */
+  isolation: isolate; container-type: size;
+}
+/* ::before is the drop shadow, ::after the casting (or, when trusted, the golden) glow. Both always exist so their animations stay in step with the image. */
+.battle-screen--dragon .battle-enemy::before, .battle-screen--dragon .battle-enemy::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  --fx-mx: .3939; --fx-mt: .25; --fx-mb: .3409; --fx-o80: calc(66% + 3.6px); --fx-o85: calc(69.143% + 4.2px);
+  /* The image is contain-fitted inside p-1: 4px in from the sides and 6px from the top and bottom. */
+  inset: calc(6px - var(--fx-mt) * (100% - 12px)) calc(4px - var(--fx-mx) * (100% - 8px)) calc(6px - var(--fx-mb) * (100% - 12px));
+  background: url('./assets/dragon-fx/enemy-shadow-44.webp') 0 0 / 100% 100% no-repeat;
+  transition: opacity .6s;
+}
+.battle-screen--dragon .battle-enemy::after { background-image: url('./assets/dragon-fx/enemy-cast-44.webp'); opacity: 0; }
+.battle-screen--dragon .battle-enemy > img { transition: filter .6s; }
+.battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::before { opacity: 0; }
+.battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::after { opacity: 1; }
+.battle-screen--dragon[data-dragon-story='guarded'][data-dragon-casting='true'] .battle-enemy > img { filter: brightness(1.25); }
+.battle-screen--dragon .battle-boss-plate { width: min(320px, 85%); }
+.battle-screen--dragon .battle-boss-plate > div:first-child { color: #e3f1d2; }
+.battle-screen--dragon .battle-question-panel { border-color: #a8d5b960 !important; }
+.battle-screen--dragon .battle-judgement-slot { height: 46px; }
+.dragon-scenery { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dragon-moon {
+  position: absolute; left: 50%; top: 41%; width: min(72vw, 49cqh); aspect-ratio: 1;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #cfeac71a, #94d5b909 65%, transparent 70%);
+  border: 1px solid #b8dcb525; box-shadow: 0 0 80px #71ccb51a, inset 0 0 35px #9ae5c312;
+}
+.dragon-floor-seal {
+  position: absolute; bottom: 12%; left: 50%; width: min(75vw, 460px); height: 55px;
+  transform: translateX(-50%); border: 1px solid #c6e6b94a; border-radius: 50%;
+  box-shadow: 0 0 22px #81d3b331, inset 0 0 18px #81d3b331;
+}
+.dragon-floor-seal i { position: absolute; inset: 6px 24px; border: 1px dashed #c6e6b947; border-radius: 50%; }
+.dragon-floor-seal i:nth-child(2) { inset: -8px -35px; border-style: solid; opacity: .3; }
+.dragon-floor-seal i:nth-child(3) { inset: 17px 80px; background: #c6e6b916; }
+.dragon-mist {
+  position: absolute; bottom: 2%; left: -30%; width: 140%; height: 24%; opacity: .4;
+  background: radial-gradient(ellipse, #92ccbe3a, transparent 66%);
+  animation: dragon-mist-drift 12s ease-in-out infinite alternate;
+}
+.dragon-mist--back { bottom: 31%; opacity: .22; animation-delay: -6s; }
+.dragon-mote {
+  position: absolute; bottom: 5%; width: 3px; height: 3px; border-radius: 50%;
+  background: #e1f6c0; box-shadow: 0 0 9px #bce4c6;
+  animation: dragon-mote-rise var(--mote-duration) var(--mote-delay) linear infinite;
+}
+.dragon-scenery[data-charging='true'] .dragon-floor-seal { box-shadow: 0 0 55px #a7f4c977, inset 0 0 35px #e3f8be66; }
+.dragon-battle-status {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px;
+  margin: 0 auto 6px; color: #c6e2d3; font-size: 10px; line-height: 1.4;
+}
+.dragon-battle-status b { font-size: 11px; color: #e2f5c6; letter-spacing: .08em; }
+.dragon-battle-status[data-bound='true'] b { color: #f6d996; }
+.dragon-bar-effects { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+/* An inline-size container, so the flight travels in cqw with translate instead of animating left. */
+.dragon-breath { position: absolute; inset: 0; container-type: inline-size; }
+.dragon-flight {
+  --dragon-width: clamp(360px, 100vw, 660px);
+  position: absolute; top: 50%; left: 0; width: var(--dragon-width);
+  animation: dragon-flight-cross var(--dragon-flight) var(--dragon-windup) linear both;
+  will-change: transform, translate; opacity: .92;
+}
+/* The pale rim and teal glow (formerly two drop-shadows over the moving silhouette) are one pre-blurred image that moves with it. */
+.dragon-flight-body { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; animation: dragon-flight-undulate .8s ease-in-out infinite alternate; }
+.dragon-flight-glow { position: absolute; inset: -16.541% -6.5% -18.045% -6.75%; background: url('./assets/dragon-fx/flight-glow-400.webp') 0 0 / 100% 100% no-repeat; }
+/* The flight is clamp(360px, 100vw, 660px) wide; wider screens get the glow drawn for a 600px dragon. */
+@media (min-width: 490px) { .dragon-flight-glow { inset: -10% -4.167% -11% -4.167%; background-image: url('./assets/dragon-fx/flight-glow-600.webp'); } }
+.dragon-flight-silhouette { position: absolute; inset: 0; background: #000; mask-size: contain; mask-position: center; mask-repeat: no-repeat; }
+.dragon-breath-charge {
+  position: absolute; inset: -18px -12px; border-radius: 50%;
+  background: radial-gradient(ellipse, #d4ffe466, #79d6ba22 40%, transparent 70%);
+  animation: dragon-charge var(--dragon-windup) ease-in both;
+}
+.dragon-breath-wake {
+  position: absolute; inset: -28px -10%; border-radius: 50%;
+  background: linear-gradient(0deg, transparent, #09232244, #04161899, #09232244, transparent);
+  animation: dragon-wake var(--dragon-flight) var(--dragon-windup) ease-in-out both;
+}
+.dragon-breath-impact { position: absolute; inset: 0; }
+/* The 90px ring (border and both glows) is a canvas 27px larger all round for the glow; translate(-50%, -50%) still centres it. */
+.dragon-breath-ring {
+  position: absolute; left: 50%; top: 50%; width: 144px; height: 144px;
+  animation: dragon-impact-ring .8s var(--dragon-impact) ease-out both;
+}
+.dragon-breath-ring + .dragon-breath-ring { animation-delay: calc(var(--dragon-impact) + 130ms); }
+.dragon-breath-spark {
+  position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; background: #f3f7cd;
+  border-radius: 1px; box-shadow: 0 0 8px #aaffd4;
+  animation: dragon-scatter .85s calc(var(--dragon-impact) + var(--spark-delay)) ease-out both;
+}
+.dragon-breath-screen { position: absolute; inset: 0; z-index: 39; pointer-events: none; }
+.dragon-breath-vignette { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: dragon-screen-veil var(--dragon-finish) ease both; }
+.dragon-breath-cutin {
+  position: absolute; top: 15%; left: 0; right: 0; padding: 17px 12px;
+  display: grid; gap: 3px; justify-items: center;
+  background: linear-gradient(90deg, transparent, #0c2526ed 20%, #0c2526ed 80%, transparent);
+  border-block: 1px solid #d6e9bb60; color: #edf4d6; text-shadow: 0 0 18px #a7e6cc80;
+  animation: dragon-cutin 1.65s cubic-bezier(.16,.8,.22,1) both;
+}
+.dragon-breath-cutin span { font-size: 10px; letter-spacing: .25em; }
+.dragon-breath-cutin strong { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(24px, 5vw, 40px); letter-spacing: .17em; }
+.dragon-breath-cutin small { font-size: 11px; color: #bdd8c7; letter-spacing: .08em; }
+.dragon-breath-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: dragon-soft-flash .65s var(--dragon-impact) ease-out both; }
+.battle-screen--dragon[data-dragon-casting='true'] .battle-beat-track { animation: dragon-bar-impact .35s 1950ms ease-out; }
+.battle-screen--dragon[data-dragon-bound='true'] .battle-beat-track { border-color: #c5ddb2 !important; box-shadow: 0 0 14px #b3e0b327; }
+/* At 50% the body reaches the centre, exactly on DRAGON_BREATH_MS.impact. */
+@keyframes dragon-flight-cross {
+  0% { translate: 0 0; transform: translate(-112%, -115%) rotate(-16deg) scale(.65); animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+  30% { translate: 14cqw 0; transform: translate(-90%, -95%) rotate(-9deg) scale(.85); animation-timing-function: cubic-bezier(.12,.55,.35,1); }
+  50% { translate: 50cqw 0; transform: translate(-50%, -50%) rotate(3deg) scale(1.12); animation-timing-function: cubic-bezier(.65,0,.9,.6); }
+  66% { translate: 68cqw 0; transform: translate(-24%, -23%) rotate(9deg) scale(1.03); }
+  100% { translate: 100cqw 0; transform: translate(18%, -170%) rotate(-19deg) scale(.65); }
+}
+@keyframes dragon-flight-undulate { from { transform: rotate(-2deg) translateY(-5px); } to { transform: rotate(2deg) translateY(5px); } }
+@keyframes dragon-charge { 0% { opacity: 0; transform: scaleX(.3); } 75% { opacity: 1; } 100% { opacity: 0; transform: scaleX(1.15); } }
+@keyframes dragon-wake { 0%,100% { opacity: 0; transform: scaleX(.3); } 50% { opacity: 1; transform: scaleX(1.2); } }
+@keyframes dragon-impact-ring { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.35); } 15% { opacity: .85; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(4); } }
+@keyframes dragon-scatter { 0% { opacity: 0; transform: translate(0,0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) rotate(150deg); } }
+@keyframes dragon-cutin { 0% { opacity: 0; transform: translateX(-18%) skewX(-8deg) scale(1.12); } 20% { opacity: 1; transform: translateX(1%) skewX(0) scale(1); } 32%,68% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(15%) scale(.94); } }
+@keyframes dragon-screen-veil { 0%,100% { opacity: 0; } 22%,72% { opacity: 1; } }
+@keyframes dragon-soft-flash { 0%,100% { opacity: 0; } 20% { opacity: 1; } }
+@keyframes dragon-bar-impact { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes dragon-mist-drift { from { transform: translateX(-7%); } to { transform: translateX(7%); } }
+@keyframes dragon-mote-rise { 0% { opacity: 0; transform: translateY(0); } 15%,65% { opacity: .65; } 100% { opacity: 0; transform: translate(22px, -38vh); } }
+
+/* The breath has three beats: draw in → rushing pass → bind and release. */
+.battle-screen--dragon[data-dragon-casting='true'] .battle-enemy > img {
+  animation: dragon-cast-recoil 3.9s both;
+  transform-origin: 50% 85%;
+}
+.battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::before, .battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::after { animation: dragon-cast-recoil 3.9s both; transform-origin: 50% var(--fx-o85); }
+.dragon-cinema-edge { position: absolute; left: 0; right: 0; height: clamp(12px, 3vh, 30px); background: #020d13e8; animation: dragon-letterbox var(--dragon-finish) ease both; }
+.dragon-cinema-edge--top { top: 0; transform-origin: top; }
+.dragon-cinema-edge--bottom { bottom: 0; transform-origin: bottom; }
+.dragon-inrushing-wind { position: absolute; inset: 0; }
+.dragon-inrushing-wind i { position: absolute; left: 50%; top: 50%; width: 170px; height: 1px; transform-origin: left; background: linear-gradient(90deg, transparent, #d8f3c9bb, transparent); animation: dragon-gather 850ms var(--wind-delay) cubic-bezier(.6,0,1,1) both; }
+.dragon-orbit { position: absolute; inset: -35px -5%; perspective: 500px; animation: dragon-orbit-envelope 1.35s 1350ms ease both; }
+/* The ring (top and right border, glow) is a canvas reaching 21px past each ring's box; the box still spins in 3D. */
+.dragon-orbit i { position: absolute; inset: 0; animation: dragon-orbit-spin .65s linear 4; }
+.dragon-orbit-ring { position: absolute; left: -21px; top: -21px; width: calc(100% + 42px); height: calc(100% + 42px); }
+.dragon-orbit i + i { inset: -12px 8%; opacity: .5; animation-direction: reverse; }
+.dragon-orbit--back { clip-path: inset(0 0 50% 0); }
+.dragon-orbit--front { clip-path: inset(50% 0 0 0); }
+.dragon-zone-clamp { position: absolute; left: 50%; top: -6px; bottom: -6px; transform: translateX(-50%); width: var(--dragon-open-width); animation: dragon-clamp .8s var(--dragon-impact) cubic-bezier(.2,.8,.25,1) both; }
+/* The zone narrows by moving the two brackets inwards (translate, on the compositor) instead of animating the width (layout every frame). */
+.dragon-zone-clamp i { position: absolute; top: 0; bottom: 0; width: 15px; border-block: 2px solid #ebffd6; box-shadow: 0 0 20px #a6ffd4aa; animation: dragon-clamp-left .8s var(--dragon-impact) cubic-bezier(.2,.8,.25,1) both; }
+.dragon-zone-clamp i:last-child { animation-name: dragon-clamp-right; }
+.dragon-zone-clamp i:first-child { left: -3px; border-left: 3px solid #ebffd6; border-radius: 12px 0 0 12px; }
+.dragon-zone-clamp i:last-child { right: -3px; border-right: 3px solid #ebffd6; border-radius: 0 12px 12px 0; }
+@keyframes dragon-cast-recoil { 0%,100% { transform: translateY(0) rotate(0) scale(1); } 18% { transform: translateY(8px) rotate(-6deg) scale(.94,1.03); } 28% { transform: translateY(-15px) rotate(5deg) scale(1.08,.98); } 50% { transform: translateY(-5px) rotate(1deg) scale(1.04); } 80% { transform: translateY(0) rotate(-1deg) scale(1); } }
+@keyframes dragon-letterbox { 0%,100% { transform: scaleY(0); } 18%,78% { transform: scaleY(1); } }
+@keyframes dragon-gather { 0% { opacity: 0; transform: rotate(var(--wind-angle)) translateX(210px) scaleX(.3); } 35% { opacity: .8; } 100% { opacity: 0; transform: rotate(var(--wind-angle)) translateX(8px) scaleX(.07); } }
+@keyframes dragon-orbit-envelope { 0% { opacity: 0; transform: scale(1.35); } 18% { opacity: .9; } 50% { opacity: .9; transform: scale(1); } 85% { opacity: .7; transform: scale(.35,.65); } 100% { opacity: 0; transform: scale(.28,.5); } }
+@keyframes dragon-orbit-spin { from { transform: rotateX(58deg) rotateZ(0deg); } to { transform: rotateX(58deg) rotateZ(360deg); } }
+@keyframes dragon-clamp { 0% { opacity: 0; transform: translateX(-50%) scaleY(1.4); } 12% { opacity: 1; } 70% { opacity: 1; transform: translateX(-50%) scaleY(1); } 100% { opacity: 0; transform: translateX(-50%) scaleY(1); } }
+@keyframes dragon-clamp-left { 0% { translate: 0; } 70%, 100% { translate: var(--dragon-clamp-shift); } }
+@keyframes dragon-clamp-right { 0% { translate: 0; } 70%, 100% { translate: calc(-1 * var(--dragon-clamp-shift)); } }
+@media (max-height: 700px) {
+  .battle-screen--dragon .battle-enemy { height: clamp(64px, 60cqh, 350px); }
+  .battle-screen--dragon .battle-judgement-slot { height: 28px; }
+  .battle-screen--dragon .battle-question-panel { padding: 8px 10px; }
+  .battle-screen--dragon .battle-question-heading { margin-bottom: 4px; }
+  .battle-screen--dragon .battle-question-text { font-size: 16px; line-height: 1.25; }
+  .battle-screen--dragon .battle-answer { padding: 7px 5px; min-height: 42px; font-size: 11px; }
+  .battle-screen--dragon .battle-answer-choices { gap: 6px; }
+  .battle-screen--dragon .battle-beat-hint { font-size: 9px; }
+  .battle-screen--dragon .battle-beat-track { height: 30px; }
+  .battle-screen--dragon .battle-allies { margin-top: 6px; gap: 5px; }
+  .battle-screen--dragon .battle-allies > button { padding: 5px; flex-wrap: nowrap; gap: 4px; }
+  .battle-screen--dragon .battle-allies > button > div { flex-basis: 0; }
+  .battle-screen--dragon .battle-allies img { width: 24px; height: 24px; }
+  .battle-screen--dragon .battle-allies > button > div > div:first-child { font-size: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .battle-screen--dragon .battle-allies > button > span:last-child:not(:first-child) { font-size: 9px; }
+  .dragon-battle-status { margin-bottom: 4px; font-size: 9px; }
+}
+@media (max-height: 500px) {
+  .battle-screen--dragon { overflow-y: auto; }
+  .battle-screen--dragon .battle-stage { min-height: 210px; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dragon-mist, .dragon-mote, .dragon-flight-body { animation: none; }
+  .dragon-breath-cutin { animation: dragon-soft-flash 2s both; }
+  .dragon-flight { left: 50%; width: min(90vw, 540px); transform: translate(-50%, -50%); animation: dragon-soft-flash var(--dragon-flight) var(--dragon-windup) both; }
+  .dragon-breath-spark, .dragon-breath-impact, .dragon-orbit, .dragon-inrushing-wind, .dragon-cinema-edge { display: none; }
+  .battle-screen--dragon[data-dragon-casting='true'] .battle-enemy > img, .battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::before, .battle-screen--dragon[data-dragon-casting='true'] .battle-enemy::after { animation: none; }
+  .dragon-zone-clamp { animation: dragon-soft-flash .8s var(--dragon-impact) both; width: var(--dragon-bound-width); }
+  .dragon-zone-clamp i { animation: none; }
+  .battle-screen--dragon[data-dragon-casting='true'] .battle-beat-track { animation: none; }
+}
+
+/* Size the verdict ribbon from both lines, independent of the compact stage slot. */
+.battle-screen--dragon .battle-judgement {
+  top: 50%;
+  bottom: auto;
+  height: max-content;
+  min-height: 78px;
+  padding-block: 12px;
+  translate: 0 -50%;
+}
+.battle-screen--dragon .battle-judgement-copy { gap: 5px; }
+.battle-screen--dragon .battle-judgement-caption { line-height: 1.5; }

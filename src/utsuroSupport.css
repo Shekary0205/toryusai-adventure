@@ -1,0 +1,47 @@
+.utsuro-support { position: absolute; inset: 0; z-index: 56; overflow: hidden; outline: none; isolation: isolate; color: #f5f5f5; --support-accent: #e5e5e5; --support-enter: 0; --support-opacity: 0; }
+.utsuro-support[data-support='dragon'] { --support-accent: #ffd58c; }
+/* Layers for the parts whose opacity or position changes every frame, so their shadows and filters are not repainted. */
+.utsuro-support-vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 100px #000a; opacity: var(--support-opacity); will-change: opacity; }
+.utsuro-support[data-support='dragon'] .utsuro-support-vignette { box-shadow: inset 0 0 100px #ed6a174d; }
+.utsuro-support canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.utsuro-support-heading { position: absolute; top: max(56px, 8%); inset-inline: 10px; z-index: 4; text-align: center; opacity: var(--support-opacity); text-shadow: 0 2px 8px #000, 0 0 20px #000; }
+.utsuro-support-heading > span { display: inline-block; color: var(--support-accent); font-size: 11px; letter-spacing: .3em; padding: 4px 24px; border-block: 1px solid currentColor; background: #100d18c9; }
+.utsuro-support-heading h2 { margin: 8px 0; color: var(--support-accent); font-family: 'Yu Mincho', serif; font-weight: 900; font-size: clamp(22px, 3.5vw, 42px); }
+.utsuro-support-guest { position: absolute; left: 2%; bottom: 16%; width: min(32vw, 330px); height: min(49dvh, 430px); opacity: var(--support-opacity); transform: translateX(calc((1 - var(--support-enter)) * -100px)); z-index: 1; will-change: transform; }
+.utsuro-support-guest img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: grayscale(1) drop-shadow(0 0 18px #dddddd70) drop-shadow(0 8px 18px #000); }
+.utsuro-support[data-support='dragon'] .utsuro-support-guest { width: min(39vw, 440px); height: min(59dvh, 530px); bottom: 10%; }
+.utsuro-support[data-support='dragon'] .utsuro-support-guest img { transform: scaleX(-1); filter: drop-shadow(0 0 22px #ffbb5560) drop-shadow(0 8px 18px #000); }
+.utsuro-support-result { position: absolute; bottom: max(28px, 6%); left: 50%; translate: -50% 0; z-index: 4; width: max-content; max-width: calc(100% - 28px); padding: 12px 24px; border-block: 1px solid var(--support-accent); background: linear-gradient(90deg, #0e0c15a0, #0e0c15f5 25%, #0e0c15f5 75%, #0e0c15a0); text-align: center; opacity: var(--support-opacity); }
+.utsuro-support-result span { display: block; margin-bottom: 6px; font-size: 11px; color: #ddd; }
+.utsuro-support-result strong { display: block; font-size: clamp(18px, 2.7vw, 30px); color: var(--support-accent); }
+.utsuro-opening-dialogue[data-speaker='oni'] .utsuro-opening-portrait { filter: grayscale(1) drop-shadow(0 3px 10px #0008); }
+@media (max-width: 600px) {
+  .utsuro-support-heading { top: 54px; }
+  .utsuro-support-guest { width: 46vw; height: 36dvh; bottom: 23%; left: 0; }
+  .utsuro-support[data-support='dragon'] .utsuro-support-guest { width: 54vw; height: 45dvh; bottom: 16%; }
+  .utsuro-support-result { bottom: 9%; padding: 10px 14px; }
+}
+@media (min-width: 700px) and (max-height: 620px) {
+  .utsuro-support-heading { top: 52px; left: 44%; }
+  .utsuro-support-heading h2 { font-size: 23px; }
+  .utsuro-support-guest { left: 46%; bottom: 3%; width: 25vw; height: 68dvh; }
+  .utsuro-support[data-support='dragon'] .utsuro-support-guest { left: 44%; bottom: 0; width: 31vw; height: 70dvh; }
+  .utsuro-support[data-support='dragon'] .utsuro-support-guest img { transform: none; }
+  .utsuro-support-result { left: 75%; bottom: 10%; max-width: 44%; padding: 8px; }
+  .utsuro-support-result strong { font-size: 18px; }
+}
+
+/* Reflected firelight binds the portrait and the battlefield to the breath. */
+.utsuro-support[data-support='dragon'] .utsuro-support-vignette {
+  background: radial-gradient(ellipse at 48% 38%, #ff8b221a, transparent 62%);
+  box-shadow: inset 0 -35px 100px #f34b124d, inset 0 0 90px #13050880;
+  opacity: var(--support-fire-light, 0);
+}
+.utsuro-support[data-support='dragon'] .utsuro-support-guest::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 60% 35%, #ffb64b55, transparent 64%);
+  mix-blend-mode: screen; opacity: var(--support-fire-light, 0); will-change: opacity;
+}
+.utsuro-support[data-support='dragon'][data-stage='impact'] .utsuro-support-result {
+  box-shadow: 0 0 32px #ed711529; border-color: #ffe8b6;
+}

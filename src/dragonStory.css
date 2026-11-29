@@ -1,0 +1,217 @@
+/* Story direction only. dragonBattle.css owns breath and timing-bar effects. */
+.dragon-story-scene {
+  --ds-ink: #f4edce; --ds-gold: #ddc38c; --ds-green: #a8d7bd;
+  position: absolute; inset: 0; z-index: 55; isolation: isolate; overflow: hidden;
+  display: flex; flex-direction: column; color: var(--ds-ink); outline: none;
+  background: #071c20; font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  animation: ds-scene-in .45s ease-out both; container-type: size;
+}
+.ds-world, .ds-world-grain, .ds-particles, .ds-dawn { position: absolute; inset: 0; pointer-events: none; }
+.ds-world { z-index: -1; background: radial-gradient(ellipse at 50% 31%, #38605a77, #102c30 49%, #06181d 95%); }
+.ds-world::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 100px #001216a6; background: linear-gradient(180deg, #06161d44, transparent 30%, #06161d88); }
+.ds-dawn { opacity: 0; background: radial-gradient(ellipse at 50% 32%, #f8d98b55, #8a926d25 45%, transparent 76%); transition: opacity 2s; }
+[data-warm='true'] > .ds-dawn, [data-warm='true'] > .ds-world > .ds-dawn { opacity: 1; }
+.ds-world-grain { opacity: .14; background-image: repeating-linear-gradient(0deg, transparent 0 3px, #bed0b00a 3px 4px), repeating-linear-gradient(90deg, transparent 0 5px, #a8cfa00a 5px 6px); }
+.ds-gate { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #bdd3b2; stroke-width: 1; opacity: .13; }
+.ds-gate text { fill: #cad7b5; stroke: none; font: 24px 'Yu Mincho', serif; letter-spacing: .12em; }
+.ds-particles i { position: absolute; left: var(--x); top: var(--y); width: 2px; height: 2px; border-radius: 50%; background: #eaddac; box-shadow: 0 0 8px #eacf88; animation: ds-mote var(--duration) var(--delay) ease-in-out infinite; }
+.ds-particles i:nth-child(3n) { width: 3px; height: 6px; border-radius: 80% 0 80% 0; }
+.ds-header { flex-shrink: 0; position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: max(18px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 0; }
+.ds-header > span { display: flex; align-items: center; gap: 12px; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: 11px; letter-spacing: .13em; color: #d0d7bf; white-space: nowrap; }
+.ds-header > span > i { width: 20px; height: 1px; background: #a3baa169; }
+.ds-header > div { display: flex; align-items: center; gap: 8px; }
+.ds-skip, .ds-sound { min-height: 40px; padding: 8px 12px; border: 1px solid #bac9a333; border-radius: 3px; background: #0a2429b3; color: #d7dfce; font-size: 10px; letter-spacing: .05em; cursor: pointer; transition: background .2s, border-color .2s; }
+.ds-skip span { padding-left: 8px; font-size: 15px; }
+.ds-skip:hover, .ds-sound:hover { border-color: #e7ce8a99; background: #345447; }
+.dragon-story-scene button:focus-visible { outline: 2px solid #f7e3a9; outline-offset: 4px; }
+.ds-stage { position: relative; flex: 1; min-height: 0; width: 100%; isolation: isolate; }
+.ds-orbit { position: absolute; left: 50%; top: 51%; width: min(68cqh, 74vw, 650px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 1px solid #c8dec125; border-radius: 50%; box-shadow: 0 0 80px #a2d6a512; }
+.ds-orbit > i { position: absolute; border: 1px solid #c8dec13b; border-radius: 50%; inset: 7%; }
+.ds-orbit > i:nth-child(2) { inset: -5%; border-style: dashed; opacity: .3; animation: ds-orbit 90s linear infinite; }
+.ds-orbit > i:nth-child(3) { inset: 15%; border-color: #c8dec118; }
+.ds-orbit > span { position: absolute; top: -17px; left: calc(50% - 17px); width: 34px; height: 34px; border: 1px solid #baceaf69; background: #12302f; color: #bac8a6; text-align: center; line-height: 32px; font-family: 'Yu Mincho', serif; transform: rotate(-12deg); }
+.ds-dragon-presence { position: absolute; inset: 4% 12% 0; display: flex; align-items: center; justify-content: center; transform-origin: 50% 78%; }
+.ds-dragon { position: relative; z-index: 2; display: block; height: min(100%, 61cqh); max-width: 100%; object-fit: contain; filter: drop-shadow(0 16px 24px #000a); animation: ds-dragon-breathe 5s ease-in-out infinite; }
+.ds-dragon-aura { position: absolute; left: 50%; top: 49%; width: min(440px, 65vw); height: 70%; transform: translate(-50%, -50%); background: radial-gradient(ellipse, #a5e2ba30, transparent 68%); }
+.ds-dragon-shadow { position: absolute; bottom: 0; left: 20%; width: 60%; height: 10%; border-radius: 50%; background: #01131577; filter: blur(12px); }
+.ds-copy { position: relative; z-index: 5; flex-shrink: 0; padding: 17px 20px 18px; text-align: center; background: radial-gradient(ellipse at 50% 45%, #092326d9, transparent 75%); }
+.ds-eyebrow { display: flex; align-items: center; justify-content: center; gap: 15px; color: #bccbb3; font-size: 10px; letter-spacing: .22em; }
+.ds-eyebrow > i { width: 30px; height: 1px; background: linear-gradient(90deg, transparent, #c1d0a75c); }
+.ds-eyebrow > i:last-child { transform: rotate(180deg); }
+.ds-copy h1 { margin: 9px 0 12px; font: 700 clamp(28px, 5vw, 52px)/1.45 'Hiragino Mincho ProN', 'Yu Mincho', serif; letter-spacing: .13em; color: #f9edc9; text-shadow: 0 0 32px #e8d19433, 0 2px 10px #0008; }
+.ds-copy p { margin: 0; color: #d4ddcd; font-size: clamp(11px, 1.7vw, 14px); line-height: 1.9; letter-spacing: .07em; text-wrap: balance; }
+.ds-footer { flex-shrink: 0; display: flex; align-items: center; gap: 22px; padding: 0 clamp(20px, 4vw, 48px) max(20px, env(safe-area-inset-bottom)); color: #a5bda0; }
+.ds-footer > span:first-child { white-space: nowrap; font-size: 9px; letter-spacing: .16em; opacity: .75; }
+.ds-scene-progress { height: 1px; background: #bdcfa22b; flex: 1; overflow: hidden; }
+.ds-scene-progress i { height: 100%; display: block; width: 100%; transform-origin: left; transform: scaleX(var(--scene-progress, 0)); background: #d4d4a1; }
+.ds-footer-mark { margin-left: auto; border: 1px solid #b1b69b5c; font: 16px/22px 'Yu Mincho', serif; width: 24px; height: 24px; text-align: center; opacity: .55; }
+
+/* A brief reveal opens the encounter; the battle itself has no cutscenes. */
+[data-scene='arrival'] .ds-dragon-presence { animation: ds-arrive 1s .05s cubic-bezier(.19,1,.22,1) both; }
+[data-scene='arrival'] .ds-copy { animation: ds-copy-in .5s .2s both; }
+[data-scene='arrival'] .ds-orbit { animation: ds-orbit-reveal .8s .1s both; }
+
+
+.ds-seal { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 72px; height: 72px; color: var(--seal-color); border-radius: 50%; background: #102d2cee; box-shadow: 0 0 25px color-mix(in srgb, var(--seal-color) 13%, transparent); }
+.ds-seal-ring { position: absolute; inset: 0; border: 1px solid var(--seal-color); border-radius: 50%; opacity: .8; }
+.ds-seal-ring::after { content: ''; position: absolute; inset: 5px; border: 1px dashed var(--seal-color); border-radius: 50%; opacity: .45; }
+.ds-seal b { font: 29px/1.1 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-weight: 600; }
+.ds-seal small { margin-top: 3px; font-size: 8px; letter-spacing: .15em; }
+.ds-future-path { position: absolute; inset: -10% 0 0; overflow: hidden; pointer-events: none; }
+.ds-future-path i { position: absolute; left: 50%; top: 25%; height: 95%; width: 70%; transform-origin: top center; transform: translateX(-50%) perspective(160px) rotateX(24deg); background: linear-gradient(90deg, transparent 5%, #d9dfa721 48%, #fff9d0bb 50%, #d9dfa721 52%, transparent 95%); mask-image: linear-gradient(transparent, #000 25%, #000); animation: ds-path-bloom 1.6s .2s both; }
+.ds-future-path i:nth-child(2) { width: 30%; filter: blur(14px); }.ds-future-path i:nth-child(3) { width: 90%; opacity: .3; }
+[data-scene='resolve'] .ds-dragon-presence { animation: ds-dragon-bow 2.5s both; }
+[data-scene='resolve'] .ds-future-path { animation: ds-resolve-light 2.6s both; }
+[data-scene='resolve'] .ds-copy { animation: ds-copy-in .6s .25s both; }
+[data-scene='resolve'] .ds-orbit { box-shadow: 0 0 140px #edcf7e30; border-color: #ead5a366; }
+.ds-resolve-seals { position: absolute; inset: 0; pointer-events: none; }
+.ds-resolve-seals > div { position: absolute; left: calc(25% + var(--memory-index) * 25%); bottom: 0; animation: ds-seal-converge 1.6s calc(var(--memory-index) * .16s) ease-in both; }
+
+/* The letter is readable until the player puts it away. */
+[data-scene='letter'] { background: #152823; }
+[data-scene='letter'] .ds-world { background: radial-gradient(ellipse at 50% 35%, #7b856244, #19362d 55%, #0e211e); }
+[data-scene='letter'] .ds-stage { display: flex; align-items: center; justify-content: center; padding: 18px 24px 0; }
+[data-scene='letter'] .ds-copy { padding-top: 14px; background: transparent; }
+[data-scene='letter'] .ds-copy h1 { font-size: clamp(24px, 3.8vw, 34px); margin-block: 6px; }
+[data-scene='letter'][data-letter='open'] .ds-copy .ds-eyebrow { display: none; }
+.ds-keepsake { position: relative; width: min(100%, 370px); height: 100%; max-height: 550px; display: grid; place-items: center; perspective: 1100px; }
+.ds-envelope { position: relative; width: min(100%, 350px); height: 210px; background: #ded5b7; border: 1px solid #f5eccb; box-shadow: 0 20px 50px #0005; transform: rotate(-5deg); animation: ds-envelope-arrive 1.7s both; }
+.ds-envelope::before { content: ''; position: absolute; inset: 0; background: linear-gradient(32deg, #c5b995 49.7%, transparent 50%) left/50.2% 100% no-repeat, linear-gradient(-32deg, #e6dcc1 49.7%, transparent 50%) right/50.2% 100% no-repeat; }
+.ds-envelope-flap { position: absolute; inset: -1px -1px 25%; background: #f0e5c6; clip-path: polygon(0 0, 100% 0, 50% 83%); filter: drop-shadow(0 3px 2px #46371f55); }
+.ds-envelope > span { position: absolute; top: 25px; width: 100%; text-align: center; color: #645d47; font: 11px 'Yu Mincho', serif; letter-spacing: .1em; }
+.ds-envelope > b { position: absolute; left: calc(50% - 22px); top: 104px; width: 44px; height: 44px; display: grid; place-items: center; font: 24px 'Yu Mincho', serif; border-radius: 50%; color: #eddbb5; background: #936b4a; border: 3px double #dab989; box-shadow: 0 2px 6px #4b2d2350; }
+.ds-letter-paper { position: relative; width: 100%; max-height: 100%; overflow-y: auto; padding: clamp(18px, 4cqh, 35px) 32px 20px; color: #414f42; background: #f1ead2; border: 1px solid #fdf6df; box-shadow: 0 10px 40px #00151066; animation: ds-letter-open .8s cubic-bezier(.2,.8,.2,1) both; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; scrollbar-width: thin; scrollbar-color: #b4ad91 transparent; }
+.ds-letter-paper::before { content: ''; position: absolute; inset: 9px; border: 1px solid #b9b38a55; pointer-events: none; }
+.ds-letter-rule { position: absolute; top: 0; bottom: 0; right: 24px; border-left: 1px solid #a9b49955; }
+.ds-letter-date { font-size: 9px; color: #7b8568; letter-spacing: .19em; }
+.ds-letter-paper h2 { margin: 14px 0 18px; font-size: clamp(19px, 3.4cqh, 25px); line-height: 1.8; letter-spacing: .14em; font-weight: 600; }
+.ds-letter-paper p { font-size: clamp(11px, 1.85cqh, 14px); line-height: 2; letter-spacing: .06em; margin: 12px 0; }
+.ds-letter-paper footer { display: flex; align-items: center; justify-content: end; gap: 12px; font-size: 11px; margin-top: 15px; letter-spacing: .1em; }
+.ds-letter-paper footer span { color: #ad6852; border: 2px solid #ad6852; width: 31px; height: 33px; display: grid; place-items: center; font-size: 22px; transform: rotate(-5deg); }
+.ds-letter-action { margin: 16px auto 0; padding: 13px 23px; display: flex; align-items: center; gap: 30px; min-height: 46px; color: #18372e; background: #e7d7ad; border: 1px solid #fff2cf; border-radius: 3px; cursor: pointer; box-shadow: 0 4px 18px #0002; font-size: 12px; font-weight: 700; letter-spacing: .1em; transition: background .2s, transform .2s; }
+.ds-letter-action:hover:not(:disabled) { background: #fff0c6; transform: translateY(-2px); }
+.ds-letter-action:disabled { opacity: .7; cursor: default; }
+[data-letter='saving'] .ds-letter-paper { animation: ds-letter-save 1.25s ease-in both; }
+.ds-keepsake-book { position: absolute; top: 50%; left: 50%; width: 210px; height: 275px; border-radius: 3px 12px 12px 3px; border: 1px solid #aab69e; background: #345b49; color: #e5d8af; box-shadow: 10px 12px 30px #0006, inset 8px 0 #1e3c2f; transform: translate(-50%, -50%); display: grid; place-items: center; text-align: center; font-family: 'Yu Mincho', serif; animation: ds-book-arrive 1.1s .65s both; }
+.ds-keepsake-book > div { position: absolute; inset: 16px 13px 16px 20px; border: 1px solid #b9c4a16b; }
+.ds-keepsake-book > span { font-size: 12px; letter-spacing: .17em; line-height: 2.4; }.ds-keepsake-book b { font-size: 22px; font-weight: 500; }
+.ds-keepsake-book > i { position: absolute; bottom: 38px; font: 24px 'Yu Mincho', serif; border: 1px solid #e5d8af; border-radius: 50%; width: 45px; height: 45px; line-height: 43px; box-shadow: 0 0 30px #ead59455; animation: ds-copy-in .6s 1.25s both; }
+
+/* Battle atmosphere and per-answer memory trails. These are stage-local. */
+.ds-battle-scenery { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.ds-battle-scenery .ds-gate { opacity: .09; transition: opacity 2s; }.ds-battle-scenery[data-warm='true'] .ds-gate { opacity: .21; stroke: #f4d79d; }
+.ds-battle-memories { position: absolute; inset: auto 8% 5%; display: flex; justify-content: space-between; align-items: end; gap: 20px; opacity: .7; }
+.ds-battle-memories .ds-seal { width: 42px; height: 42px; animation: ds-copy-in .65s both; }.ds-battle-memories .ds-seal b { font-size: 20px; }.ds-battle-memories .ds-seal small { display: none; }.ds-battle-memories > :nth-child(2) { margin-bottom: 13px; }
+.ds-answer-flight { position: absolute; inset: 0; z-index: 12; pointer-events: none; animation: ds-answer-linger 1.1s both; }
+.ds-answer-flight svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.ds-answer-flight path { stroke: #f0dfa7; stroke-width: 1.8; stroke-dasharray: 600; stroke-dashoffset: 600; animation: ds-ink-trail .8s both; }
+.ds-answer-flight path + path { stroke-width: 1; opacity: .4; animation-delay: .12s; }
+/* The gold glow was a drop-shadow re-blurred on every frame of the moving dash; two wider faint strokes underneath stand in for it. */
+.ds-answer-glow path { stroke: #f6dea1; }
+.ds-answer-glow--wide path { stroke-width: 11.8; stroke-opacity: .07; }
+.ds-answer-glow--wide path + path { stroke-width: 11; }
+.ds-answer-glow--near path { stroke-width: 6.8; stroke-opacity: .14; }
+.ds-answer-glow--near path + path { stroke-width: 6; }
+.ds-answer-spark { position: absolute; left: 50%; top: 33%; width: 35px; height: 35px; border: 1px solid #f4e6aa; border-radius: 50%; box-shadow: 0 0 30px #f4e6aa55; animation: ds-roar .5s .4s both; }
+.ds-answer-text { position: absolute; bottom: calc(8% + 28px); left: 8%; right: 8%; padding: 5px 8px; color: #f8edc7; text-align: center; font: 600 clamp(12px, 2.5vw, 16px)/1.6 'Yu Mincho', serif; background: radial-gradient(ellipse, #092c24dd, transparent 75%); text-shadow: 0 2px 5px #001610, 0 0 18px #183929; animation: ds-copy-in .3s .05s both; }
+.ds-answer-text small { display: block; font: 9px/1.8 sans-serif; letter-spacing: .2em; color: #c4dcbb; }
+.ds-trail-book { position: absolute; left: 11.7%; bottom: 7%; width: 24px; height: 32px; border: 1px solid #e5d4a3; border-radius: 2px 5px 5px 2px; border-left-width: 3px; background: #315d45; font: 17px/30px 'Yu Mincho', serif; text-align: center; color: #ecd9a5; box-shadow: 0 0 20px #e7d2a555; animation: ds-copy-in .4s both; }
+.battle-screen--dragon[data-dragon-story='trusted'] { background: radial-gradient(ellipse at 50% 24%, #4b6042, #1c3930 44%, #0d1e20 85%); }
+/* Trusted: the golden glow plus the shadow it also casts, as one still image (the layers are set up in dragonBattle.css). */
+.battle-screen--dragon[data-dragon-story='trusted'] .battle-enemy::before { opacity: 0; }
+.battle-screen--dragon[data-dragon-story='trusted'] .battle-enemy::after { opacity: 1; background-image: url('./assets/dragon-fx/enemy-trust-44.webp'); }
+.battle-screen--dragon .battle-enemy > img { animation: ds-dragon-breathe 5s ease-in-out infinite; transform-origin: 50% 80%; }
+.battle-screen--dragon .battle-enemy::before, .battle-screen--dragon .battle-enemy::after { animation: ds-dragon-breathe 5s ease-in-out infinite; transform-origin: 50% var(--fx-o80); }
+/* Larger portraits switch to images blurred at that scale. The query reads the content box (frame + 12px); each switch sits at the geometric
+   mean of two neighbouring frames, so no reference is stretched or shrunk by more than ~20%: 176/280px meet at 234px, 280/400px at 347px. */
+@container (min-height: 234px) {
+  .battle-screen--dragon .battle-enemy::before, .battle-screen--dragon .battle-enemy::after { --fx-mx: .2476; --fx-mt: .1571; --fx-mb: .2214; --fx-o80: calc(69.43% + 3.6px); --fx-o85: calc(73.057% + 4.2px); background-image: url('./assets/dragon-fx/enemy-shadow-70.webp'); }
+  .battle-screen--dragon .battle-enemy::after { background-image: url('./assets/dragon-fx/enemy-cast-70.webp'); }
+  .battle-screen--dragon[data-dragon-story='trusted'] .battle-enemy::after { background-image: url('./assets/dragon-fx/enemy-trust-70.webp'); }
+}
+@container (min-height: 347px) {
+  .battle-screen--dragon .battle-enemy::before, .battle-screen--dragon .battle-enemy::after { --fx-mx: .1733; --fx-mt: .105; --fx-mb: .155; --fx-o80: calc(71.825% + 3.6px); --fx-o85: calc(75.794% + 4.2px); background-image: url('./assets/dragon-fx/enemy-shadow-100.webp'); }
+  .battle-screen--dragon .battle-enemy::after { background-image: url('./assets/dragon-fx/enemy-cast-100.webp'); }
+  .battle-screen--dragon[data-dragon-story='trusted'] .battle-enemy::after { background-image: url('./assets/dragon-fx/enemy-trust-100.webp'); }
+}
+.battle-screen--dragon .battle-enemy--hit { animation: ds-receive .8s ease-out both; }
+.ds-battle-chapter { color: #e3d7af; font-size: 10px; letter-spacing: .1em; text-align: center; padding: 7px 10px 0; }
+.ds-battle-chapter > span { margin-left: 10px; color: #b6ccbb; font-size: 9px; letter-spacing: .03em; }
+.ds-final-question { color: #ead9a2; font-size: 11px; font-weight: 700; text-align: center; padding: 0 0 7px; letter-spacing: .15em; }
+
+@keyframes ds-scene-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ds-mote { 0%,100% { opacity: 0; transform: translate(0,20px); } 25%,70% { opacity: .7; } 95% { transform: translate(var(--drift),-70px); } }
+@keyframes ds-orbit { to { transform: rotate(360deg); } }
+@keyframes ds-dragon-breathe { 0%,100% { transform: translateY(0) rotate(-.5deg); } 50% { transform: translateY(-7px) rotate(.5deg); } }
+@keyframes ds-receive { 0%,100% { transform: none; } 35% { transform: translateY(3px) rotate(1deg); } }
+@keyframes ds-arrive { 0% { opacity: 0; transform: translateY(30px) scale(.7); filter: brightness(.5); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); } }
+@keyframes ds-copy-in { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes ds-orbit-reveal { from { opacity: 0; filter: blur(8px); } to { opacity: 1; filter: blur(0); } }
+@keyframes ds-roar { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.25); } 15% { opacity: .7; } 100% { opacity: 0; transform: translate(-50%,-50%) scale(5.5); } }
+@keyframes ds-path-bloom { 0% { opacity: 0; clip-path: inset(100% 0 0); } 100% { opacity: 1; clip-path: inset(0); } }
+@keyframes ds-dragon-bow { 0%,22% { transform: scale(1); } 45%,65% { transform: translateY(12px) rotate(4deg) scale(.96); } 100% { transform: scale(.97); } }
+@keyframes ds-resolve-light { 0% { opacity: 0; } 45% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes ds-seal-converge { 0% { opacity: 0; transform: translate(-50%,30px); } 20%,40% { opacity: 1; } 100% { left: 50%; bottom: 55%; opacity: 0; transform: translate(-50%,0) scale(.2); } }
+@keyframes ds-envelope-arrive { from { opacity: 0; transform: translateY(24px) rotate(-10deg); } to { opacity: 1; transform: translateY(0) rotate(-5deg); } }
+@keyframes ds-letter-open { from { opacity: 0; transform: rotateX(-18deg) translateY(18px); } to { opacity: 1; transform: rotateX(0) translateY(0); } }
+@keyframes ds-letter-save { 0% { transform: scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: scale(.2) translateY(200px) rotate(12deg); opacity: 0; } }
+@keyframes ds-book-arrive { from { opacity: 0; transform: translate(-50%,-42%) scale(.86) rotate(-9deg); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+@keyframes ds-answer-linger { 0%,80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ds-ink-trail { 0% { stroke-dashoffset: 600; opacity: 0; } 12% { opacity: .7; } 75% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -600; opacity: 0; } }
+
+[data-paused='true'].dragon-story-scene *, [data-paused='true'].ds-battle-scenery * { animation-play-state: paused !important; }
+@media (max-width: 480px) {
+  .ds-header { padding-top: max(12px, env(safe-area-inset-top)); }.ds-header > span { gap: 6px; font-size: 9px; letter-spacing: .08em; }.ds-header > span > i { width: 10px; }
+  .ds-skip, .ds-sound { padding: 7px 8px; font-size: 9px; }.ds-header > div { gap: 5px; }
+  .ds-dragon-presence { inset-inline: 5%; }.ds-dragon { max-width: 96%; }
+  .ds-orbit { width: min(94vw, 60cqh); }.ds-copy h1 { letter-spacing: .07em; }
+  .ds-seal { width: 62px; height: 62px; }.ds-seal b { font-size: 26px; }
+  .ds-footer { gap: 14px; }.ds-footer > span:first-child { font-size: 8px; letter-spacing: .08em; }
+  .ds-battle-memories { inset-inline: 4%; }
+}
+@media (max-height: 670px) {
+  .ds-header { padding-top: 8px; }.ds-copy { padding-block: 9px 12px; }.ds-copy h1 { margin-block: 5px; font-size: 27px; }
+  .ds-footer { padding-bottom: 12px; }.ds-dragon { height: min(100%, 55cqh); }
+  [data-scene='letter'] .ds-stage { padding-top: 12px; }.ds-letter-paper { padding: 16px 25px; }.ds-letter-paper h2 { font-size: 18px; margin: 7px 0; line-height: 1.5; }.ds-letter-paper p { font-size: 11px; margin: 7px 0; line-height: 1.7; }.ds-letter-paper footer { margin-top: 9px; }
+  .ds-letter-action { margin-top: 10px; padding-block: 10px; }.ds-envelope { height: 180px; }.ds-envelope > b { top: 88px; }
+  [data-scene='letter'] .ds-copy h1 { font-size: 23px; }.ds-keepsake-book { width: 160px; height: 205px; }.ds-keepsake-book > i { bottom: 22px; }
+  .ds-battle-chapter { padding-top: 4px; font-size: 9px; }
+  .battle-screen--dragon .battle-enemy { height: clamp(48px, calc(100cqh - 46px), 350px); }
+  .battle-screen--dragon .battle-judgement-slot { position: absolute; bottom: 0; height: 28px; }
+  .ds-battle-chapter[data-final='true'] { display: none; }
+  .battle-screen--dragon .ds-final-question { padding-bottom: 3px; font-size: 9px; }
+  .battle-screen--dragon .battle-combo { right: -28px; bottom: 2%; padding: 3px 5px; font-size: 8px; gap: 3px; border-radius: 6px 2px; }
+  .battle-screen--dragon .battle-combo-count { font-size: 18px; }
+  .battle-screen--dragon .battle-combo > span:last-child > span { display: none; }
+  .ds-answer-text { bottom: 28px; font-size: 11px; padding-block: 2px; }.ds-answer-text small { display: none; }.ds-trail-book { width: 18px; height: 24px; line-height: 22px; font-size: 13px; }
+  .battle-screen--dragon .battle-special-ready { position: absolute; top: -7px; right: 3px; padding: 1px 5px; border: 1px solid #c8ac6266; border-radius: 4px; background: #3c331a; font-size: 0 !important; }
+  .battle-screen--dragon .battle-special-ready br { display: none; }
+  .battle-screen--dragon .battle-special-ready::after { content: '必殺技'; font-size: 8px; }
+  .battle-screen--dragon .battle-special-ready[data-kind='heal']::after { content: '回復技'; }
+}
+@media (max-height: 450px) and (min-width: 600px) {
+  .battle-screen--dragon { display: grid; grid-template-columns: minmax(190px, .8fr) minmax(330px, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+  .battle-screen--dragon .battle-toolbar { grid-column: 1 / -1; grid-row: 1; padding-top: 6px; padding-bottom: 4px; }
+  .battle-screen--dragon .ds-battle-chapter { grid-column: 1; grid-row: 2; padding-top: 0; }
+  .battle-screen--dragon .ds-battle-chapter > span { display: block; margin: 2px 0; }
+  .battle-screen--dragon .battle-stage { grid-column: 1; grid-row: 3; min-height: 0; height: 100%; gap: 4px; padding: 0 12px; }
+  .battle-screen--dragon .battle-enemy { height: clamp(65px, 68cqh, 230px); }
+  .battle-screen--dragon .battle-commands { grid-column: 2; grid-row: 2 / 4; align-self: center; min-height: 0; max-height: 100%; overflow-y: auto; padding: 4px 14px 8px; }
+  .battle-screen--dragon .battle-question-panel { padding: 8px; }
+  .battle-screen--dragon .battle-question-text { font-size: 14px; }
+  .battle-screen--dragon .battle-question-heading { margin-bottom: 5px; }
+  .battle-screen--dragon .battle-allies { margin-top: 5px; }
+  .battle-screen--dragon .battle-judgement-slot { height: 30px; }
+  .battle-screen--dragon .ds-final-question { padding-bottom: 3px; font-size: 9px; }
+  .ds-stage { position: absolute; inset: 50px 44% 35px 0; width: auto; }.ds-dragon { height: 100%; }
+  .ds-copy { margin: auto 3% auto 54%; width: 43%; }.ds-copy h1 { font-size: 27px; }
+  .ds-footer { margin-top: auto; }.ds-stage .ds-orbit { width: min(80cqh, 85%); }
+  [data-scene='letter'] .ds-stage { padding: 4px 14px; }.ds-letter-paper { width: min(100%, 340px); }.ds-letter-paper h2 { font-size: 15px; }.ds-letter-paper p { font-size: 10px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dragon-story-scene, .dragon-story-scene *, .ds-battle-scenery *, .ds-answer-flight * { animation: none !important; transition: none !important; }
+  .battle-screen--dragon .battle-enemy > img, .battle-screen--dragon .battle-enemy::before, .battle-screen--dragon .battle-enemy::after { animation: none; }
+  .ds-particles, .ds-resolve-seals, .ds-answer-flight svg, .ds-answer-spark { display: none; }
+  .ds-dragon { transform: none; }
+  [data-letter='saving'] .ds-letter-paper { visibility: hidden; }.ds-answer-flight { animation: ds-answer-linger 1.1s both !important; }
+}

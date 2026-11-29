@@ -1,0 +1,66 @@
+.second-memory-layer.rift-memory-portal{z-index:70;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));overflow:hidden;background:#030611c4;isolation:isolate;outline:none;perspective:1100px;--monitor-enter:0;--monitor-fold:0}
+/* A slightly denser veil replaces backdrop-filter:blur(2px), which re-blurred the battle behind the whole memory game. */
+.rift-monitor-warp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.rift-monitor-aura{position:absolute;inset:4%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse,#8dbcf921 0%,#997ce514 43%,transparent 70%);opacity:var(--monitor-enter)}
+.rift-monitor-shell{position:relative;width:min(940px,100%);max-height:100%;min-width:0;padding:11px 13px 0;border:1px solid #83a2bf;border-radius:17px;background:linear-gradient(145deg,#485161,#131e2e 13%,#182230 78%,#455464);box-shadow:0 0 0 2px #02050b,0 0 0 3px #5d628269,inset 0 1px #e0eef966,inset 0 -3px #000b,0 28px 80px #000b,-15px 0 70px #688aca1a,15px 0 65px #b088ed1a;opacity:var(--monitor-enter);transform:translateY(calc((1 - var(--monitor-fold))*35px)) rotateX(calc((1 - var(--monitor-fold))*32deg)) rotateY(calc((1 - var(--monitor-fold))*-13deg)) scale(calc(.7 + var(--monitor-fold)*.3),calc(.025 + var(--monitor-fold)*.975));transform-origin:50% 50%;will-change:transform}
+.rift-memory-portal[data-phase=ready] .rift-monitor-shell{transform:none;opacity:1;will-change:auto}
+.rift-monitor-top{height:27px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 8px 8px;font:8px/1 ui-monospace,monospace;letter-spacing:.21em;color:#b6c7d8}
+.rift-monitor-top>span:first-child{display:flex;align-items:center;gap:8px}
+.rift-monitor-top i{display:inline-block;width:4px;height:4px;background:#a2f0e5;border-radius:50%;box-shadow:0 0 7px #7ee7e1}
+.rift-monitor-top>span:last-child{font-size:9px;letter-spacing:.15em;color:#a9b5c6}
+.rift-monitor-screen{position:relative;padding:13px 18px 0;border:2px solid #030712;border-radius:9px;background:radial-gradient(ellipse at 45% 0,#252538,#0b101c 70%);box-shadow:inset 0 0 25px #000b,0 1px 1px #aebac344;overflow:auto;max-height:calc(100dvh - 110px);scrollbar-width:thin;scrollbar-color:#64768c #111725}
+.rift-monitor-glass{position:absolute;inset:0;pointer-events:none;z-index:10;border-radius:inherit;box-shadow:inset 0 0 14px #0008;background:linear-gradient(130deg,#d4e7ff05,transparent 30%),repeating-linear-gradient(transparent 0 3px,#0000000b 3px 4px)}
+.rift-monitor-chin{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:4px;height:24px;padding-inline:10px}
+.rift-monitor-chin>i{position:absolute;left:10px;width:54px;height:5px;background:repeating-linear-gradient(90deg,#060b15 0 2px,transparent 2px 5px)}
+.rift-monitor-chin>span{position:absolute;left:50%;translate:-50% 0;font-size:12px;color:#9db1cb}
+.rift-monitor-chin b{display:block;width:11px;height:3px;background:#273645;border:1px solid #050c16;box-shadow:0 1px #8899a23d}
+.rift-monitor-chin b:last-child{background:#87dbc5;box-shadow:0 0 8px #70e6c55c}
+.rift-monitor-corner{position:absolute;width:3px;height:3px;background:#101622;border-radius:50%;box-shadow:0 1px #b0bac665}
+.rift-monitor-corner--tl{top:9px;left:7px}.rift-monitor-corner--tr{top:9px;right:7px}.rift-monitor-corner--bl{bottom:8px;left:7px}.rift-monitor-corner--br{bottom:8px;right:7px}
+.rift-memory-portal:not([data-phase=ready]) .rift-monitor-content{visibility:hidden;pointer-events:none}
+.rift-monitor-boot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px;color:#bfd6e6;font:12px 'Yu Mincho',serif;letter-spacing:.3em}
+.rift-monitor-boot i{height:1px;width:82%;background:linear-gradient(90deg,transparent,#d9f4ff,transparent);box-shadow:0 0 15px #8fd6ed}
+.rift-monitor-arrival{position:absolute;inset:auto 12px max(8%,25px);margin:0;text-align:center;color:#d2dbe8;text-shadow:0 2px 12px #000;font:clamp(10px,2vw,14px) 'Yu Mincho',serif;letter-spacing:.18em;opacity:calc(1 - var(--monitor-enter))}
+.rift-monitor-screen .memory-game{width:100%;min-height:0;display:flex;flex-direction:column;justify-content:center;color:#f2eaf4}
+.rift-monitor-screen .memory-game header{padding:2px 0 10px}
+.rift-monitor-screen .memory-game header small{font-size:9px;letter-spacing:.17em;color:#9bbaca}
+.rift-monitor-screen .memory-game h2{font-size:clamp(19px,2.5vw,29px);margin:6px 0;color:#f2e6ed;letter-spacing:.04em}
+.rift-monitor-screen .memory-game header p{font-size:11px;line-height:1.55;margin:3px auto}
+.rift-monitor-screen .memory-playfield{width:100%;max-width:min(100%,calc((100dvh - 310px)*10/7));border-radius:0;border:0;box-shadow:none}
+.rift-monitor-screen .memory-game footer{padding:10px 0;min-height:58px;gap:8px}
+.rift-monitor-screen .memory-game footer b{font-size:12px}
+.rift-monitor-screen .memory-game footer span{font-size:10px}
+.rift-monitor-screen .memory-game button{border-radius:5px;background:linear-gradient(#303b4f,#1c2638);border-color:#a8c3d188;color:#f2e4e9;box-shadow:inset 0 1px #ccdce21c;padding:10px 16px}
+.rift-monitor-screen .memory-game button:hover:enabled{background:#3c4960;border-color:#c7e5ec}
+.rift-monitor-screen .memory-start{background:#080c18c9}
+.rift-monitor-screen .memory-start p{font-size:12px;line-height:1.7}
+.battle-screen:has(.rift-memory-portal[data-phase=distorting]) .battle-stage{transform:scale(.975) skewX(-1deg);filter:blur(1.5px)}
+@media(max-width:600px){
+  .second-memory-layer.rift-memory-portal{padding:max(12px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom))}
+  .rift-monitor-shell{padding:8px 8px 0;border-radius:12px}
+  .rift-monitor-screen{padding:9px 8px 0}
+  .rift-monitor-top{height:24px;padding-inline:3px;font-size:7px;letter-spacing:.12em}
+  .rift-monitor-top>span:last-child{font-size:8px}
+  .rift-monitor-screen .memory-game h2{font-size:20px}
+  .rift-monitor-screen .memory-start{padding:12px;gap:12px}
+  .rift-monitor-screen .memory-game footer{gap:7px}
+}
+@media(max-height:560px) and (min-aspect-ratio:13/10){
+  .second-memory-layer.rift-memory-portal{padding:12px 20px}
+  .rift-monitor-shell{padding:6px 10px 0}
+  .rift-monitor-top{height:20px;padding-bottom:5px}
+  .rift-monitor-chin{height:18px}
+  .rift-monitor-screen{padding:8px 10px;max-height:calc(100dvh - 74px)}
+  .rift-monitor-screen .memory-game{display:grid;grid-template-columns:36% 1fr;column-gap:14px;align-items:center}
+  .rift-monitor-screen .memory-game header{grid-column:1;grid-row:1;padding:0}
+  .rift-monitor-screen .memory-game h2{font-size:20px}
+  .rift-monitor-screen .memory-playfield{grid-column:2;grid-row:1/3;max-width:calc((100dvh - 108px)*10/7)}
+  .rift-monitor-screen .memory-game footer{grid-column:1;grid-row:2;min-height:0;padding:5px 0}
+  .rift-monitor-screen .memory-game button{padding:8px 12px;font-size:12px}
+  .rift-monitor-screen .memory-start p{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rift-monitor-shell{transform:none;will-change:auto}
+  .battle-screen:has(.rift-memory-portal[data-phase=distorting]) .battle-stage{transform:none;filter:none}
+  .rift-monitor-arrival{display:none}
+}

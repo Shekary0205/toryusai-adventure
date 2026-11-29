@@ -1,0 +1,1114 @@
+/* index.html links the same font stylesheet so the game fetches it in parallel (this import then reuses it);
+   kept here for the *-preview.html pages, which load only this file. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Lora:wght@600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Lora', serif;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background: #eef5f0;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px 2px currentColor; opacity: 1; }
+  50% { box-shadow: 0 0 20px 8px currentColor; opacity: 0.85; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes path-dash {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-2.2deg); }
+  50% { transform: rotate(2.4deg); }
+}
+
+@keyframes char-in {
+  from { opacity: 0; transform: translateY(20px) scale(1.35); filter: blur(5px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes petal-fall {
+  0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  100% { transform: translate3d(7vw, 106vh, 0) rotate(220deg); opacity: 0.3; }
+}
+
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(245, 179, 1, 0.5); }
+  70% { box-shadow: 0 0 0 16px rgba(245, 179, 1, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 179, 1, 0); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 16px rgba(138, 107, 190, 0.45)); }
+  50% { filter: drop-shadow(0 0 32px rgba(138, 107, 190, 0.85)); }
+}
+
+/* Battle: beat-synced 和風ロック stage */
+@keyframes bamboo-rock {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.2deg); }
+}
+@keyframes sunburst-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+/* rotate only — centering comes from the Tailwind translate property (v4 keeps it separate from transform) */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes beat-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes beat-thump {
+  from { transform: scale(1.35); }
+  to { transform: scale(1); }
+}
+@keyframes ring-out {
+  from { transform: scale(0.92); opacity: 0.9; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+@keyframes beat-zone {
+  from { box-shadow: 0 0 22px rgba(245, 179, 1, 0.75), inset 0 0 12px rgba(245, 179, 1, 0.5); }
+  to { box-shadow: 0 0 0 rgba(245, 179, 1, 0); }
+}
+@keyframes note-rise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.65; }
+  100% { transform: translateY(-60vh) rotate(16deg); opacity: 0; }
+}
+
+/* Battle intro: the bright map light gets slashed away into the dark stage */
+@keyframes slash-in {
+  to { transform: translateX(0) skewX(-14deg); }
+}
+@keyframes slam-in {
+  0% { opacity: 0; transform: scale(2.4); }
+  60% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes intro-fade-out {
+  to { opacity: 0; }
+}
+@keyframes beat-bob {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+/* The battle intro's hover and bob on the individual `translate` / `scale` properties, so they compose with the slam-in's
+   transform instead of competing with it (two transform animations on one box run on the main thread). */
+@keyframes intro-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+@keyframes intro-beat-bob {
+  0%, 100% { scale: 1; }
+  50% { scale: 1.05; }
+}
+/* The intro slashes are canvases in their moving boxes; the first reaches past its box for the gold shadow (BattleFxCanvas.tsx). */
+.battle-intro-slash { position: absolute; left: -80px; top: -120px; width: calc(100% + 240px); height: calc(100% + 240px); }
+.battle-intro-slash--dark { left: 0; top: 0; width: 100%; height: 100%; }
+
+@keyframes guide-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-22%); }
+}
+
+@keyframes blink-soft {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* Special-move ready: ally cards pulse gold. The card only scales; the glow breathes by cross-fading
+   two pre-drawn shadows (the old box-shadow keyframes' ends), so no frame repaints the card.
+   !important keeps the cascade of the former inline animation: it outlasts plain rules such as the dragon fire's
+   card shake, and still yields to the !important hit and reduced-motion rules on the cards. */
+.battle-special-glow { isolation: isolate; animation: special-glow 1s ease-in-out infinite !important; }
+.battle-special-glow::before,
+.battle-special-glow::after { content: ''; position: absolute; z-index: -1; inset: -1px; border-radius: inherit; pointer-events: none; }
+.battle-special-glow::before { box-shadow: 0 0 10px rgba(245, 179, 1, 0.5); animation: glow-fade-out 1s ease-in-out infinite; }
+.battle-special-glow::after { box-shadow: 0 0 24px rgba(245, 179, 1, 0.95); opacity: 0; animation: glow-fade-in 1s ease-in-out infinite; }
+@keyframes special-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+@keyframes glow-fade-out {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes glow-fade-in {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* Ordinary battle stage: the lantern's red glow is drawn once behind the emoji and swings with it
+   (it was a drop-shadow(0 0 12px) filter on a moving layer). The stops were fitted to the old glow around
+   the lantern emoji at both of its sizes (24px, and 30px from sm). */
+.battle-lantern { isolation: isolate; }
+.battle-lantern::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 2.5em;
+  height: 2.7em;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(220, 38, 38, 0.26) 0%, rgba(220, 38, 38, 0.22) 20%, rgba(220, 38, 38, 0.15) 30%, rgba(220, 38, 38, 0.125) 40%, rgba(220, 38, 38, 0.1) 50%, rgba(220, 38, 38, 0.078) 60%, rgba(220, 38, 38, 0.058) 70%, rgba(220, 38, 38, 0.04) 80%, rgba(220, 38, 38, 0.02) 90%, transparent);
+}
+@media (min-width: 40rem) {
+  .battle-lantern::before {
+    width: 2.2em;
+    height: 2.4em;
+    background: radial-gradient(closest-side, rgba(220, 38, 38, 0.32) 0%, rgba(220, 38, 38, 0.28) 20%, rgba(220, 38, 38, 0.2) 33%, rgba(220, 38, 38, 0.16) 41%, rgba(220, 38, 38, 0.135) 50%, rgba(220, 38, 38, 0.1) 59%, rgba(220, 38, 38, 0.068) 68%, rgba(220, 38, 38, 0.047) 77%, rgba(220, 38, 38, 0.03) 86%, rgba(220, 38, 38, 0.015) 95%, transparent);
+  }
+}
+/* The enemy's tinted halo: the profile of the old blur(40px) disc as a gradient, measured from the disc edge
+   (the box reaches 120px = 3σ past it). The enemy floats, and repainting a 40px blur on every hit was costly.
+   The halo's strength depends on the disc size, so smaller stages use the profile of a smaller disc. */
+.battle-enemy-glow {
+  position: absolute;
+  inset: -120px;
+  pointer-events: none;
+  background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 38.6%) calc(100% - 224px), rgb(var(--glow-rgb) / 37.8%) calc(100% - 200px), rgb(var(--glow-rgb) / 35.4%) calc(100% - 180px), rgb(var(--glow-rgb) / 30.9%) calc(100% - 160px), rgb(var(--glow-rgb) / 24.4%) calc(100% - 140px), rgb(var(--glow-rgb) / 16.9%) calc(100% - 120px), rgb(var(--glow-rgb) / 9.9%) calc(100% - 100px), rgb(var(--glow-rgb) / 4.9%) calc(100% - 80px), rgb(var(--glow-rgb) / 2%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.6%) calc(100% - 40px), rgb(var(--glow-rgb) / 0.2%) calc(100% - 20px), transparent);
+}
+/* .battle-enemy is clamp(72px, 50cqh, 208px) of the stage: a disc radius under ~66px / ~44px. */
+@container (max-height: 263.98px) {
+  .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 25%) calc(100% - 176px), rgb(var(--glow-rgb) / 23.8%) calc(100% - 160px), rgb(var(--glow-rgb) / 19.6%) calc(100% - 140px), rgb(var(--glow-rgb) / 13.8%) calc(100% - 120px), rgb(var(--glow-rgb) / 8.1%) calc(100% - 100px), rgb(var(--glow-rgb) / 4%) calc(100% - 80px), rgb(var(--glow-rgb) / 1.6%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.5%) calc(100% - 40px), transparent); }
+}
+@container (max-height: 175.98px) {
+  .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 14.5%) calc(100% - 158px), rgb(var(--glow-rgb) / 13.4%) calc(100% - 140px), rgb(var(--glow-rgb) / 10.2%) calc(100% - 120px), rgb(var(--glow-rgb) / 6.3%) calc(100% - 100px), rgb(var(--glow-rgb) / 3.2%) calc(100% - 80px), rgb(var(--glow-rgb) / 1.3%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.4%) calc(100% - 40px), transparent); }
+}
+/* While frying or seasoning, the enemy is a fixed 104px (frying: 51-66px on phones, potatoFry.css; seasoning: 53-69px on
+   narrow screens and 58px on short wide ones, potatoSeasoning.css). */
+.battle-screen--frying .battle-enemy-glow,
+.battle-screen--seasoning .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 25%) calc(100% - 176px), rgb(var(--glow-rgb) / 23.8%) calc(100% - 160px), rgb(var(--glow-rgb) / 19.6%) calc(100% - 140px), rgb(var(--glow-rgb) / 13.8%) calc(100% - 120px), rgb(var(--glow-rgb) / 8.1%) calc(100% - 100px), rgb(var(--glow-rgb) / 4%) calc(100% - 80px), rgb(var(--glow-rgb) / 1.6%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.5%) calc(100% - 40px), transparent); }
+@media (max-width: 600px) {
+  .battle-screen--frying .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 8.7%) calc(100% - 148px), rgb(var(--glow-rgb) / 8.5%) calc(100% - 140px), rgb(var(--glow-rgb) / 7%) calc(100% - 120px), rgb(var(--glow-rgb) / 4.6%) calc(100% - 100px), rgb(var(--glow-rgb) / 2.4%) calc(100% - 80px), rgb(var(--glow-rgb) / 1%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.3%) calc(100% - 40px), transparent); }
+}
+/* Seasoning turns the stage's size container off, so its sizes follow the whole screen (seasoning-battle). */
+@container seasoning-battle (max-width: 620px) {
+  .battle-screen--seasoning .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 8.7%) calc(100% - 148px), rgb(var(--glow-rgb) / 8.5%) calc(100% - 140px), rgb(var(--glow-rgb) / 7%) calc(100% - 120px), rgb(var(--glow-rgb) / 4.6%) calc(100% - 100px), rgb(var(--glow-rgb) / 2.4%) calc(100% - 80px), rgb(var(--glow-rgb) / 1%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.3%) calc(100% - 40px), transparent); }
+}
+@container seasoning-battle (min-width: 621px) and (max-height: 520px) {
+  .battle-screen--seasoning .battle-enemy-glow { background: radial-gradient(ellipse closest-side, rgb(var(--glow-rgb) / 8.7%) calc(100% - 148px), rgb(var(--glow-rgb) / 8.5%) calc(100% - 140px), rgb(var(--glow-rgb) / 7%) calc(100% - 120px), rgb(var(--glow-rgb) / 4.6%) calc(100% - 100px), rgb(var(--glow-rgb) / 2.4%) calc(100% - 80px), rgb(var(--glow-rgb) / 1%) calc(100% - 60px), rgb(var(--glow-rgb) / 0.3%) calc(100% - 40px), transparent); }
+}
+
+/* Victory: スタンプ獲得演出 — 龍の判子がドンと押される */
+@keyframes stamp-slam {
+  0% { opacity: 0; transform: scale(2.8) rotate(10deg); }
+  55% { opacity: 1; transform: scale(0.92) rotate(-8deg); }
+  75% { transform: scale(1.05) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+@keyframes stamp-ring {
+  0% { opacity: 0; transform: scale(0.85); }
+  12% { opacity: 0.85; }
+  100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes stamp-spark {
+  0% { opacity: 0; transform: translateX(10px) scale(1); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(64px) scale(0.4); }
+}
+@keyframes stamp-pop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.7); }
+  60% { opacity: 1; transform: translateY(0) scale(1.12); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* `shake` on the `translate` property: the stamp card's slide-up already animates transform, and two transform
+   animations on one element are not composited (Chrome ran both on the main thread, which stalls on every beat). */
+@keyframes stamp-card-shake {
+  0%, 100% { translate: 0; }
+  25% { translate: -4px; }
+  75% { translate: 4px; }
+}
+
+/* Victory: enemy collapse */
+@keyframes enemy-defeat {
+  0% { transform: rotate(0deg) scale(1); opacity: 1; }
+  30% { transform: rotate(-8deg) scale(1.05); opacity: 1; }
+  100% { transform: rotate(14deg) scale(0.15) translateY(40px); opacity: 0; }
+}
+
+/* Hit impact effects */
+@keyframes impact-flash {
+  0% { opacity: 0; transform: scale(0.6); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+@keyframes spark-fly {
+  0% { opacity: 1; transform: translateX(12px) scale(1); }
+  100% { opacity: 0; transform: translateX(74px) scale(0.5); }
+}
+/* Successful attacks: cyan → green → gold, with a larger violet/gold special. */
+.battle-stage { container-type: size; }
+.battle-enemy {
+  width: clamp(72px, 50cqh, 208px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.battle-enemy > span { font-size: clamp(3.5rem, 26cqh, 8rem); }
+.battle-enemy--illustrated { border-radius: 0; overflow: visible; }
+.dialogue-portrait { position: relative; isolation: isolate; width: 43%; max-width: 280px; min-width: 0; overflow: visible; transition: transform 200ms ease; }
+/* Fade the halo completely before its edges; image filters can expose rectangular sprite bounds. */
+.dialogue-portrait::before { content: ''; position: absolute; z-index: -1; inset: -12%; pointer-events: none; background: radial-gradient(ellipse closest-side, var(--dialogue-glow), transparent 100%); opacity: 0; transition: opacity 200ms ease; }
+.dialogue-portrait[data-speaking='true'] { transform: scale(1.06); }
+.dialogue-portrait[data-speaking='true']::before { opacity: .45; }
+.dialogue-portrait-art { display: block; width: 100%; max-height: min(38dvh, 320px); object-fit: contain; text-align: center; filter: brightness(.5); transition: filter 200ms ease; }
+.dialogue-portrait[data-speaking='true'] .dialogue-portrait-art { filter: none; }
+.dialogue-portrait[data-mirrored='true'] .dialogue-portrait-art { transform: scaleX(-1); }
+.dialogue-party { width: 43%; max-width: 280px; }
+.dialogue-party .dialogue-portrait { width: 100%; }
+.dialogue-with-companion .dialogue-party { width: 58%; max-width: 440px; }
+.dialogue-with-companion .dialogue-party .dialogue-portrait { width: 48%; }
+.dialogue-with-companion > .dialogue-portrait { width: 38%; }
+.dialogue-with-two-companions .dialogue-party { width: 68%; max-width: 600px; }
+.dialogue-with-two-companions .dialogue-party .dialogue-portrait { width: 31%; }
+.dialogue-with-two-companions > .dialogue-portrait { width: 28%; }
+.battle-enemy--hit { animation: battle-recoil 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes battle-recoil {
+  0% { transform: scale(1); }
+  12%, 24% { transform: translateX(calc(9px * var(--impact-scale))) rotate(6deg) scale(0.91, 1.06); filter: brightness(1.65) saturate(1.5); }
+  45% { transform: translateX(-5px) rotate(-3deg) scale(1.07, 0.95); filter: brightness(1.15); }
+  72% { transform: translateX(2px) rotate(1deg); }
+  100% { transform: none; filter: none; }
+}
+.battle-surge { position: absolute; inset: 0; pointer-events: none; }
+/* The glow, speed lines, core and shockwaves are canvases (BattleFxCanvas.tsx draws the former gradients, mask and
+   box-shadows), so a phone holds one small texture each instead of tiles at their largest scale. A canvas keeps its
+   own width, so the old insets are spelled as left/top + size. */
+.battle-surge-glow {
+  position: absolute;
+  left: -10%;
+  top: -10%;
+  width: 120%;
+  height: 120%;
+  animation: battle-surge 650ms ease-out both;
+}
+.battle-speed-burst {
+  position: absolute;
+  left: -30%;
+  top: -30%;
+  width: 160%;
+  height: 160%;
+  animation: battle-speed 480ms ease-out both;
+}
+.battle-surge[data-quality='hit'] .battle-speed-burst { opacity: 0.4; }
+.battle-surge[data-quality='special'] .battle-speed-burst { animation-duration: 650ms; }
+@keyframes battle-surge {
+  0% { opacity: 0; transform: scale(0.8); }
+  16% { opacity: 0.3; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@keyframes battle-speed {
+  0% { transform: scale(0.65) rotate(-4deg); opacity: 0; }
+  18% { opacity: 0.55; }
+  100% { transform: scale(1.25) rotate(2deg); opacity: 0; }
+}
+.battle-impact { z-index: 2; }
+.battle-impact-core {
+  position: absolute;
+  left: -18%;
+  top: -18%;
+  width: 136%;
+  height: 136%;
+  animation: battle-core 380ms ease-out both;
+}
+@keyframes battle-core {
+  0% { opacity: 0; transform: scale(0.3); }
+  16% { opacity: 0.85; transform: scale(0.85); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+/* The ring box is inset -8%; the canvas adds 24px around it for the 16px outer glow. */
+.battle-shockwave {
+  position: absolute;
+  left: calc(-8% - 24px);
+  top: calc(-8% - 24px);
+  width: calc(116% + 48px);
+  height: calc(116% + 48px);
+  animation: battle-shockwave 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.battle-shockwave--echo { animation-delay: 90ms; }
+@keyframes battle-shockwave {
+  0% { transform: scale(0.35); opacity: 0; }
+  18% { opacity: 0.95; }
+  100% { transform: scale(calc(1.6 * var(--impact-scale))); opacity: 0; }
+}
+.battle-slash-axis { position: absolute; inset: 0; display: grid; place-items: center; }
+.battle-slash {
+  width: calc(155% * var(--impact-scale));
+  height: 7px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, transparent, var(--impact-color) 22%, #fffbeb 50%, var(--impact-accent) 78%, transparent);
+  box-shadow: 0 0 10px var(--impact-color), 0 0 24px var(--impact-color);
+  animation: battle-slash 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.battle-impact[data-quality='special'] .battle-slash { height: 11px; }
+@keyframes battle-slash {
+  0% { opacity: 0; transform: translateX(-28%) scaleX(0.1); }
+  20% { opacity: 1; transform: translateX(-4%) scaleX(1); }
+  50% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateX(20%) scaleX(1.15) scaleY(0.1); }
+}
+.battle-spark-axis { position: absolute; left: 50%; top: 50%; }
+.battle-spark {
+  display: block;
+  width: 13px;
+  height: 4px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--impact-color);
+  animation: battle-spark 550ms cubic-bezier(0.12, 0.6, 0.25, 1) both;
+}
+@keyframes battle-spark {
+  0% { opacity: 0; transform: translateX(14px) scaleX(0.4); }
+  14% { opacity: 1; }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--spark-distance)) scaleX(0.3); }
+}
+.battle-hp-chip {
+  background: #fff1a6;
+  transform-origin: left;
+  animation: battle-hp-chip 650ms 100ms ease-in both;
+}
+@keyframes battle-hp-chip {
+  0%, 30% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0); opacity: 0.3; }
+}
+.battle-damage {
+  position: absolute;
+  z-index: 5;
+  top: 4%;
+  left: -20%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--impact-accent);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 3px 0 #211132, 2px 0 0 #211132, -2px 0 0 #211132, 0 0 18px var(--impact-color);
+  animation: battle-damage 880ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.battle-damage-label { font-size: 11px; letter-spacing: 0.12em; margin-bottom: 4px; }
+.battle-damage-value { font-size: clamp(40px, 10vw, 68px); font-style: italic; letter-spacing: -0.06em; }
+.battle-damage-unit { font-size: 0.55em; margin-left: 3px; }
+.battle-damage[data-quality='perfect'] .battle-damage-value,
+.battle-damage[data-quality='special'] .battle-damage-value { font-size: clamp(48px, 12vw, 80px); }
+@keyframes battle-damage {
+  0% { opacity: 0; transform: translateY(15px) scale(0.5) rotate(-12deg); }
+  16% { opacity: 1; transform: translateY(-8px) scale(1.2) rotate(-6deg); }
+  30%, 72% { opacity: 1; transform: translateY(-5px) scale(1) rotate(-6deg); }
+  100% { opacity: 0; transform: translateY(-26px) scale(0.95) rotate(-6deg); }
+}
+.battle-combo {
+  position: absolute;
+  z-index: 4;
+  right: -38px;
+  bottom: 6%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid #fbbf2477;
+  border-radius: 10px 3px 10px 3px;
+  background: linear-gradient(135deg, #452806f2, #20152bf2);
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 0 18px #fbbf2426;
+  animation: battle-combo-pop 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.battle-combo-count { font-size: 29px; line-height: 1; font-style: italic; }
+@keyframes battle-combo-pop {
+  0% { transform: scale(1.45) rotate(-8deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+.battle-judgement {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: rotate(-4deg);
+}
+.battle-judgement[data-quality='perfect'],
+.battle-judgement[data-quality='special'] { transform: rotate(-5deg); }
+.battle-judgement-band {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 50%;
+  width: min(calc(100cqw + 48px), 928px);
+  translate: -50% 0;
+  overflow: hidden;
+  border-block: 2px solid color-mix(in srgb, var(--judgement-color) 65%, #fff);
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--judgement-color) 70%, #171126) 20%,
+    color-mix(in srgb, var(--judgement-color) 40%, #171126) 50%,
+    color-mix(in srgb, var(--judgement-color) 70%, #171126) 80%,
+    transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--judgement-color) 35%, transparent);
+  transform: skewX(-16deg);
+  animation: battle-band 800ms 60ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.battle-judgement-trails {
+  position: absolute;
+  inset: -5px -12%;
+  animation: battle-band 800ms 40ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.battle-judgement-trails::before,
+.battle-judgement-trails::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--judgement-color), #fff7df, transparent);
+}
+.battle-judgement-trails::before { top: 0; left: 0; width: 68%; }
+.battle-judgement-trails::after { bottom: 0; right: 0; width: 48%; }
+.battle-judgement-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #ffffff50 50%, transparent 65%);
+  animation: battle-cutin-glint 420ms 180ms ease-out both;
+}
+.battle-judgement-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 0 14px;
+  text-align: center;
+  animation: battle-verdict 800ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.battle-judgement-title {
+  color: #fffbeb;
+  font-size: clamp(22px, 6vw, 34px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+  text-shadow: 0 2px 0 #120e24, 1px 0 0 #120e24, -1px 0 0 #120e24, 0 0 16px var(--judgement-color);
+}
+.battle-judgement-caption { color: #fff7df; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-shadow: 0 1px 3px #120e24; }
+.battle-judgement--message .battle-judgement-title { font-size: clamp(16px, 4.4vw, 23px); font-style: normal; }
+@keyframes battle-band {
+  0% { opacity: 0; transform: translateX(-110cqw) skewX(-16deg) scaleY(0.55); }
+  20% { opacity: 1; transform: translateX(10px) skewX(-16deg) scaleY(1.08); }
+  29%, 76% { opacity: 1; transform: translateX(0) skewX(-16deg) scaleY(1); }
+  100% { opacity: 0; transform: translateX(110cqw) skewX(-16deg) scaleY(0.75); }
+}
+@keyframes battle-verdict {
+  0% { opacity: 0; transform: translateX(65cqw) scale(1.2); }
+  23% { opacity: 1; transform: translateX(-8px) scale(1.04); }
+  31%, 77% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(-65cqw) scale(0.95); }
+}
+@keyframes battle-cutin-glint {
+  0% { opacity: 0; transform: translateX(-100%); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+.battle-answer[data-result='correct'] { animation: battle-answer-pop 320ms ease-out both; }
+@keyframes battle-answer-pop {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1.035); }
+  100% { transform: scale(1); }
+}
+/* Keep the success colours and readable feedback when motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  .battle-surge, .battle-impact, .battle-judgement-trails, .battle-judgement-glint { display: none; }
+  .battle-target, .battle-enemy--hit, .battle-combo,
+  .battle-judgement-band, .battle-judgement-copy,
+  .battle-answer[data-result='correct'] { animation: none !important; }
+  .battle-damage { animation: battle-damage-fade 880ms ease-out both; }
+  .battle-hp-chip { animation: none; opacity: 0; }
+}
+@keyframes battle-damage-fade {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Map entrance: mist bands part left/right to reveal the map */
+@keyframes cloud-part-l {
+  to { transform: translateX(-140vw); }
+}
+@keyframes cloud-part-r {
+  to { transform: translateX(140vw); }
+}
+@keyframes cloud-base-fade {
+  to { opacity: 0; }
+}
+@keyframes map-reveal {
+  from { opacity: 0.85; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.stage-node {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+@media (hover: hover) {
+  .stage-node:hover {
+    transform: scale(1.15);
+  }
+}
+.stage-node.current {
+  animation: float 2.4s ease-in-out infinite;
+}
+.pulse-ring {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+/* Map booths breathe by cross-fading two pre-drawn glows (the ends of pulse-glow, peak opacity folded in),
+   so only opacity animates instead of a box-shadow repaint every frame. */
+.map-pulse-ring::before,
+.map-pulse-ring::after { content: ''; position: absolute; inset: var(--pulse-inset, 0); border-radius: inherit; pointer-events: none; }
+.map-pulse-ring::before { box-shadow: 0 0 8px 2px currentColor; animation: glow-fade-out var(--pulse-duration, 2s) ease-in-out infinite; }
+.map-pulse-ring::after { box-shadow: 0 0 20px 8px currentColor; opacity: 0; animation: map-pulse-peak var(--pulse-duration, 2s) ease-in-out infinite; }
+@keyframes map-pulse-peak {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.85; }
+}
+.companion-event-glow { pointer-events: none; }
+.companion-event-glow::before,
+.companion-event-glow::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.companion-event-glow::before { box-shadow: 0 0 0 .25cqw #f78eb977, 0 0 1.2cqw #ef619999; animation: glow-fade-out 1.8s ease-in-out infinite; }
+.companion-event-glow::after { box-shadow: 0 0 0 .55cqw #f78eb933, 0 0 2.6cqw #ef6199bb; opacity: 0; animation: glow-fade-in 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .stage-node--companion-event.current { animation: none; }
+  .companion-event-glow { box-shadow: 0 0 0 .3cqw #f78eb966, 0 0 2cqw #ef6199aa; }
+  .companion-event-glow::before, .companion-event-glow::after { display: none; }
+}
+/* The floor plan under an opaque battle / gacha / recruitment layer: hold its idle loops while unseen.
+   The indoor gacha's return fades its paper and backdrop to reveal the map, so the map runs again for that. */
+:root:not(:has(.ig-dialog[data-returning='true'])) [data-map-covered] *,
+:root:not(:has(.ig-dialog[data-returning='true'])) [data-map-covered] *::before,
+:root:not(:has(.ig-dialog[data-returning='true'])) [data-map-covered] *::after { animation-play-state: paused !important; }
+.panel-enter {
+  animation: slide-up 0.3s ease-out both;
+}
+
+/* A friendly sparring match at Suketto's potato stall. */
+.battle-screen--suketto { background: radial-gradient(ellipse at 50% 28%, #425843, #152c26 78%); }
+.battle-screen--suketto .battle-enemy { background: radial-gradient(circle at 35% 30%, #e7c9a855, #274739 75%) !important; border-color: #e4c997 !important; }
+.battle-screen--suketto .battle-enemy > img { object-fit: contain; transform: scale(.94) !important; object-position: center !important; }
+
+/* Special moves: readable anticipation, followed by an unobstructed hit. */
+.special-cinematic {
+  --special-color: #e879f9;
+  --special-light: #fde68a;
+  position: absolute;
+  inset: 0;
+  z-index: 44;
+  overflow: hidden;
+  pointer-events: none;
+  color: #fff;
+  isolation: isolate;
+}
+.special-cinematic[data-kind='heal'] { --special-color: #34d399; --special-light: #d9f99d; }
+.special-cinematic[data-kind='revive'] { --special-color: #6ee7b7; --special-light: #ecfccb; }
+.special-cinematic[data-kind='boost'] { --special-color: #fb923c; --special-light: #fef08a; }
+.special-cinematic[data-kind='shield'] { --special-color: #67e8f9; --special-light: #e0f2fe; }
+.special-cinematic[data-effect='potato-paw'] { --special-color: #f6ae54; --special-light: #ffe2a3; }
+.special-cinematic-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 42%, #251033dd, #090613f5);
+  animation: special-shade-in 200ms ease-out both;
+}
+/* A canvas (BattleFxCanvas.tsx) drawn with the geometry of the former inset -50% box; it spans only the -18% that
+   its .75-1.4× scale and ±8° turn can bring on screen. */
+.special-cinematic-rays {
+  position: absolute;
+  left: -18%;
+  top: -18%;
+  width: 136%;
+  height: 136%;
+  opacity: .35;
+  animation: special-rays 1200ms ease-out both;
+}
+.special-cutin {
+  position: absolute;
+  inset: 10% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  animation: special-cutin-enter 360ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.special-portrait { position: relative; width: min(42vw, 27vh, 230px); aspect-ratio: 1; }
+.special-portrait img, .special-portrait > span {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px var(--special-color));
+}
+.special-portrait > span { display: grid; place-items: center; font-size: 100px; }
+.special-seal {
+  position: absolute;
+  inset: -12%;
+  border: 3px solid var(--special-light);
+  outline: 1px solid var(--special-color);
+  outline-offset: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--special-color), transparent 68%);
+  box-shadow: 0 0 36px var(--special-color), inset 0 0 24px var(--special-color);
+  animation: special-seal-charge 1200ms ease-out both;
+}
+.special-copy {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  border-block: 2px solid var(--special-light);
+  background: linear-gradient(90deg, transparent, #251334 18%, #251334 82%, transparent);
+  box-shadow: 0 0 28px #e879f933;
+}
+.special-eyebrow { color: var(--special-light); font-size: 13px; font-weight: 900; letter-spacing: .24em; }
+.special-caster { font-size: 14px; font-weight: 700; }
+.special-title {
+  font-size: clamp(25px, 6.5vw, 54px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-shadow: 0 3px 0 #651376, 0 0 22px var(--special-color);
+}
+.special-description { font-size: 12px; color: #eee5ff; }
+.special-mechanics { color: var(--special-light); line-height: 1.6; }
+.special-cinematic[data-stage='impact'] .special-cinematic-shade { background: radial-gradient(ellipse at 50% 35%, transparent 25%, #09061366); }
+.special-cinematic[data-stage='impact'] .special-cinematic-rays { animation: special-rays-release 650ms ease-out both; }
+.special-release { position: absolute; left: 50%; top: 32%; width: min(40vw, 220px); aspect-ratio: 1; translate: -50% -50%; }
+/* Canvas rings (border + glows drawn by BattleFxCanvas.tsx): 37.5px around the box holds the 25px outer glow. */
+.special-release-ring {
+  position: absolute;
+  left: -37.5px;
+  top: -37.5px;
+  width: calc(100% + 75px);
+  height: calc(100% + 75px);
+  animation: special-release-ring 800ms ease-out both;
+}
+.special-release-ring:nth-child(2) { animation-delay: 120ms; }
+.special-release-ring:nth-child(3) { animation-delay: 240ms; }
+.special-potato-paws {
+  position: absolute;
+  pointer-events: none;
+}
+.special-potato-paws span {
+  position: absolute;
+  translate: -50% -50%;
+  font-size: clamp(28px, 6vw, 48px);
+  line-height: 1;
+  filter: drop-shadow(0 0 10px #f6ae5480);
+  transform: rotate(var(--motif-tilt));
+  animation: special-motif-appear 380ms ease-out both;
+}
+.special-potato-paws[data-stage='charge'] {
+  inset: -20%;
+  animation: special-potato-gather 1200ms ease-out both;
+}
+.special-potato-paws[data-stage='impact'] {
+  left: 50%;
+  top: 32%;
+  width: min(68vw, 40vh, 360px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: special-potato-burst 1200ms ease-out both;
+}
+.special-result {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  translate: -50% 0;
+  width: min(92%, 560px);
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--special-light);
+  border-radius: 16px 4px;
+  background: #160e27f2;
+  text-align: center;
+  box-shadow: 0 0 32px #e879f955;
+  animation: special-result-enter 300ms ease-out both;
+}
+.special-result strong { font-size: clamp(18px, 4.5vw, 28px); }
+.special-result-value { color: var(--special-light); font-weight: 900; font-size: clamp(14px, 3.5vw, 20px); white-space: pre-line; }
+.battle-damage[data-quality='special'] { animation-duration: 1400ms; }
+@keyframes special-shade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes special-cutin-enter { from { opacity: 0; transform: translateX(-18%) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes special-seal-charge { from { transform: scale(.65) rotate(-30deg); opacity: 0; } to { transform: scale(1.05) rotate(30deg); opacity: 1; } }
+@keyframes special-rays { from { transform: scale(1.3) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(4deg); opacity: .35; } }
+@keyframes special-rays-release { from { transform: scale(.75); opacity: .65; } to { transform: scale(1.4); opacity: 0; } }
+@keyframes special-release-ring { from { transform: scale(.25); opacity: 1; } to { transform: scale(3.5); opacity: 0; } }
+@keyframes special-motif-appear {
+  from { opacity: 0; transform: scale(.25) rotate(0deg); }
+  to { opacity: 1; transform: scale(1) rotate(var(--motif-tilt)); }
+}
+@keyframes special-potato-gather {
+  from { transform: scale(1.3) rotate(-20deg); }
+  to { transform: scale(1) rotate(8deg); }
+}
+@keyframes special-potato-burst {
+  0% { transform: scale(.25) rotate(-12deg); opacity: 0; }
+  20% { opacity: 1; }
+  65% { transform: scale(1.05) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1.4) rotate(18deg); opacity: 0; }
+}
+@keyframes special-result-enter { from { transform: translateY(12px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .special-cinematic *, .battle-damage[data-quality='special'] { animation: none !important; }
+  .special-cinematic-rays, .special-release { display: none; }
+}
+@media (max-height: 500px) {
+  .special-cutin { flex-direction: row; gap: 16px; padding: 0 16px; }
+  .special-portrait { width: 22vh; flex-shrink: 0; }
+  .special-copy { width: auto; flex: 1; }
+  .special-title { font-size: clamp(22px, 5vw, 36px); }
+}
+
+/* First recruitment: a full-screen celebration, held until the player continues. */
+.suketto-recruitment {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #fff7e5;
+  background: radial-gradient(ellipse at 50% 35%, #3b5946 0%, #1c382e 38%, #0c211e 85%);
+  font-family: 'Nunito', 'Hiragino Kaku Gothic ProN', sans-serif;
+  animation: recruitment-fade-in 300ms ease-out both;
+}
+.suketto-recruitment::backdrop { background: #0c211e; }
+.suketto-recruitment:focus { outline: none; }
+.suketto-recruitment[data-leaving='true'] { animation: recruitment-fade-out 280ms ease-in both; }
+.recruitment-atmosphere { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.recruitment-atmosphere::after {
+  content: ''; position: absolute; inset: 15px;
+  border: 1px solid #e5c98938; border-radius: 4px;
+  box-shadow: inset 0 0 60px #0c211e33;
+}
+/* The rays (9° of every 24°, from 8°) with the old radial mask's fade baked into a vector image, in a box cut to the
+   disc the mask left visible (55% of the farthest corner of the old 150vmax square): no mask pass, 60% of the area. */
+.recruitment-rays {
+  position: absolute; left: 50%; top: 35%; width: 116.67vmax; height: 116.67vmax;
+  translate: -50% -50%; opacity: .12;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 -1 2 2'%3E%3CradialGradient id='f' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='1'%3E%3Cstop offset='0' stop-color='%23f9d695'/%3E%3Cstop offset='1' stop-color='%23f9d695' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpath fill='url(%23f)' d='M0 0L0.2088 -1.4854L0.4386 -1.4345ZM0 0L0.7949 -1.2721L0.9841 -1.1321ZM0 0L1.2436 -0.8388L1.3595 -0.6339ZM0 0L1.4772 -0.2605L1.4998 -0.0262ZM0 0L1.4554 0.3629L1.3808 0.5861ZM0 0L1.1820 0.9235L1.0230 1.0970ZM0 0L0.7042 1.3244L0.4884 1.4183ZM0 0L0.1046 1.4963L-0.1307 1.4943ZM0 0L-0.5130 1.4095L-0.7272 1.3119ZM0 0L-1.0420 1.0790L-1.1980 0.9027ZM0 0L-1.3908 0.5619L-1.4616 0.3374ZM0 0L-1.4991 -0.0523L-1.4724 -0.2862ZM0 0L-1.3482 -0.6576L-1.2287 -0.8604ZM0 0L-0.9642 -1.1491L-0.7726 -1.2858ZM0 0L-0.4135 -1.4419L-0.1828 -1.4888Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  animation: recruitment-rays-turn 48s linear infinite;
+}
+.recruitment-confetti {
+  position: absolute; left: var(--piece-x); top: -20px;
+  width: 7px; height: 13px; border-radius: 2px;
+  background: var(--piece-color);
+  animation: recruitment-confetti-fall 4s var(--piece-delay) ease-out both;
+}
+.recruitment-confetti:nth-child(3n) { width: 8px; height: 8px; border-radius: 50%; }
+.recruitment-scene {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100%; width: min(100%, 800px); margin-inline: auto;
+  padding: max(30px, env(safe-area-inset-top)) 24px max(30px, env(safe-area-inset-bottom));
+  gap: clamp(12px, 2.2vh, 22px); text-align: center;
+}
+.recruitment-eyebrow { display: flex; align-items: center; gap: 18px; margin: 0; color: #e4c78f; font-weight: 800; font-size: 12px; letter-spacing: .28em; animation: recruitment-rise 500ms 150ms ease-out both; }
+.recruitment-eyebrow span { font-size: 17px; }
+.recruitment-portrait { position: relative; width: clamp(146px, 29dvh, 270px); aspect-ratio: 1; margin: 10px 0 6px; flex-shrink: 0; }
+.recruitment-halo {
+  position: absolute; inset: 1%; border-radius: 50%; border: 1px solid #edcc8399;
+  outline: 1px solid #edcc8338; outline-offset: 12px;
+  background: radial-gradient(circle, #edd49055, #e8c59208 67%);
+  box-shadow: 0 0 70px #eed29b22, inset 0 0 42px #f7d59920;
+  animation: recruitment-halo-bloom 800ms 200ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.recruitment-suketto { position: absolute; top: 0; left: 0; height: 105%; width: 105%; max-width: none; margin: -4% 0 0 -2.5%; object-fit: contain; filter: drop-shadow(0 7px 2px #11271c66) drop-shadow(0 0 22px #edc48a66); animation: recruitment-character 850ms 250ms cubic-bezier(.16, 1, .3, 1) both; }
+.recruitment-orbit { position: absolute; inset: -8%; color: #ffe4a6; }
+.recruitment-orbit span { position: absolute; font-size: 29px; animation: recruitment-sparkle 2.8s 800ms ease-in-out infinite both; }
+.recruitment-orbit span:nth-child(1) { top: 16%; left: -3%; }
+.recruitment-orbit span:nth-child(2) { top: 5%; right: 4%; font-size: 20px; animation-delay: 1.2s; }
+.recruitment-orbit span:nth-child(3) { bottom: 9%; right: -2%; animation-delay: 1.6s; }
+.recruitment-nameplate { position: absolute; bottom: -8px; left: 50%; translate: -50% 0; white-space: nowrap; padding: 6px 18px; color: #f9dfac; border-block: 1px solid #d8bb7c99; background: linear-gradient(90deg, transparent, #163128 12%, #163128 88%, transparent); font-size: 11px; font-weight: 800; letter-spacing: .12em; animation: recruitment-rise 400ms 650ms ease-out both; }
+.recruitment-copy { animation: recruitment-rise 600ms 600ms cubic-bezier(.16, 1, .3, 1) both; }
+.recruitment-copy h1 { margin: 0; font-size: clamp(28px, 5.5vw, 46px); line-height: 1.35; font-weight: 900; letter-spacing: .06em; text-shadow: 0 3px 0 #09261b, 0 0 26px #edd49033; }
+.recruitment-copy h1 span { color: #ffe0a1; }
+.recruitment-quote { margin: 14px 0 6px; color: #f6d4d7; font-size: clamp(11px, 2.8vw, 14px); font-weight: 700; line-height: 1.7; }
+#suketto-recruitment-description { margin: 0; color: #c9d9cc; font-size: 12px; line-height: 1.7; }
+.recruitment-party { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: 320px; max-width: 100%; animation: recruitment-rise 500ms 950ms ease-out both; }
+.recruitment-party img { width: 40px; height: 40px; object-fit: contain; }
+.recruitment-party > img { border-radius: 50%; border: 1px solid #a8c4b666; padding: 3px; background: #93bda91c; }
+.recruitment-party-link { color: #dfc899; font-size: 14px; letter-spacing: .16em; }
+.recruitment-party-new { position: relative; border-radius: 50%; border: 1px solid #ffdfa1; padding: 3px; background: #f0d0901c; box-shadow: 0 0 18px #f0d09026; }
+.recruitment-party-new small { position: absolute; bottom: -5px; right: -12px; padding: 1px 5px; border-radius: 3px; background: #f5dca6; color: #284936; font-size: 8px; font-weight: 900; }
+.recruitment-party-caption { flex-basis: 100%; margin-top: 2px; font-size: 10px; color: #c1d2c4; letter-spacing: .12em; }
+.recruitment-continue { min-height: 48px; width: min(100%, 292px); margin-top: 2px; padding: 12px 24px; border: 1px solid #fff0c6; border-radius: 100px; color: #28452e; background: linear-gradient(130deg, #ffebbd, #ebc781); box-shadow: 0 5px 0 #071f1780, 0 0 28px #edcb8122; font-size: 15px; font-weight: 900; cursor: pointer; opacity: 0; transform: translateY(8px); transition: opacity 250ms, transform 250ms, box-shadow 150ms; }
+.recruitment-continue:not(:disabled) { opacity: 1; transform: none; }
+.recruitment-continue span { display: inline-block; margin-left: 20px; }
+.recruitment-continue:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 7px 0 #071f1780, 0 0 34px #edcb8144; }
+.recruitment-continue:not(:disabled):active { transform: translateY(2px); }
+.recruitment-continue:focus-visible { outline: 2px solid #fff4d5; outline-offset: 5px; }
+.suketto-recruitment[data-leaving='true'] .recruitment-continue { opacity: 1; }
+@keyframes recruitment-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes recruitment-fade-out { to { opacity: 0; } }
+@keyframes recruitment-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes recruitment-character { 0% { opacity: 0; transform: translateY(36px) scale(.6) rotate(-8deg); } 60% { opacity: 1; transform: translateY(-8px) scale(1.04) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@keyframes recruitment-halo-bloom { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes recruitment-rays-turn { to { transform: rotate(360deg); } }
+@keyframes recruitment-sparkle { 0%, 100% { opacity: .35; transform: scale(.7); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes recruitment-confetti-fall { 0% { opacity: 0; transform: translateY(-20px) rotate(0); } 12% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--piece-drift), 95dvh) rotate(350deg); } }
+@media (max-height: 650px) and (orientation: portrait) {
+  .recruitment-scene { gap: 12px; padding-block: 24px; }
+  .recruitment-portrait { width: 146px; margin-block: 4px; }
+  .recruitment-copy h1 { font-size: 28px; }
+  .recruitment-quote { margin-top: 8px; }
+  .recruitment-party { gap: 6px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .recruitment-scene { display: grid; grid-template-columns: .85fr 1.15fr; grid-template-rows: auto auto auto auto; gap: 12px 28px; padding: 24px 40px; max-width: 850px; justify-items: center; align-content: center; }
+  .recruitment-eyebrow { grid-column: 1 / -1; }
+  .recruitment-portrait { grid-row: 2 / 5; width: min(45dvh, 230px); }
+  .recruitment-copy h1 { font-size: 28px; }
+  .recruitment-quote { margin-top: 8px; font-size: 11px; }
+  .recruitment-party { gap: 7px; }
+  .recruitment-party-caption { display: none; }
+  .recruitment-party img { width: 30px; height: 30px; }
+  .recruitment-continue { min-height: 44px; padding-block: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .suketto-recruitment, .suketto-recruitment * { animation: none !important; transition: none !important; }
+  .recruitment-confetti, .recruitment-rays { display: none; }
+  .recruitment-continue:not(:disabled):hover, .recruitment-continue:not(:disabled):active { transform: none; }
+}
+
+/* Reveal the already-mounted past map without an intervening reward screen. */
+.battle-screen[data-returning-to-map='true'] { animation: battle-return-to-map 500ms ease-in-out both !important; pointer-events: none; }
+@keyframes battle-return-to-map { from { opacity: 1; } to { opacity: 0; } }
+/* Full-body committee artwork stays inside the seal throughout the imprint. */
+@keyframes department-stamp-imprint {
+  0% { opacity: 0; transform: translateY(-12px) scale(1.04) rotate(-8deg); }
+  55% { opacity: 1; transform: translateY(1px) scale(.96) rotate(-8deg); }
+  100% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battle-screen[data-returning-to-map='true'] { animation-duration: 1ms !important; }
+  .battle-screen--department .battle-stamp-imprint { animation: none !important; }
+}
+
+/* A quiet festival title, composed like the opening page of a storybook. */
+.festival-title {
+  position: relative;
+  height: 100dvh;
+  overflow: auto;
+  isolation: isolate;
+  color: #304c3b;
+  background: #f8f6ed;
+  text-align: center;
+}
+/* The scenery's colours are pre-mixed at 65% over the paper (TITLE_SCENERY_TONE in App.tsx), and its downward fade
+   is a paper-coloured veil on top (alpha 1 - the old mask), which composites to the same pixels as the former
+   opacity .65 + mask-image without forcing the swaying racemes through a group/mask pass every frame. */
+.festival-title-scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.festival-title-scenery::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#f8f6ed00 0%, #f8f6ed66 58%, #f8f6ed 100%);
+}
+.festival-title-content {
+  width: min(100%, 900px);
+  min-height: 100%;
+  margin-inline: auto;
+  padding: clamp(100px, 17vh, 170px) 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.festival-title-university {
+  margin: 0 0 30px;
+  font-size: 12px;
+  letter-spacing: .28em;
+}
+.festival-title-scene {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.festival-title-heading {
+  position: relative;
+  padding-block: 20px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.festival-title-invitation {
+  margin: 0 0 18px;
+  font-size: 17px;
+  letter-spacing: .16em;
+}
+.festival-title-heading h1 {
+  margin: 0;
+  color: #514269;
+  font-size: clamp(76px, 10vw, 112px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: .08em;
+  text-indent: .08em;
+}
+.festival-title-subtitle {
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.festival-title-mascot {
+  width: 210px;
+  height: 250px;
+  object-fit: contain;
+  transform: rotate(4deg);
+}
+.festival-title-copy {
+  margin: 32px 0 26px;
+  font-size: 14px;
+  line-height: 2;
+  letter-spacing: .08em;
+}
+.festival-title-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 58px;
+  padding: 16px 28px;
+  border: 1px solid #31543d;
+  border-radius: 4px;
+  background: #31543d;
+  color: #fffdf5;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: background .18s, transform .18s;
+}
+.festival-title-start:hover { background: #24432f; transform: translateY(-2px); }
+.festival-title-start:active { transform: translateY(1px); }
+.festival-title-start:focus-visible { outline: 3px solid #8a6bbe; outline-offset: 5px; }
+.festival-title-note { margin: 17px 0 0; color: #667064; font-size: 11px; letter-spacing: .06em; }
+@keyframes festival-title-arrive {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes festival-title-scenery-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes festival-title-mascot-sway {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+.festival-title-scenery { animation: festival-title-scenery-arrive 1.2s ease-out backwards; }
+.festival-title-university,
+.festival-title-invitation,
+.festival-title-heading h1,
+.festival-title-subtitle,
+.festival-title-copy,
+.festival-title-start,
+.festival-title-note {
+  animation: festival-title-arrive .7s cubic-bezier(.22, 1, .36, 1) backwards;
+}
+.festival-title-university { animation-delay: .1s; }
+.festival-title-invitation { animation-delay: .2s; }
+.festival-title-heading h1 { animation-delay: .35s; animation-duration: .9s; }
+.festival-title-subtitle { animation-delay: .5s; }
+.festival-title-mascot {
+  animation: festival-title-arrive .8s .6s cubic-bezier(.22, 1, .36, 1) backwards,
+    festival-title-mascot-sway 4s 1.4s ease-in-out infinite;
+}
+.festival-title-copy { animation-delay: .75s; }
+.festival-title-start { animation-delay: .9s; }
+.festival-title-note { animation-delay: 1.05s; }
+@media (max-width: 600px) {
+  .festival-title-content { padding: 84px 20px 32px; }
+  .festival-title-university { margin-bottom: 22px; font-size: 11px; }
+  .festival-title-scene { flex-direction: column; gap: 12px; }
+  .festival-title-heading { padding: 0; }
+  .festival-title-invitation { margin-bottom: 12px; font-size: 14px; }
+  .festival-title-heading h1 { font-size: clamp(68px, 20vw, 90px); }
+  .festival-title-subtitle { margin-top: 13px; font-size: 14px; }
+  .festival-title-mascot { width: 125px; height: 145px; }
+  .festival-title-copy { margin: 16px 0 20px; font-size: 12px; }
+  .festival-title-start { min-height: 54px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .festival-title *, .festival-title *::before, .festival-title *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

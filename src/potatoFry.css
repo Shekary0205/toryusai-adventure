@@ -1,0 +1,205 @@
+/* A battle special, composited over the living festival arena. */
+.battle-screen--frying { overflow: hidden; }
+.battle-screen--frying > div:first-child { z-index: 51; }
+.battle-screen--frying .battle-stage { position: static; isolation: auto; overflow: visible; }
+.battle-screen--frying .battle-commands { visibility: hidden; }
+.battle-screen--frying .battle-boss-plate { position: absolute; top: 57px; left: 50%; transform: translateX(-50%); width: min(420px, 75%); z-index: 31; }
+.battle-screen--frying .battle-target { position: absolute; top: 115px; right: max(24px, calc((100vw - 1000px) / 2)); z-index: 32; }
+.battle-screen--frying .battle-enemy { width: 104px; height: 104px; }
+.battle-screen--frying .battle-judgement-slot, .battle-screen--frying .battle-combo { visibility: hidden; }
+.potato-game { --cook: 0; --potato-hue: 47; --potato-light: 79%; position: absolute; inset: 0; z-index: 30; color: #fff5d1; overflow: hidden; pointer-events: none; }
+.potato-game *, .potato-game *::before, .potato-game *::after { box-sizing: border-box; }
+.fry-field-glow { position: absolute; inset: 80px 0 0; background: radial-gradient(ellipse at 50% 50%, #faab2429, transparent 58%), linear-gradient(0deg, #111527 4%, #10152550 28%, transparent 62%); }
+.fry-rush-heading { position: absolute; top: 105px; width: 100%; text-align: center; animation: fry-title-enter .4s 1.4s ease-out both; }
+.fry-rush-heading > span { font-size: 10px; font-weight: 900; letter-spacing: .15em; color: #e9cfa0; }
+.fry-rush-heading h2 { margin: 3px 0 0; font-size: clamp(22px, 3.5vw, 36px); font-weight: 900; font-style: italic; letter-spacing: -.02em; text-shadow: 0 3px 0 #745019, 0 0 35px #efb43888; }
+.fry-rush-heading h2 span { color: #ffdc7c; }
+.fry-rush-status { position: absolute; top: 180px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; gap: 22px; font-size: 9px; font-weight: 900; letter-spacing: .13em; color: #e7dcb9; }
+.fry-rush-status b { font-size: 22px; font-style: italic; color: #ffe99a; margin: 0 3px; }
+.fry-power { border-left: 1px solid #f8d47c60; padding-left: 22px; }
+.fry-stock { position: absolute; top: 128px; left: max(22px, calc((100vw - 1000px) / 2)); display: flex; gap: 9px; }
+.fry-carton { position: relative; width: 35px; flex-shrink: 0; opacity: .22; }
+.fry-carton--filled { opacity: 1; animation: fry-stock-slam .4s cubic-bezier(.2,.9,.3,1.4) both; }
+.fry-carton-sticks { position: relative; width: 100%; height: 19px; }
+.fry-carton-sticks i { position: absolute; bottom: -12px; left: calc(1px + var(--stick-i) * 4px); height: 31px; width: 7px; border: 1px solid #c58527; border-radius: 2px; background: linear-gradient(90deg, #ffec97, #edb642); transform: rotate(calc((var(--stick-i) - 3) * 5deg)); transform-origin: bottom; }
+.fry-carton-paper { position: relative; display: flex; flex-direction: column; align-items: center; padding: 4px 0 3px; background: #c75553; color: #fff0c6; clip-path: polygon(0 0, 50% 13%, 100% 0, 88% 100%, 12% 100%); height: 35px; }
+.fry-carton-paper svg { height: 18px; width: 18px; }
+.fry-carton-paper span { font-size: 6px; font-weight: 900; }
+.fry-carton-caption { display: block; text-align: center; font-size: 7px; margin-top: 5px; color: #ffd568; white-space: nowrap; }
+.fry-arena { position: absolute; top: 190px; bottom: 43%; width: 100%; }
+.fry-fryer-body { position: absolute; width: min(720px, 115vw); height: 100%; left: 50%; transform: translateX(-50%); }
+/* Its drop shadow is an image inside the SVG (tools/make_potato_shadows.py), so bubbles no longer re-run a filter. */
+.fry-illustration { width: 100%; height: 100%; overflow: visible; }
+.fry-floor-ring { position: absolute; width: min(440px, 80vw); height: 76px; border: 2px solid #f7ce6999; border-radius: 50%; bottom: 0; left: 50%; transform: translateX(-50%); box-shadow: 0 0 24px #ffc04a38, inset 0 0 20px #ffb33433; animation: fry-floor 2s ease-in-out infinite; }
+.fry-floor-ring--outer { width: min(550px, 96vw); height: 105px; border-style: dashed; opacity: .4; bottom: -12px; animation-delay: -.6s; }
+.fry-potato-color { stop-color: hsl(var(--potato-hue) 88% var(--potato-light)); }
+.fry-potato-light { stop-color: hsl(var(--potato-hue) 95% calc(var(--potato-light) + 12%)); }
+.fry-basket { transform-origin: 300px 190px; transition: transform .18s ease-out; }
+.fry-basket--lifted { transform: translateY(-80px) rotate(-9deg); }
+[data-phase='dropping'] .fry-basket { animation: fry-basket-drop .48s cubic-bezier(.5,0,.9,.7) both; }
+[data-phase='graded'] .fry-fryer-body { animation: fry-fryer-impact .35s ease-out both; }
+.fry-bubbles circle { transform-box: fill-box; transform-origin: center; animation: fry-bubble 1s ease-out infinite; }
+.fry-oil-ripples { transform-origin: 300px 188px; animation: fry-oil-ripple .7s ease-in-out infinite; opacity: .6; }
+.fry-steam path { animation: fry-steam 1.5s ease-out infinite; opacity: 0; }
+.fry-oil-drip { animation: fry-drip .6s ease-in infinite; }
+.fry-power-light { animation: fry-power 1s ease-in-out infinite; }
+.fry-heat-trails { position: absolute; inset: 5% 15% 20%; overflow: hidden; }
+.fry-heat-trails i { position: absolute; bottom: 0; left: calc(var(--i) * 11%); width: 3px; height: 40px; border-radius: 50%; background: linear-gradient(transparent, #ffe292); animation: fry-hot-spark .9s calc(var(--i) * -.12s) ease-out infinite; opacity: .6; }
+.fry-live-call { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-5deg); font-weight: 900; font-style: italic; font-size: 19px; color: #f9d889; text-shadow: 2px 3px 0 #1f2736; white-space: nowrap; }
+[data-heat='golden'] .fry-live-call { font-size: 37px; color: #fff5b4; animation: fry-now .35s ease-out both; }
+[data-heat='golden'][data-phase='frying'] .fry-field-glow { background: radial-gradient(ellipse at 50% 48%, #ffc23750, transparent 70%), linear-gradient(0deg, #111527 4%, #10152550 28%, transparent 62%); }
+.fry-onoma { position: absolute; left: 50%; top: 13%; font-size: clamp(34px, 7vw, 66px); font-weight: 900; font-style: italic; color: #ffdc7d; text-shadow: 3px 4px 0 #714925, -1px -1px 0 #fff7c3; white-space: nowrap; animation: fry-onoma .5s ease-out both; }
+.fry-hit-burst { position: absolute; left: 50%; top: 45%; width: 1px; height: 1px; }
+.fry-impact-ring { position: absolute; width: 240px; height: 240px; margin: -120px; border: 7px solid #ffeeb5; border-radius: 50%; box-shadow: 0 0 30px #ffcd51, inset 0 0 20px #ffd773; animation: fry-impact-ring .65s ease-out both; }
+.fry-impact-ring--echo { border-width: 2px; animation-delay: .12s; }
+.fry-flying-potato { position: absolute; transform: rotate(var(--angle)); }
+.fry-flying-potato i { display: block; width: 13px; height: 57px; border-radius: 4px; border: 1px solid #eea432; background: linear-gradient(90deg, #fff2b0, #ffc84e 65%, #d28a25); box-shadow: 0 0 16px #ffcb5d99; animation: fry-potato-burst .85s calc(var(--i) * .008s) cubic-bezier(.1,.7,.2,1) both; }
+.fry-hit-flare { position: absolute; width: 500px; height: 100px; margin: -50px -250px; background: radial-gradient(ellipse, #fffacbdd, #ffcc6477 20%, transparent 68%); transform: rotate(-20deg); animation: fry-flare .35s ease-out both; }
+.fry-judgement { position: absolute; z-index: 6; top: 27%; left: 0; width: 100%; text-align: center; font-weight: 900; text-shadow: 3px 4px 0 #573318, 0 0 25px #ffb92777; animation: fry-judge .35s cubic-bezier(.1,.8,.3,1.3) both; }
+.fry-judgement > span { display: block; font-size: 22px; font-style: italic; }
+.fry-judgement strong { display: block; font-size: clamp(38px, 7vw, 76px); line-height: 1; color: #ffe992; font-style: italic; letter-spacing: -.05em; }
+.fry-judgement > b { font-size: 30px; color: #fff3b9; }
+.fry-judgement small { font-size: 11px; }
+.fry-judgement em { display: block; margin-top: 4px; font-size: 20px; color: #fec78a; }
+[data-grade='early'] .fry-judgement strong, [data-grade='late'] .fry-judgement strong { color: #d1e9c5; font-size: clamp(32px, 5vw, 52px); }
+/* Keep the button below the arena's calls (the arena ends at 57% height). */
+.fry-controls { position: absolute; top: calc(57% + 16px); left: 50%; transform: translateX(-50%); width: min(550px, calc(100% - 32px)); pointer-events: auto; }
+.fry-meter-heading { display: flex; justify-content: space-between; font-size: 9px; color: #e9d0a1; margin: 19px 0 7px; letter-spacing: .04em; }
+.fry-meter-heading b { color: #ffe6a6; }
+.fry-meter { position: relative; height: 27px; border: 1px solid #9c794288; border-radius: 6px; background: linear-gradient(90deg, #645c42, #82643e); box-shadow: 0 0 0 3px #090c1655; }
+/* Fill and needle follow --cook with transforms on their own layers: no layout or repaint per frame. */
+.fry-meter-fill { position: absolute; inset: 0; border-radius: 5px; background: linear-gradient(90deg, #e8b74822, #ffd17b77); transform-origin: left; transform: scaleX(calc(var(--cook) / 100)); will-change: transform; }
+.fry-golden-zone { position: absolute; inset-block: -2px; border-radius: 4px; border: 1px solid #ffea95; background: #f4be49; box-shadow: 0 0 18px #ffd35944; }
+.fry-perfect-zone { position: absolute; inset-block: 2px; border-radius: 2px; background: #fff6cc; box-shadow: 0 0 12px #fff5c5; }
+.fry-meter-track { position: absolute; inset: 0; pointer-events: none; transform: translateX(calc(var(--cook) * 1%)); will-change: transform; }
+.fry-meter-needle { position: absolute; top: -4px; bottom: -4px; width: 4px; border-radius: 3px; background: #fffdf1; left: 0; transform: translateX(-50%); box-shadow: 0 0 10px #fff2af, 0 0 0 1px #836328; }
+.fry-meter-needle svg { position: absolute; width: 23px; height: 23px; left: -9px; top: 5px; padding: 2px; border-radius: 50%; background: #ffeaa0; color: #604b27; }
+.fry-golden-zone, .fry-perfect-zone { transition: left .22s ease-out; }
+.fry-meter-labels { position: relative; display: flex; justify-content: space-between; font-size: 8px; margin-top: 5px; color: #c6bda4; }
+.fry-meter-labels span:nth-child(2) { position: absolute; transform: translateX(-50%); color: #ffdb85; transition: left .22s ease-out; }
+.fry-action { display: flex; width: 100%; min-height: 51px; align-items: center; justify-content: center; gap: 12px; padding: 10px; margin-top: 9px; border-radius: 11px; border: 1px solid #ffe493; color: #44290e; font-weight: 900; font-size: 17px; background: linear-gradient(105deg, #edaa3b, #ffe89a 55%, #f8bc49); box-shadow: 0 4px 0 #a96b25, 0 0 25px #ffba3333, inset 0 1px 0 #fff4c6; cursor: pointer; touch-action: manipulation; transition: scale .1s, filter .1s; }
+.fry-action > svg { width: 24px; height: 24px; }
+.fry-action > b { font-size: 23px; }
+.fry-action:hover:enabled { filter: brightness(1.1); }
+.fry-action:active:enabled { scale: .98; }
+.fry-action:focus-visible { outline: 3px solid #fff4bf; outline-offset: 5px; }
+.fry-action:disabled { opacity: .65; cursor: default; }
+[data-heat='golden'][data-phase='frying'] .fry-action { box-shadow: 0 4px 0 #a96b25, 0 0 35px #ffcb6677; filter: brightness(1.12); }
+.fry-control-help { text-align: center; margin: 9px 0 0; font-size: 9px; color: #cdbf9f; }
+.fry-cutin { position: absolute; z-index: 20; inset: 0; background: #0c1025aa; animation: fry-cutin-fade 1.75s ease-out both; }
+/* The stripes slide by moving the (wider) layer, not by repainting background-position every frame. */
+.fry-cutin-lines { position: absolute; inset: 0 0 -25px -120px; background: repeating-linear-gradient(-12deg, transparent 0 27px, #ffce7422 28px 30px, transparent 31px 70px) 120px 0; animation: fry-lines .15s linear infinite; }
+.fry-cutin-band { position: absolute; inset: 27% -10%; height: 42%; transform: rotate(-7deg); background: linear-gradient(100deg, #552335, #a94749 40%, #df9467); border-block: 4px solid #ffe19b; box-shadow: 0 0 60px #ffb74966, 0 10px 0 #381d30; animation: fry-cutin-swipe .42s cubic-bezier(.12,.85,.25,1) both; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.fry-cutin-band img { width: min(30vw, 260px); height: 145%; object-fit: contain; filter: drop-shadow(8px 12px 0 #38243555); transform: rotate(7deg); }
+.fry-cutin-band > div { position: relative; display: flex; flex-direction: column; align-items: start; text-shadow: 3px 4px 0 #71393b; }
+.fry-cutin-band span { font-size: 14px; font-weight: 900; letter-spacing: .1em; }
+.fry-cutin-band b { font-size: 18px; color: #fff3b3; margin: 8px 0 2px; }
+.fry-cutin-band strong { font-size: clamp(25px, 5vw, 60px); font-weight: 900; color: #fff0b0; font-style: italic; letter-spacing: -.04em; }
+.fry-cutin-fries { position: absolute; inset: 0; overflow: hidden; }
+.fry-cutin-fries i { position: absolute; left: calc(var(--i) * 13%); top: -25%; width: 24px; height: 120px; border-radius: 6px; background: linear-gradient(90deg, #ffe790, #f2b439); border: 2px solid #ffe8a8; box-shadow: 0 0 20px #fec34066; animation: fry-cutin-potato .85s calc(var(--i) * .065s) ease-in both; }
+.fry-finisher-orbit { position: absolute; top: 30%; left: 50%; }
+.fry-finisher-orbit span { position: absolute; transform: rotate(var(--angle)); }
+.fry-finisher-orbit i { display: block; width: 16px; height: 75px; border-radius: 4px; background: linear-gradient(90deg, #fff4b9, #ffce53 65%, #e9a138); box-shadow: 0 0 25px #ffcd66; animation: fry-finisher-flight 1.6s calc(var(--i) * .009s) cubic-bezier(.2,.6,.3,1) both; }
+.fry-finisher { position: absolute; inset: 25% 0 auto; text-align: center; text-shadow: 3px 4px 0 #724026, 0 0 30px #efa133; animation: fry-finisher-title 1.7s ease-out both; }
+.fry-finisher > span { display: block; font-size: 16px; font-weight: 900; }
+.fry-finisher > strong { display: block; font-size: clamp(28px, 5vw, 55px); font-weight: 900; font-style: italic; color: #fff1a3; margin-top: 8px; }
+.fry-finisher > b { display: block; font-size: clamp(70px, 12vw, 116px); line-height: 1; font-weight: 900; color: #fff4b9; letter-spacing: -.06em; }
+.fry-finisher small { font-size: 15px; letter-spacing: .05em; }
+.fry-finisher em { display: block; margin-top: 14px; color: #ffda7c; font-size: 13px; font-weight: 900; }
+[data-phase='serving'] .fry-fryer-body { opacity: .35; transition: opacity .3s; }
+[data-phase='serving'] .fry-field-glow { background: radial-gradient(ellipse, #ffdb6444, transparent 65%), linear-gradient(0deg, #111527 4%, #10152550 28%, transparent 62%); }
+[data-paused='true'] .fry-arena *, [data-paused='true'] .fry-judgement { animation-play-state: paused; }
+@keyframes fry-title-enter { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fry-floor { 50% { opacity: .45; scale: 1.08; } }
+@keyframes fry-basket-drop { 0% { transform: translateY(-115px) rotate(-10deg); } 75% { transform: translateY(12px) rotate(2deg); } 100% { transform: translateY(0); } }
+@keyframes fry-bubble { from { transform: translateY(4px) scale(.4); opacity: 0; } 30% { opacity: .9; } to { transform: translateY(-28px) scale(1.6); opacity: 0; } }
+@keyframes fry-steam { from { transform: translateY(18px); opacity: 0; } 30% { opacity: .35; } to { transform: translateY(-42px); opacity: 0; } }
+@keyframes fry-oil-ripple { 0%, 100% { transform: scale(.95); opacity: .3; } 50% { transform: scale(1.02); opacity: .7; } }
+@keyframes fry-drip { to { transform: translateY(75px); opacity: 0; } }
+@keyframes fry-power { 50% { opacity: .5; } }
+@keyframes fry-hot-spark { from { transform: translateY(0) scaleY(.5); opacity: 0; } 30% { opacity: .7; } to { transform: translateY(-250px) scaleY(1.5); opacity: 0; } }
+@keyframes fry-onoma { from { opacity: 0; transform: translateX(-50%) scale(1.8) rotate(-10deg); } 30% { opacity: 1; transform: translateX(-50%) scale(1) rotate(-10deg); } to { opacity: 0; transform: translateX(-50%) translateY(-30px) rotate(-10deg); } }
+@keyframes fry-now { from { scale: 1.5; } to { scale: 1; } }
+@keyframes fry-fryer-impact { 0% { translate: 0 0; } 20% { translate: -5px 4px; } 45% { translate: 5px -3px; } 70% { translate: -2px 1px; } 100% { translate: 0 0; } }
+@keyframes fry-impact-ring { from { scale: .2; opacity: 1; } to { scale: 2.8; opacity: 0; } }
+@keyframes fry-potato-burst { from { transform: translateY(0) rotate(0deg) scale(.7); opacity: 1; } 70% { opacity: 1; } to { transform: translateY(calc(var(--distance) * -1)) rotate(90deg) scale(1.2); opacity: 0; } }
+@keyframes fry-flare { from { opacity: 1; scale: .2; } to { opacity: 0; scale: 1.8; } }
+@keyframes fry-judge { from { scale: 1.65; opacity: 0; translate: 0 10px; } to { scale: 1; opacity: 1; translate: 0 0; } }
+@keyframes fry-stock-slam { from { scale: 1.7; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes fry-cutin-swipe { from { translate: -110% 0; } to { translate: 0 0; } }
+@keyframes fry-cutin-fade { 0%, 82% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes fry-lines { to { transform: translate(120px, -25px); } }
+@keyframes fry-cutin-potato { from { transform: translate(-80px, -100px) rotate(-30deg); } to { transform: translate(180px, 120vh) rotate(100deg); } }
+@keyframes fry-finisher-flight { 0% { transform: translateY(-180px) rotate(0deg); opacity: 0; } 18% { opacity: 1; } 48% { transform: translateY(-240px) rotate(35deg); opacity: 1; } 100% { transform: translateY(10px) rotate(180deg) scale(.1); opacity: 0; } }
+@keyframes fry-finisher-title { 0% { scale: 1.4; opacity: 0; } 18%, 82% { scale: 1; opacity: 1; } 100% { scale: 1.12; opacity: 0; } }
+@media (max-width: 600px) {
+  .battle-screen--frying .battle-target { right: 16px; top: 116px; }
+  .battle-screen--frying .battle-enemy { width: 66px; height: 66px; }
+  .battle-screen--frying .battle-boss-plate { top: 57px; width: calc(100% - 38px); max-width: none; }
+  .fry-rush-heading { top: 108px; text-align: left; padding-left: 18px; width: calc(100% - 88px); }
+  .fry-rush-heading > span { font-size: 8px; letter-spacing: .03em; }
+  .fry-rush-heading h2 { font-size: clamp(17px, 5.2vw, 26px); line-height: 1.35; }
+  .fry-rush-heading h2 span { display: block; }
+  .fry-rush-status { top: 179px; gap: 12px; font-size: 8px; white-space: nowrap; }
+  .fry-rush-status b { font-size: 19px; }
+  .fry-power { padding-left: 12px; }
+  .fry-stock { top: 221px; left: 14px; gap: 5px; }
+  .fry-carton { width: 25px; }
+  .fry-carton-sticks i { left: calc(var(--stick-i) * 3px); width: 6px; height: 24px; }
+  .fry-carton-sticks { height: 12px; }
+  .fry-carton-paper { height: 29px; }
+  .fry-carton-caption { font-size: 6px; }
+  .fry-arena { top: 205px; bottom: 43%; }
+  .fry-controls { width: calc(100% - 28px); }
+  .fry-action { min-height: 51px; font-size: 16px; }
+  .fry-control-help { font-size: 8px; }
+  .fry-judgement { top: 30%; }
+  .fry-judgement > span { font-size: 16px; }
+  .fry-judgement strong { font-size: 48px; }
+  .fry-judgement > b { font-size: 28px; }
+  .fry-cutin-band { inset: 29% -5% auto; height: 30%; gap: 6px; }
+  .fry-cutin-band img { width: 35%; height: 140%; }
+  .fry-cutin-band > div { width: 59%; }
+  .fry-cutin-band strong { font-size: clamp(23px, 6.5vw, 36px); }
+  .fry-cutin-band span { font-size: 9px; }
+  .fry-cutin-band b { font-size: 13px; }
+  .fry-cutin-fries i { width: 17px; height: 80px; }
+  .fry-finisher { top: 29%; }
+  .fry-finisher > span { font-size: 13px; }
+  .fry-finisher > strong { font-size: 29px; }
+}
+@media (max-height: 670px) {
+  .fry-rush-heading { top: 99px; }
+  .fry-rush-heading h2 { font-size: 22px; }
+  .fry-rush-status { top: 150px; }
+  .fry-arena { top: 155px; bottom: 43%; }
+  .fry-stock { top: 175px; }
+  .fry-action { min-height: 43px; padding: 6px; margin-top: 7px; }
+  .fry-control-help { margin-top: 7px; }
+  .fry-meter { height: 24px; }
+  .fry-live-call { bottom: -5px; font-size: 15px; }
+  [data-heat='golden'] .fry-live-call { font-size: 26px; }
+  .fry-judgement { top: 28%; }
+}
+@media (max-height: 670px) and (max-width: 600px) {
+  .fry-rush-heading h2 { font-size: 18px; }
+  .fry-rush-heading h2 span { display: inline; }
+  .fry-rush-status { top: 147px; }
+  .battle-screen--frying .battle-target { top: 100px; }
+  .battle-screen--frying .battle-enemy { width: 51px; height: 51px; }
+}
+@media (max-height: 480px) and (min-width: 601px) {
+  .fry-controls { left: auto; right: 20px; top: 43%; transform: none; width: 42%; }
+  .fry-arena { width: 52%; top: 135px; bottom: 20px; }
+  .fry-rush-heading { top: 103px; text-align: left; padding-left: 24px; }
+  .fry-rush-heading h2 { font-size: 20px; }
+  .fry-rush-status { top: 98px; left: 72%; }
+  .fry-stock { display: none; }
+  .battle-screen--frying .battle-target { display: none; }
+  .fry-judgement { width: 52%; top: 39%; }
+  .fry-judgement strong { font-size: 39px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .potato-game *, .potato-game *::before, .potato-game *::after { animation: none !important; transition: none !important; }
+  .fry-cutin-fries, .fry-cutin-lines, .fry-hit-burst, .fry-finisher-orbit, .fry-heat-trails { display: none; }
+}

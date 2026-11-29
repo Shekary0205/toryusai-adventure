@@ -1,0 +1,57 @@
+/* The opening in the SVG and the swept collision plane share the same anchor. */
+.magic-show-dialogue { position: absolute; inset: 0; z-index: 20; }
+.magic-show[data-dialogue='true'] { overflow: hidden; }
+.magic-show[data-dialogue='true'] .magic-show-inner { pointer-events: none; user-select: none; }
+/* Talking over the stage: a dark veil instead of re-blurring the whole animated stage every frame. Danger scenes use magicFinale.css's veil; the summoned festival stays clear.
+   The talk's own backdrop already dims the stage by 55%, so the veil only adds 30%. It spans the viewport's width (the stage is at most 1000px; .magic-show clips it while talking) so the side bands match. */
+.magic-show[data-dialogue='true']:not([data-danger='true']):not([data-scene='runes-success-talk']) .magic-show-inner { position: relative; isolation: isolate; }
+.magic-show[data-dialogue='true']:not([data-danger='true']):not([data-scene='runes-success-talk']) .magic-show-inner::after { content: ''; position: absolute; inset: 0 min(0px, calc(50% - 50vw)); z-index: 20; background: #0a08144d; pointer-events: none; }
+.battle-screen:has(.magic-show[data-dialogue='true']) .battle-toolbar { display: none; }
+.magic-show .magic-pause-overlay { z-index: 60; }
+.magic-show[data-scene='stars-play'] .magic-playfield { width: 98%; min-height: min(52dvh, 390px); }
+.magic-show[data-scene='stars-play'] .magic-console { min-height: 0; padding-block: 7px; }
+.magic-show[data-scene='stars-play'] .magic-audience { padding-top: 0; }
+.magic-star-field { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; isolation: isolate; }
+.magic-star-field:active { cursor: grabbing; }
+.magic-star-nebula { position: absolute; inset: -15%; z-index: -1; background: radial-gradient(ellipse at 25% 35%, #7558b24d, transparent 45%), radial-gradient(ellipse at 75% 38%, #bc8a5e35, transparent 40%), linear-gradient(#110d25bb, #2b1b3b33); transform: rotate(-10deg); animation: magic-nebula-drift 9s ease-in-out infinite alternate; }
+.magic-star-field[data-wave='1'] .magic-star-nebula { background: radial-gradient(ellipse at 65% 25%, #466fb755, transparent 55%), linear-gradient(#100d27bb, #2b1b3b33); }
+.magic-star-field[data-wave='2'] .magic-star-nebula { background: radial-gradient(ellipse at 50% 40%, #cc8c6340, transparent 50%), radial-gradient(ellipse at 15% 60%, #a869bd40, transparent 60%); }
+.magic-star-orbit { position: absolute; width: 135%; height: 43%; left: -18%; top: 19%; rotate: -23deg; border: 1px solid #dcc4f122; border-radius: 50%; box-shadow: 0 0 50px #d6bbf011, inset 0 0 20px #d6bbf011; z-index: -1; }
+.magic-star-dust { position: absolute; inset: 0; pointer-events: none; z-index: -1; }
+.magic-star-dust i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #f4e5c3; box-shadow: 0 0 8px #f7e3b8; animation: magic-twinkle 2.4s var(--twinkle-delay) ease-in-out infinite; }
+/* Pieces move on their own layers (transform in px); each glow stays a still filter inside a layer that only turns. */
+.magic-falling-star { position: absolute; left: 0; top: 0; translate: -50% -50%; width: var(--star-size); height: var(--star-size); pointer-events: none; z-index: 2; will-change: transform; }
+.magic-star-spin { position: absolute; inset: 0; transform: rotate(var(--star-spin)); will-change: transform; }
+.magic-falling-star svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 10px #ffe2a966); overflow: visible; }
+.magic-falling-star svg path:first-child { fill: #ffdc82; stroke: #fff2c6; stroke-width: 1.4; }
+.magic-falling-star svg path:last-child { fill: #fff5cf; }
+.magic-falling-star[data-style='spiral'] svg path:first-child { fill: #ecc7eb; stroke: #fff0c1; }
+.magic-star-trail { position: absolute; right: 50%; top: 50%; width: 62px; height: 13px; transform-origin: right center; transform: translateY(-50%) rotate(var(--trail-angle)); border-radius: 80% 0 0 80%; background: linear-gradient(90deg, transparent, #f8d78d77); z-index: -1; }
+.magic-falling-star[data-style='comet'] .magic-star-trail { width: 108px; height: 9px; background: linear-gradient(90deg, transparent, #b1d1e688, #fff0caaa); }
+.magic-falling-star[data-style='spiral'] .magic-star-trail { width: 42px; background: linear-gradient(90deg, transparent, #e0b8e077); }
+.magic-falling-smoke { color: #b990d7; text-shadow: 0 0 22px #9460b7; }
+.magic-falling-smoke > span { display: block; font-size: var(--star-size); line-height: 1; transform: rotate(calc(var(--star-spin) * .25)); will-change: transform; }
+.magic-falling-smoke .magic-star-trail { background: linear-gradient(90deg, transparent, #976bb566); }
+.magic-physics-hat { position: absolute; left: 0; aspect-ratio: 240 / 140; translate: -50% -14.2857%; transform-origin: 50% 14.2857%; z-index: 4; pointer-events: none; will-change: transform; }
+/* The shadow belongs to the still artwork; the ribbon (inside the crown's outline) sways on its own layer. */
+.magic-hat-art { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 9px 12px #090514aa); }
+.magic-hat-shadow { position: absolute; left: 0; top: 95%; height: 12px; translate: -50% -50%; pointer-events: none; will-change: transform; }
+.magic-hat-shadow::before { content: ''; position: absolute; inset: 0; background: #08030abb; filter: blur(6px); border-radius: 50%; }
+.magic-hat-ribbon { position: absolute; right: 15%; top: 48%; width: 16%; height: 42%; background: linear-gradient(90deg, #d6976e, #f5d599); clip-path: polygon(0 0, 100% 0, 87% 100%, 50% 75%, 0 100%); transform-origin: 50% 0; transform: rotate(calc(-20deg + var(--ribbon-lean))); opacity: .9; will-change: transform; }
+.magic-hat-rim-glow { position: absolute; top: 1%; left: 8%; right: 8%; height: 22%; border-radius: 50%; pointer-events: none; }
+.magic-hat-rim-glow[data-hit='true'] { box-shadow: 0 0 30px #fff0bdaa, inset 0 0 14px #f3d6b9; animation: magic-rim-flare 650ms ease-out both; }
+.magic-catch-burst { position: absolute; z-index: 5; pointer-events: none; color: #ffe8b1; }
+.magic-catch-burst > i { position: absolute; font-size: 17px; font-style: normal; animation: magic-catch-particle 750ms ease-out both; text-shadow: 0 0 6px #eabb8c; }
+.magic-catch-burst > b { position: absolute; white-space: nowrap; font-family: 'Lora', serif; font-size: 19px; color: #fff1c9; text-shadow: 0 2px 8px #170622; animation: magic-catch-word 850ms ease-out both; }
+.magic-catch-burst[data-kind='smoke'] { color: #bea5d3; }
+.magic-catch-burst[data-kind='smoke'] > b { color: #d7bbeb; }
+.magic-hat-slider { position: absolute; bottom: 0; left: 28%; right: 28%; height: 22px; display: flex; align-items: center; z-index: 6; cursor: pointer; }
+.magic-hat-slider input { width: 100%; height: 4px; accent-color: #f5d89f; cursor: ew-resize; opacity: .7; }
+.magic-hat-slider input:focus-visible { outline: 2px solid #ffde9f; outline-offset: 8px; opacity: 1; }
+@keyframes magic-nebula-drift { to { transform: rotate(8deg) scale(1.12); } }
+@keyframes magic-twinkle { 50% { opacity: .2; scale: .5; } }
+@keyframes magic-rim-flare { from { opacity: 1; scale: .85; } to { opacity: 0; scale: 1.18; } }
+@keyframes magic-catch-particle { from { opacity: 1; transform: rotate(var(--particle-angle)) translateX(0) scale(.2); } to { opacity: 0; transform: rotate(var(--particle-angle)) translateX(var(--particle-distance)) scale(.9); } }
+@keyframes magic-catch-word { 0% { opacity: 0; transform: translate(-50%, -10px) scale(.65); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -85px) scale(1.12); } }
+@media (max-height: 650px) { .magic-show[data-scene='stars-play'] .magic-playfield { min-height: 230px; } }
+@media (prefers-reduced-motion: reduce) { .magic-star-nebula, .magic-star-dust i, .magic-catch-burst > * { animation: none !important; } .magic-star-trail { opacity: .5; } .magic-catch-burst > b { transform: translate(-50%, -40px); } .magic-catch-burst > i { display: none; } }

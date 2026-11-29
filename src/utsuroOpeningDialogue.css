@@ -1,0 +1,100 @@
+.utsuro-opening-dialogue {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 12px;
+  pointer-events: none;
+}
+
+.utsuro-opening-portrait {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 140px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 3px 10px #0008);
+}
+
+.utsuro-opening-bubble {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px 10px;
+  border: 1px solid var(--speaker-tint);
+  border-radius: 16px 16px 16px 4px;
+  background: #21192e;
+  color: #fff6e9;
+  box-shadow: 0 4px 16px #0005;
+}
+
+.utsuro-opening-bubble::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  bottom: 25px;
+  width: 12px;
+  height: 12px;
+  border-left: 1px solid var(--speaker-tint);
+  border-bottom: 1px solid var(--speaker-tint);
+  background: #21192e;
+  transform: rotate(45deg);
+}
+
+.utsuro-opening-speaker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--speaker-tint); font-size: 12px; font-weight: 900; }
+.utsuro-opening-speaker > span { color: #baabcb; font-size: 9px; font-weight: 600; letter-spacing: .12em; }
+.utsuro-opening-text { margin: 5px 0 8px; white-space: pre-line; font-size: 15px; font-weight: 700; line-height: 1.65; }
+.utsuro-opening-hint { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 10px; color: #c6b6d9; font-size: 10px; }
+.utsuro-opening-hint > span { color: var(--speaker-tint); white-space: nowrap; }
+
+/* The click target is transparent: no curtain, dimming, or backdrop blur. */
+.utsuro-opening-advance { position: absolute; inset: 0; z-index: 55; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; outline: none; touch-action: manipulation; }
+.utsuro-opening-advance:focus-visible { outline: 2px solid #e5cd9d; outline-offset: -4px; }
+.battle-screen--utsuro[data-utsuro-opening='true'] .battle-question-panel { backdrop-filter: none !important; }
+
+@media (max-width: 600px) {
+  .utsuro-opening-dialogue { gap: 8px; margin-bottom: 9px; }
+  .utsuro-opening-portrait { flex-basis: 76px; width: 76px; height: 112px; }
+  .utsuro-opening-bubble { padding: 9px 10px 8px; border-radius: 12px 12px 12px 3px; }
+  .utsuro-opening-speaker { font-size: 11px; }
+  .utsuro-opening-speaker > span { display: none; }
+  .utsuro-opening-text { font-size: 12px; line-height: 1.65; margin: 4px 0 6px; }
+  .utsuro-opening-hint { font-size: 9px; gap: 2px 6px; }
+}
+
+@media (max-height: 700px) and (max-width: 600px) {
+  .utsuro-opening-portrait { flex-basis: 64px; width: 64px; height: 102px; }
+  .utsuro-opening-dialogue { margin-bottom: 6px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-stage { padding-block: 4px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .utsuro-battle-whisper { display: none; }
+}
+
+@media (min-width: 700px) and (max-height: 620px) {
+  .utsuro-opening-dialogue { gap: 8px; margin-bottom: 6px; }
+  .utsuro-opening-portrait { flex-basis: 60px; width: 60px; height: 76px; }
+  .utsuro-opening-bubble { padding: 6px 10px; }
+  .utsuro-opening-text { font-size: 12px; line-height: 1.45; margin-block: 2px; }
+  .utsuro-opening-speaker { font-size: 10px; line-height: 1.2; }
+  .utsuro-opening-hint { font-size: 9px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-commands { padding-top: 4px; padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-special-gauge { margin-top: 4px; }
+}
+
+/* Leave room for the boss and the party while the opening adds its own row. */
+@media (max-height: 700px) and (max-width: 600px), (min-width: 700px) and (max-height: 620px) {
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-judgement-slot { display: none; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-question-panel { padding: 6px 8px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-question-heading { margin-bottom: 4px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-question-text { font-size: 14px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-beat-hint { display: none; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-beat-track { height: 24px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-timing-slot { margin-bottom: 6px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-answer-choices { gap: 5px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-answer-choices button { min-height: 30px; padding: 4px; font-size: 12px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-allies { gap: 5px; margin-top: 5px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-allies > button { flex-wrap: nowrap; gap: 4px; padding: 5px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-allies > button > span img { width: 22px; height: 22px; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-allies > button > div { flex-basis: 0; }
+  .battle-screen--utsuro[data-utsuro-opening='true'] .battle-allies > button > div > div:first-child { font-size: 9px; line-height: 1.3; }
+}

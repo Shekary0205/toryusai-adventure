@@ -1,0 +1,126 @@
+/* Aged paper and warm, faded light carry through the doorway into the map. */
+.past-chapter {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: clip; color: #f3dfb7; background: transparent;
+}
+.past-chapter::backdrop { background: transparent; }
+.past-chapter-world, .past-chapter-doors { position: absolute; inset: 0; pointer-events: none; }
+.past-chapter-world { perspective: 1200px; }
+.past-chapter-haze { position: absolute; inset: 0; background: #493a2e; }
+.past-chapter-door {
+  position: absolute; inset-block: 0; width: 50%; display: flex; flex-direction: column; gap: 6%; padding: 8vh 5vw;
+  border: 2px solid #9e805358; backface-visibility: hidden;
+  background: repeating-linear-gradient(90deg, #c5a26b09 0 2px, transparent 2px 23px),
+    linear-gradient(90deg, #201e24, #534232 56%, #302b2a);
+  box-shadow: inset 0 0 90px #090a14b0;
+}
+.past-chapter-door--left { left: 0; transform-origin: left center; }
+.past-chapter-door--right { right: 0; transform-origin: right center; }
+.past-chapter-door > i { display: block; flex: 1; border: 6px double #c4a47538; box-shadow: inset 0 0 32px #09080d60, 0 0 0 10px #100f180c; }
+.past-chapter-door > span { position: absolute; top: 54%; width: 13px; height: 62px; border: 2px solid #d1b77b88; border-radius: 8px; background: linear-gradient(90deg, #69573c, #d1b789, #64533c); box-shadow: 0 4px 18px #05040b80; }
+.past-chapter-door--left > span { right: 19px; }
+.past-chapter-door--right > span { left: 19px; }
+/* The seam's light and the rays are drawn on this canvas (DoorLight in PastChapterTransition.tsx). */
+.past-chapter-light { position: absolute; inset: 0; width: 100%; height: 100%; }
+.past-chapter-smoke { position: absolute; inset: -15%; background: radial-gradient(ellipse at 22% 38%, #0c091c 0 14%, transparent 53%), radial-gradient(ellipse at 80% 70%, #161124 0 13%, transparent 57%), #221b2cbf; animation: past-smoke-part 1700ms cubic-bezier(.2,.7,.3,1) both; }
+.past-chapter-copy { position: relative; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(10px, 2dvh, 20px); padding: 30px 20px; text-align: center; background: radial-gradient(ellipse at center, #28212cd9, #28212c65 45%, transparent 70%); animation: past-title-arrive 1400ms 350ms both; }
+.past-chapter-eyebrow { font-size: 10px; letter-spacing: .2em; color: #ccbfa8; }
+.past-chapter-year { display: flex; align-items: center; gap: 16px; margin-top: 8px; font-family: Georgia, serif; font-size: 27px; letter-spacing: .13em; color: #cfb482; }
+.past-chapter-year::before, .past-chapter-year::after { content: ''; width: 35px; height: 1px; background: #bea37577; }
+.past-chapter-year span { font-family: 'Yu Mincho', serif; font-size: 11px; letter-spacing: .22em; border-left: 1px solid #cfb48266; padding-left: 16px; }
+.past-chapter h1 { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(22px, 4vw, 33px); line-height: 1.8; letter-spacing: .13em; text-shadow: 0 3px 25px #0c0918; }
+.past-chapter h1 strong { display: block; font-size: clamp(52px, 10vw, 88px); line-height: 1.35; font-weight: 700; color: #f0d7a6; text-shadow: 0 0 35px #d4b67a30, 0 5px 22px #0e0b18; }
+.past-chapter-party { position: relative; display: flex; align-items: end; justify-content: center; gap: 18px; padding: 8px 18px; }
+.past-chapter-party img { width: clamp(64px, 15vw, 106px); height: clamp(80px, 18dvh, 135px); object-fit: contain; filter: sepia(.4) saturate(.6) drop-shadow(0 4px 18px #c1a2d144); }
+.past-chapter-party img:nth-child(2) { width: clamp(86px, 20vw, 134px); height: clamp(105px, 23dvh, 167px); }
+.past-chapter-party > span { position: absolute; inset: 56% 10% 18%; border-bottom: 2px solid #cca9cf; border-radius: 50%; box-shadow: 0 7px 12px -8px #ebc2ff; transform: rotate(-6deg); }
+.past-chapter-whisper { color: #c8b99e; font-size: 11px; letter-spacing: .08em; }
+.past-chapter button { min-height: 48px; margin-top: 8px; border: 1px solid #d4b580; border-radius: 4px; padding: 13px 30px; color: #f5e5c4; background: #bea07115; box-shadow: inset 0 0 18px #e9c78709, 0 0 22px #deb6790a; font-size: 14px; font-weight: 700; letter-spacing: .08em; cursor: pointer; }
+.past-chapter button span { padding-left: 20px; }
+.past-chapter button:hover:not(:disabled) { background: #bea07130; }
+.past-chapter button:focus-visible { outline: 3px solid #edd8b0; outline-offset: 5px; }
+.past-chapter button:disabled { cursor: wait; }
+.past-chapter-dust { position: absolute; inset: 0; overflow: hidden; }
+.past-chapter-dust i { position: absolute; left: var(--x); top: var(--y); width: 3px; height: 3px; border-radius: 50%; background: #e7d0a5; box-shadow: 0 0 8px #ebcea5; opacity: .4; animation: past-dust-drift 7s var(--delay) linear infinite; }
+.past-chapter-bloom { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 48%, #f5e5c6 0%, #e0c397 35%, #b58f62 75%, #836246 100%); }
+.past-chapter--traveling .past-chapter-copy { animation: past-copy-depart 650ms ease-in both; pointer-events: none; }
+.past-chapter--opening .past-chapter-door--left { animation: past-door-left 3000ms cubic-bezier(.4,0,.15,1) both; }
+.past-chapter--opening .past-chapter-door--right { animation: past-door-right 3000ms cubic-bezier(.4,0,.15,1) both; }
+.past-chapter--opening .past-chapter-haze { animation: past-haze-clear 3200ms both; }
+.past-chapter--opening .past-chapter-dust { animation: past-copy-depart 1300ms 1600ms both; }
+.past-chapter--opening .past-chapter-bloom { animation: past-light-crossing 3400ms ease-in-out both; }
+.past-chapter--opening .past-chapter-world { animation: past-world-clear 3400ms linear both; }
+/* visibility: hidden once faded, so the finished layer stops holding tile memory (no visible change). */
+@keyframes past-smoke-part { 0% { opacity: 1; transform: scale(.9) rotate(-4deg); } 45% { opacity: .7; } 100% { opacity: 0; transform: scale(1.4) rotate(5deg); visibility: hidden; } }
+@keyframes past-title-arrive { from { opacity: 0; transform: translateY(20px) scale(.97); filter: blur(5px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes past-dust-drift { 0% { transform: translate(0, 40px); opacity: 0; } 30%, 65% { opacity: .5; } 100% { transform: translate(var(--drift), -70px); opacity: 0; } }
+@keyframes past-copy-depart { to { opacity: 0; transform: scale(1.12); filter: blur(5px); visibility: hidden; } }
+@keyframes past-door-left { 15% { transform: translateX(-1%) rotateY(0); } 100% { transform: translateX(-75%) rotateY(-78deg) scale(1.25); } }
+@keyframes past-door-right { 15% { transform: translateX(1%) rotateY(0); } 100% { transform: translateX(75%) rotateY(78deg) scale(1.25); } }
+@keyframes past-haze-clear { 0%, 25% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes past-light-crossing { 0%, 12% { opacity: 0; } 44%, 56% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes past-world-clear { 0%, 43% { opacity: 1; } 44%, 100% { opacity: 0; } }
+
+/* A full-screen clock tunnel counts back before the sepia doorway opens. */
+.past-time-travel { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; color: #f2dfbe; background: radial-gradient(ellipse at 50% 47%, #695566 0%, #2d2537 32%, #100e1c 76%); animation: past-time-enter 550ms ease-out both; }
+.past-time-travel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, #bb946944, #342117 76%); opacity: 0; transition: opacity 850ms; }
+.past-time-travel::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 25%, #09081285 100%); }
+.past-time-travel--arrived::before { opacity: 1; }
+.past-time-tunnel, .past-time-streaks { position: absolute; inset: 0; pointer-events: none; }
+/* The tunnel's rings are drawn on this canvas (TimeTunnel in PastChapterTransition.tsx). */
+.past-time-tunnel { width: 100%; height: 100%; }
+.past-time-streaks i { position: absolute; left: 50%; top: 47%; width: 65vmax; height: 1px; transform-origin: left center; transform: rotate(var(--angle)); }
+.past-time-streaks i::after { content: ''; display: block; width: 20%; height: 100%; background: linear-gradient(90deg, transparent, #e5cba077); box-shadow: 0 0 5px #e8c6dd44; animation: past-time-streak 1600ms var(--delay) ease-in infinite; }
+.past-time-dial { position: absolute; left: 50%; top: 47%; width: min(76vw, 560px); aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #dfcaa160 0deg 1deg, transparent 1deg 6deg); mask-image: radial-gradient(circle, transparent 65%, #000 65.5% 68%, transparent 68.5%); animation: past-time-clock 12s linear infinite; }
+.past-time-readout { position: relative; z-index: 1; width: min(100%, 620px); padding: 24px 18px; text-align: center; }
+.past-time-caption { margin: clamp(20px, 5vh, 48px) 0 0; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(16px, 3vw, 23px); letter-spacing: .15em; }
+.past-time-year-window { position: relative; height: clamp(170px, 32vh, 245px); display: flex; align-items: center; justify-content: center; margin: 4px 0; perspective: 700px; }
+.past-time-year { position: relative; display: block; font-family: 'Courier New', monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: clamp(66px, 17vw, 136px); letter-spacing: .05em; line-height: 1; color: #f7e5c6; text-shadow: 0 0 25px #e4c59160, 0 4px 0 #8c788660; animation: past-time-digit 140ms ease-out both; }
+.past-time-year small { position: absolute; left: 100%; bottom: .1em; margin-left: 3px; font-family: 'Yu Mincho', serif; font-size: 14px; font-weight: 400; letter-spacing: 0; }
+.past-time-year-echo { position: absolute; left: 0; right: 0; font-family: 'Courier New', monospace; font-size: clamp(32px, 7vw, 56px); font-weight: 700; letter-spacing: .12em; opacity: .12; filter: blur(1px); }
+.past-time-year-echo--before { top: 0; mask-image: linear-gradient(transparent, #000); }
+.past-time-year-echo--after { bottom: 0; mask-image: linear-gradient(#000, transparent); }
+.past-time-route { display: flex; justify-content: space-between; align-items: center; width: min(76%, 290px); margin: 14px auto 10px; font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: .16em; color: #d2bdae; }
+.past-time-reverse { color: #e7c39f; letter-spacing: .3em; }
+.past-time-progress { width: min(76%, 290px); height: 2px; margin: 0 auto; background: #d9bca330; }
+.past-time-progress i { display: block; width: 100%; height: 100%; transform-origin: right; background: #e2bf89; box-shadow: 0 0 12px #deb48288; transition: transform 120ms linear; }
+.past-time-destination { min-height: 1.8em; margin-top: 24px; font-size: 11px; letter-spacing: .1em; color: #d1bca2; }
+.past-time-travel--arrived .past-time-year { color: #ffe5ac; text-shadow: 0 0 45px #f0c78499; }
+.past-time-travel--arrived .past-time-year-echo { opacity: 0; transition: opacity 450ms; }
+.past-chapter--opening .past-time-travel { animation: past-time-exit 1100ms ease-in both; }
+@keyframes past-time-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes past-time-streak { 0% { opacity: 0; transform: translateX(90%); } 25% { opacity: .8; } 100% { opacity: 0; transform: translateX(500%); } }
+@keyframes past-time-clock { from { transform: translate(-50%, -50%) rotate(0); } to { transform: translate(-50%, -50%) rotate(-360deg); } }
+@keyframes past-time-digit { from { opacity: .65; transform: translateY(-10px) rotateX(16deg); } to { opacity: 1; transform: translateY(0) rotateX(0); } }
+/* Opacity and scale only: an animated blur over the whole tunnel ran on the main thread and re-rasterized it every few frames. */
+@keyframes past-time-exit { to { opacity: 0; transform: scale(1.18); } }
+
+@media (max-width: 600px) {
+  .past-chapter-eyebrow { font-size: 8px; letter-spacing: .08em; }
+  .past-chapter-party { gap: 11px; }
+}
+@media (max-height: 580px) {
+  .past-chapter-copy { gap: 9px; padding: 18px; }
+  .past-chapter-year { margin: 0; font-size: 20px; }
+  .past-chapter-party, .past-chapter-whisper { display: none; }
+  .past-chapter h1 strong { font-size: 54px; }
+  .past-chapter h1 { font-size: 22px; }
+  .past-time-readout { padding: 12px; }
+  .past-time-caption { margin-top: 12px; font-size: 17px; }
+  .past-time-year-window { height: 130px; }
+  .past-time-year { font-size: 76px; }
+  .past-time-year-echo { font-size: 27px; }
+  .past-time-route { margin-top: 6px; }
+  .past-time-destination { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .past-chapter *, .past-chapter { animation: none !important; }
+  .past-chapter-smoke { display: none; }
+  .past-chapter--traveling .past-chapter-copy { opacity: 0; }
+  .past-time-tunnel, .past-time-streaks, .past-time-dial, .past-time-year-echo { display: none; }
+  .past-time-travel *, .past-time-travel::before { transition: none; }
+  .past-chapter--opening .past-time-travel { opacity: 0; }
+  .past-chapter--opening .past-chapter-copy, .past-chapter--opening .past-chapter-world { opacity: 0; }
+  .past-chapter--opening .past-chapter-bloom { animation: past-soft-dissolve 500ms ease-out both !important; }
+  @keyframes past-soft-dissolve { from { opacity: 1; } to { opacity: 0; } }
+}

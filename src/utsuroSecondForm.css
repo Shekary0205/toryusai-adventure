@@ -1,0 +1,60 @@
+.battle-screen--utsuro[data-utsuro-form='2']{background:#040610!important}
+.utsuro-corrupted-world{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-commands{background:linear-gradient(0deg,#060913f2 5%,#060913c9 68%,transparent)}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-toolbar>span{background:#12152acc!important;border-color:#87c9df66!important;color:#b5d9e9!important}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-boss-plate{border-color:#c487bb65;background:linear-gradient(90deg,transparent,#090a18dc 15%,#090a18dc 85%,transparent)}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-boss-plate>div:last-child>div:last-child{background:linear-gradient(90deg,#7465a0,#cb8fbb,#b4e6f0)!important;box-shadow:0 0 15px #88deff55}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-enemy{height:min(64cqh,380px);width:min(64cqh,380px)}
+.battle-screen--utsuro[data-utsuro-form='2'] .battle-question-panel{background:linear-gradient(125deg,#151627ee,#0a1020f5)!important;border-color:#7d9bbd99!important}
+.battle-screen--utsuro[data-utsuro-form='2'] .utsuro-stage-edge{color:#94cada80;letter-spacing:.2em}
+.battle-screen--utsuro[data-utsuro-form='2'] .utsuro-stage-edge i{background:linear-gradient(90deg,#91cbe74a,transparent)}
+.utsuro-second-avatar{position:absolute;inset:0;pointer-events:none;transform-origin:50% 45%;will-change:transform}
+.utsuro-second-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+/* Filters are pre-rendered (tools/make_utsuro_assets.py), so the moving avatar only composites images.
+   The under layer holds the body's cyan/pink drop-shadows and the frame's dark shadow; it extends 6.25% past the box. */
+.utsuro-second-avatar .utsuro-second-under{inset:-6.25%;width:112.5%;height:112.5%}
+.utsuro-second-halo{position:absolute;inset:6% 18%;background:radial-gradient(ellipse,#9980d122,transparent 70%)}
+/* Tinted echo bands; top and height come from the strip rows, and the split moves each strip as its own layer. */
+.utsuro-second-avatar .utsuro-second-echo{inset:auto 0;opacity:.27;will-change:transform}
+.utsuro-second-intro{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:linear-gradient(transparent,#070915ec 32%,#070915ee 64%,transparent);text-align:center;pointer-events:none;animation:second-intro 2.4s both}
+.utsuro-second-intro>span{font:9px ui-monospace,monospace;letter-spacing:.24em;color:#90cddb}
+.utsuro-second-intro h2{font:500 clamp(30px,5vw,62px) 'Yu Mincho',serif;letter-spacing:.24em;color:#f3e9f5;text-shadow:3px 0 #d677a455,-3px 0 #78d9f04d}
+.utsuro-second-intro h2 small{display:block;margin-top:10px;font-size:.35em;letter-spacing:.5em;color:#d1a9c7}
+.utsuro-second-intro p{font:13px 'Yu Mincho',serif;color:#b5c4d4;letter-spacing:.16em}
+@keyframes second-intro{0%{opacity:0;transform:translateY(6px)}15%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.utsuro-second-defeat{position:absolute;inset:0;z-index:65;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at var(--core-x) var(--core-y),#e6cef21c,transparent 65%)}
+.utsuro-second-collapse{position:absolute;left:var(--core-x);top:var(--core-y);width:var(--core-size);height:var(--core-size);translate:-50% -50%}
+.utsuro-second-collapse img{width:100%;height:100%;object-fit:contain;opacity:calc(1 - var(--collapse,0));filter:brightness(calc(1 + var(--collapse,0)*3)) blur(calc(var(--collapse,0)*8px));transform:scale(calc(1 - var(--collapse,0)*.45))}
+.utsuro-second-collapse i{position:absolute;left:50%;top:50%;width:2px;height:25px;background:linear-gradient(#d1eff5,transparent);opacity:calc(1 - var(--collapse,0));transform:rotate(var(--ray)) translateY(calc(10px + var(--collapse,0)*280px))}
+.utsuro-second-defeat-label{position:absolute;inset:auto 14px 19%;text-align:center;text-shadow:0 2px 14px #000}
+.utsuro-second-defeat-label small,.utsuro-second-result small{color:#b8d9df;font:10px ui-monospace,monospace;letter-spacing:.28em}
+.utsuro-second-defeat-label h2{font:500 clamp(18px,3.5vw,32px) 'Yu Mincho',serif;color:#eee2f1;margin-top:18px;letter-spacing:.14em}
+.utsuro-second-result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:25px;background:#080b15;text-align:center;isolation:isolate}
+.utsuro-second-result-light{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 42%,#6e668a42,transparent 62%)}
+.utsuro-second-result h2{font:500 clamp(23px,4vw,44px) 'Yu Mincho',serif;color:#f4e8e7;letter-spacing:.12em;margin:22px 0}
+.utsuro-second-result p{font:14px/1.9 'Yu Mincho',serif;color:#c5bfd0}
+.utsuro-second-result button{border:1px solid #bfa8cd75;background:#272134;padding:13px 25px;color:#eee3f5;border-radius:5px;font-size:14px;cursor:pointer}
+.utsuro-second-result button:hover{background:#40324e}
+@media(max-width:600px) and (max-height:680px){
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-stage{padding:5px 12px 22px;gap:4px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-enemy{width:min(72cqh,240px);height:min(72cqh,240px)}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-judgement-slot{height:24px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-commands{padding-inline:10px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-question-panel{padding:7px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-question-heading{margin-bottom:4px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-question-heading>span{font-size:9px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-question-heading>span img{width:15px;height:15px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-question-text{font-size:14px;line-height:1.35}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-beat-area{margin-top:4px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-beat-hint{font-size:9px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-beat-track{height:27px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-timing-slot{margin-bottom:7px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-answer-choices{gap:5px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-answer-choices button{font-size:12px;padding:6px;min-height:36px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-allies{gap:5px;margin-top:5px}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-allies>button{padding:5px;gap:0}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-allies>button>span:first-child:has(img){display:none}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-allies>button>div>div:first-child{font-size:9px;line-height:1.4;white-space:nowrap}
+  .battle-screen--utsuro[data-utsuro-form='2'] .battle-special-ready{font-size:9px;line-height:1.4;padding:2px 0}
+}
+@media(prefers-reduced-motion:reduce){.utsuro-second-intro{animation:none}.utsuro-second-echo{display:none}.utsuro-second-collapse i{display:none}.utsuro-second-collapse img{transform:none;filter:none}}

@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>藤龍祭2026 当日ガイド</title>
+<meta name="description" content="高崎健康福祉大学 藤龍祭2026（前夜祭10/16・本祭10/17-18）の当日ガイド。出店の場所・メニュー・時間、体育館タイムテーブル、会場マップ、出展紹介ゲームを1ページで。">
+<meta name="theme-color" content="#5d4a91">
+<meta property="og:title" content="藤龍祭2026 当日ガイド">
+<meta property="og:description" content="出店・時間・マップ・ゲームを1ページで。スマホで見ながら会場をまわろう。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+/* 和紙の一枚もの：上から藤の房が垂れ、両脇に竹、龍（りゅうりゅうくん）が案内する縦長の巻物。片手・親指で操作する前提 */
+:root{
+  --paper:#f6f1e6; --paper-2:#fdfbf6; --paper-3:#ece4d4;
+  --ink:#2a2730; --ink-2:#645e70; --line:#dbd1bf;
+  --fuji:#8a6bbe; --fuji-deep:#5d4a91; --fuji-soft:#ece6f6; --fuji-light:#c4b3e4;
+  --take:#2f8f5b; --take-deep:#1e6b41; --take-soft:#dff0e5;
+  --kin:#b8740a; --kin-soft:#fbeccb; --kin-line:#e0b25a;
+  --beni:#b7373a; --beni-soft:#f9e3e1;
+  --shadow:0 8px 24px rgba(68,48,100,.10);
+  --font-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --font-body:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16151c; --paper-2:#201e28; --paper-3:#2a2733;
+    --ink:#efe9dc; --ink-2:#b7b0c4; --line:#3a3647;
+    --fuji:#b49ce0; --fuji-deep:#cdbcf0; --fuji-soft:#2e2742; --fuji-light:#8f78c4;
+    --take:#62c48f; --take-deep:#9be3bb; --take-soft:#1d3327;
+    --kin:#f0b74a; --kin-soft:#3a2d12; --kin-line:#8a6a2a;
+    --beni:#f08a8a; --beni-soft:#44262a;
+    --shadow:0 8px 24px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#16151c; --paper-2:#201e28; --paper-3:#2a2733;
+  --ink:#efe9dc; --ink-2:#b7b0c4; --line:#3a3647;
+  --fuji:#b49ce0; --fuji-deep:#cdbcf0; --fuji-soft:#2e2742; --fuji-light:#8f78c4;
+  --take:#62c48f; --take-deep:#9be3bb; --take-soft:#1d3327;
+  --kin:#f0b74a; --kin-soft:#3a2d12; --kin-line:#8a6a2a;
+  --beni:#f08a8a; --beni-soft:#44262a;
+  --shadow:0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .rc{animation:none!important} .card.flash{animation:none}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.7;font-size:15.5px;overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:var(--fuji-deep)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fuji);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:16px;top:8px;z-index:50;background:var(--paper-2);padding:8px 12px;border-radius:8px}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--fuji-soft) 0%,var(--paper) 78%);padding-block:0 18px}
+.hero .wrap{position:relative;z-index:1}
+.wisteria{display:block;width:100%;height:92px;overflow:visible}
+.rc{transform-origin:var(--ox) 0;animation:sway 5.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.bamboo{position:absolute;top:0;bottom:0;width:44px;opacity:.38;pointer-events:none;z-index:0}
+.bamboo.l{left:-8px}.bamboo.r{right:-8px;transform:scaleX(-1)}
+.kanji{position:absolute;right:-14px;top:38px;font-family:var(--font-display);font-size:240px;line-height:1;color:var(--fuji);opacity:.07;pointer-events:none;user-select:none;z-index:0}
+.eyebrow{display:flex;gap:10px;align-items:center;font-size:12px;letter-spacing:.16em;color:var(--ink-2);font-weight:700;margin-top:4px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--kin)}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(56px,17vw,88px);line-height:1;letter-spacing:.04em;margin:6px 0 0;text-wrap:balance}
+h1 small{display:block;font-family:var(--font-body);font-weight:700;font-size:14px;letter-spacing:.32em;color:var(--fuji-deep);margin-top:8px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.mascot{width:min(32vw,140px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.dates{display:grid;gap:4px;margin-top:12px}
+.date{display:flex;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.date b{font-family:var(--font-display);font-size:21px;letter-spacing:.02em;white-space:nowrap}
+.date span{color:var(--ink-2);font-size:13px}
+.theme{margin:12px 0 0;font-family:var(--font-display);font-weight:600;color:var(--fuji-deep);font-size:15px;letter-spacing:.06em}
+.now{margin-top:16px;background:var(--paper-2);border:1px solid var(--line);border-left:4px solid var(--take);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.now .lbl{font-size:11px;letter-spacing:.22em;color:var(--take-deep);font-weight:700}
+.now .status{font-weight:900;font-size:17px;margin:2px 0 4px;line-height:1.4}
+.now ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.now li{display:flex;gap:8px;align-items:baseline}
+.now li .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji-deep);min-width:5.6em;white-space:nowrap}
+.now li.live .t{color:var(--beni)}
+.now .sub{font-size:12.5px;color:var(--ink-2);margin-top:6px}
+
+/* ── sticky nav ── */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:none}
+.nav .wrap::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2)}
+.nav a .k{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:3px;background:var(--fuji-deep);color:var(--paper-2);font-family:var(--font-display);font-size:11px;margin-right:5px;vertical-align:-3px}
+
+/* ── sections ── */
+section{padding-block:30px 6px}
+h2{font-family:var(--font-display);font-size:26px;margin:0 0 4px;letter-spacing:.04em;display:flex;align-items:center;gap:10px;text-wrap:balance;line-height:1.2}
+.seal{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:4px;background:var(--fuji-deep);color:var(--paper-2);font-family:var(--font-display);font-size:17px;font-weight:800;box-shadow:inset 0 0 0 2px var(--paper-2),inset 0 0 0 3.5px var(--fuji-deep)}
+.lead{color:var(--ink-2);font-size:14px;margin:0 0 14px}
+h3{font-family:var(--font-display);font-size:18px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h3::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* days */
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.day.today{border-color:var(--take);box-shadow:0 0 0 3px var(--take-soft)}
+.day .n{font-size:12px;color:var(--fuji-deep);font-weight:700;letter-spacing:.06em}
+.day .d{font-family:var(--font-display);font-size:26px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.day .d small{font-size:12px;font-family:var(--font-body);font-weight:700;margin-left:2px}
+.day .h{font-size:13px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.day .today-lbl{display:inline-block;font-size:10px;letter-spacing:.14em;background:var(--take-deep);color:var(--paper-2);padding:1px 6px;border-radius:3px;margin-top:4px}
+
+/* tabs & timetable */
+.tabs{display:flex;gap:6px;margin:14px 0 10px}
+.tab{flex:1;padding:9px 6px;border-radius:8px;border:1px solid var(--line);background:var(--paper-2);font-weight:700;color:var(--ink-2);cursor:pointer;min-height:40px}
+.tab[aria-selected="true"]{background:var(--fuji-deep);color:var(--paper-2);border-color:var(--fuji-deep)}
+.tt{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tt li{display:grid;grid-template-columns:7.4em 1fr;gap:8px;padding:9px 6px;border-bottom:1px solid var(--line);align-items:baseline}
+.tt .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji-deep);font-size:14px;white-space:nowrap}
+.tt .p{color:var(--ink-2);font-size:12px;margin-left:6px;white-space:nowrap}
+.tt li.live{background:var(--take-soft);border-radius:6px}
+.tt li.live .t::before{content:"NOW";font-size:9px;letter-spacing:.1em;background:var(--beni);color:#fff;padding:1px 5px;border-radius:3px;margin-right:5px;vertical-align:1px}
+.tt li.past{opacity:.5}
+.tt-note{font-size:12.5px;color:var(--ink-2);margin:8px 0 0}
+
+/* map */
+.map-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-top:4px}
+.map-tabs::-webkit-scrollbar{display:none}
+.map-tab{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);font-weight:700;font-size:13px;color:var(--ink-2);cursor:pointer;min-height:38px}
+.map-tab[aria-selected="true"]{background:var(--take-deep);color:var(--paper-2);border-color:var(--take-deep)}
+.map-frame{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);overflow:hidden;box-shadow:var(--shadow)}
+.map-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+.map-head .ttl{font-weight:900}
+.map-head .sub{font-size:12px;color:var(--ink-2)}
+.map-head .btn{white-space:nowrap;flex:none}
+.map-scroll{overflow:auto;-webkit-overflow-scrolling:touch}
+.map-scroll svg{display:block;width:100%;max-width:100%;height:auto}
+.map-frame.zoom .map-scroll svg{width:210%;max-width:none}
+.map-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--line);font-size:13px;min-height:46px}
+.map-bar .sel{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-bar .hint{color:var(--ink-2)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--ink-2);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line)}
+.legend i.s{background:var(--kin-soft);border-color:var(--kin-line)} .legend i.f{background:var(--take-soft);border-color:var(--take)} .legend i.z{background:transparent;border-style:dashed}
+svg .room{cursor:pointer}
+svg .stall rect{fill:var(--kin-soft);stroke:var(--kin-line);stroke-width:.5}
+svg .fac rect{fill:var(--take-soft);stroke:var(--take);stroke-width:.45}
+svg .zone rect{fill:none;stroke:var(--ink-2);stroke-width:.35;stroke-dasharray:1.6 1.1;opacity:.75}
+svg .room text{fill:var(--ink);font-family:var(--font-body);pointer-events:none}
+svg .zone text{fill:var(--ink-2)}
+svg .room.sel rect{stroke:var(--fuji-deep);stroke-width:1.3;fill:var(--fuji-soft)}
+svg .bg{fill:var(--paper-3)}
+svg .path{stroke:var(--paper-2);stroke-width:5;stroke-linecap:round;fill:none}
+svg .lawn{fill:var(--take-soft);stroke:var(--take);stroke-width:.4}
+svg .deco-t{fill:var(--ink-2);font-family:var(--font-body);font-size:2.6px}
+.all-list{list-style:none;margin:0;padding:10px 12px;display:grid;gap:8px}
+.all-list li{display:grid;grid-template-columns:7.5em 1fr;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.all-list b{font-family:var(--font-display);font-size:15px}
+
+/* booth list */
+.filters{display:grid;gap:8px;margin-bottom:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);font-weight:700;font-size:13px;color:var(--ink-2);cursor:pointer;min-height:38px}
+.chip[aria-pressed="true"]{background:var(--take-deep);color:var(--paper-2);border-color:var(--take-deep)}
+.chips.days .chip[aria-pressed="true"]{background:var(--fuji-deep);border-color:var(--fuji-deep)}
+.search{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);font-size:16px;font-family:inherit}
+.count{font-size:12.5px;color:var(--ink-2);margin:4px 0 0}
+.area-h{font-family:var(--font-display);font-size:18px;margin:20px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.area-h .nm{white-space:nowrap}
+.area-h .cnt{font-family:var(--font-body);font-size:12px;color:var(--ink-2);font-weight:400}
+.cards{display:grid;gap:10px}
+.card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:6px;scroll-margin-top:72px}
+.card.off{opacity:.55}
+.card.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 5px var(--fuji)}100%{box-shadow:0 0 0 0 transparent}}
+.card-top{display:flex;gap:10px;align-items:flex-start}
+.code{flex:none;min-width:40px;height:40px;padding:0 7px;border-radius:8px;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:15px;background:var(--kin-soft);color:var(--kin);border:1px solid var(--kin-line);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.code.room{background:var(--take-soft);color:var(--take-deep);border-color:var(--take)}
+.code.none{background:var(--paper-3);color:var(--ink-2);border-color:var(--line);font-size:12px}
+.titles{min-width:0;flex:1}
+.shop{font-weight:900;font-size:16px;line-height:1.35;text-wrap:balance}
+.org{font-size:12.5px;color:var(--ink-2)}
+.cat{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:var(--fuji);font-family:var(--font-display)}
+.cat.food{background:var(--kin)}.cat.goods{background:var(--fuji)}.cat.play{background:var(--take)}.cat.stage{background:var(--beni)}.cat.info{background:var(--ink-2)}
+.items{font-size:14px}
+.price{font-size:14px;font-variant-numeric:tabular-nums;white-space:pre-line;padding-left:10px;border-left:2px solid var(--kin-line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.tag{padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);white-space:nowrap}
+.tag.ok{border-color:var(--take);color:var(--take-deep);background:var(--take-soft)}
+.tag.day{border-color:var(--beni);color:var(--beni);background:var(--beni-soft)}
+.tag.time{border-color:var(--fuji);color:var(--fuji-deep);background:var(--fuji-soft);white-space:normal}
+.tag.loc{border-color:var(--kin-line);color:var(--kin);background:var(--kin-soft)}
+.note{font-size:12.5px;color:var(--ink-2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;min-height:38px}
+.btn.primary{background:var(--fuji-deep);border-color:var(--fuji-deep);color:var(--paper-2)}
+.btn.game{background:var(--take-deep);border-color:var(--take-deep);color:var(--paper-2)}
+.btn.big{font-size:16px;padding:12px 18px;min-height:50px;justify-content:center}
+.empty{padding:20px;text-align:center;color:var(--ink-2);border:1px dashed var(--line);border-radius:12px}
+
+/* game */
+.game-card{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--take-soft),var(--fuji-soft));border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:grid;grid-template-columns:1fr 84px;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.game-card .eyebrow{margin-top:0;white-space:nowrap;font-size:11px}
+.game-card h3{font-family:var(--font-display);font-size:22px;margin:4px 0 0;line-height:1.25;white-space:nowrap}
+.game-card h3::after{display:none}
+.game-card p{margin:8px 0 0;font-size:14px}
+.game-card img{width:84px}
+.game-card .cta{margin-top:12px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.feat div{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:12.5px;line-height:1.5}
+.feat b{display:block;font-size:13.5px;margin-bottom:3px;font-family:var(--font-display)}
+.feat .n{font-size:10px;letter-spacing:.2em;color:var(--kin);font-weight:700;display:block}
+.game-url{font-size:12.5px;color:var(--ink-2);margin-top:8px;word-break:break-all}
+
+/* access / help */
+.info-grid{display:grid;gap:10px}
+.info{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.info h4{margin:0 0 6px;font-family:var(--font-display);font-size:16px;display:flex;align-items:center;gap:8px}
+.info h4 .seal{width:24px;height:24px;font-size:13px}
+.info p,.info ul{margin:0;font-size:14px}
+.info ul{padding-left:1.2em}
+.stops{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 4px;font-variant-numeric:tabular-nums;align-items:center}
+.stops li{display:flex;align-items:baseline;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.stops li+li::before{content:"→";margin-right:8px;color:var(--kin);font-weight:700}
+.stops b{font-family:var(--font-display);font-size:15px}
+.stops span{font-size:13.5px;color:var(--ink-2)}
+.rules li{margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+footer{padding-block:28px 40px;font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line);margin-top:30px}
+footer p{margin:0 0 6px}
+.totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;background:var(--fuji-deep);color:var(--paper-2);border:none;box-shadow:var(--shadow);font-family:var(--font-display);font-size:14px;font-weight:800;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.show{opacity:1;pointer-events:auto}
+@media (min-width:560px){.hero-grid{align-items:center}.mascot{width:150px}.feat div{font-size:13.5px}}
+@media (max-width:360px){.days{gap:5px}.day .d{font-size:22px}.tt li{grid-template-columns:6.4em 1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">出店一覧へ移動</a>
+
+<header class="hero">
+  <svg class="bamboo l" viewBox="0 0 44 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+    <g fill="var(--take)" stroke="var(--take-deep)" stroke-width="1">
+      <rect x="10" y="0" width="12" height="600" rx="3"/>
+      <rect x="26" y="40" width="7" height="560" rx="2" opacity=".7"/>
+    </g>
+    <g stroke="var(--take-deep)" stroke-width="2" fill="none">
+      <path d="M8 90h16M8 190h16M8 300h16M8 410h16M8 520h16M25 140h10M25 260h10M25 400h10M25 530h10"/>
+    </g>
+    <g fill="var(--take)" opacity=".85">
+      <path d="M22 120c14-6 26-4 34 2-10 6-22 8-34-2z"/><path d="M22 330c16-8 28-6 36 0-10 7-24 9-36 0z"/><path d="M22 470c14-6 26-4 34 2-10 6-22 8-34-2z"/>
+    </g>
+  </svg>
+  <svg class="bamboo r" viewBox="0 0 44 600" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+    <g fill="var(--take)" stroke="var(--take-deep)" stroke-width="1">
+      <rect x="10" y="0" width="12" height="600" rx="3"/>
+      <rect x="26" y="20" width="7" height="580" rx="2" opacity=".7"/>
+    </g>
+    <g stroke="var(--take-deep)" stroke-width="2" fill="none">
+      <path d="M8 60h16M8 170h16M8 280h16M8 390h16M8 500h16M25 120h10M25 240h10M25 380h10M25 510h10"/>
+    </g>
+    <g fill="var(--take)" opacity=".85">
+      <path d="M22 200c14-6 26-4 34 2-10 6-22 8-34-2z"/><path d="M22 420c16-8 28-6 36 0-10 7-24 9-36 0z"/>
+    </g>
+  </svg>
+  <span class="kanji" aria-hidden="true">龍</span>
+  <div class="wrap">
+    <svg class="wisteria" id="wisteria" viewBox="0 0 400 92" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
+    <div class="eyebrow">高崎健康福祉大学　学園祭　2026</div>
+    <div class="hero-grid">
+      <h1>藤龍祭<small>当日ガイド</small></h1>
+      <img class="mascot" src="ryuryu.webp" width="256" height="300" alt="藤の花を持ったりゅうりゅうくん" decoding="async">
+    </div>
+    <div class="dates">
+      <div class="date"><b>10.16<span>（金）</span></b><span>前夜祭 14:00〜19:00　花火 18:30〜</span></div>
+      <div class="date"><b>10.17<span>（土）</span>・18<span>（日）</span></b><span>本祭 10:00〜17:00</span></div>
+    </div>
+    <p class="theme">全力で楽しんだもん勝ち！ 笑顔満開！ 青春爆発！</p>
+    <div class="now" id="now" aria-live="polite">
+      <div class="lbl">いま</div>
+      <div class="status" id="now-status">読み込み中…</div>
+      <ul id="now-list"></ul>
+      <div class="sub" id="now-sub"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="ページ内の移動">
+  <div class="wrap">
+    <a href="#schedule"><span class="k">時</span>日程・タイムテーブル</a>
+    <a href="#map"><span class="k">図</span>会場マップ</a>
+    <a href="#list"><span class="k">店</span>出店一覧</a>
+    <a href="#game"><span class="k">遊</span>紹介ゲーム</a>
+    <a href="#access"><span class="k">交</span>アクセス</a>
+    <a href="#help"><span class="k">困</span>困ったら</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="schedule">
+  <h2><span class="seal">時</span>日程・タイムテーブル</h2>
+  <p class="lead">2日間とも出店は17時まで。体育館のステージは1号館の階段から入れます。</p>
+  <div class="days" id="days"></div>
+
+  <h3>体育館スケジュール</h3>
+  <div class="tabs" role="tablist" id="tt-tabs"></div>
+  <ul class="tt" id="tt"></ul>
+  <p class="tt-note" id="tt-note"></p>
+</section>
+
+<section id="map">
+  <h2><span class="seal">図</span>会場マップ</h2>
+  <p class="lead">ブースをタップすると名前が出ます。「拡大」で2倍にして横にスクロール、指でつまんで拡大もできます。</p>
+  <div class="map-tabs" role="tablist" id="map-tabs"></div>
+  <div class="map-frame" id="map-frame">
+    <div class="map-head"><div><span class="ttl" id="map-title"></span> <span class="sub" id="map-sub"></span></div><button class="btn" type="button" id="map-zoom">拡大</button></div>
+    <div class="map-scroll" id="map-host"></div>
+    <div class="map-bar" id="map-bar"><span class="hint">ブースをタップすると、ここに名前が出ます</span></div>
+  </div>
+  <div class="legend"><span><i class="s"></i>出店・企画</span><span><i class="f"></i>本部・救護・設備</span><span><i class="z"></i>立入不可・その他</span></div>
+</section>
+
+<section id="list">
+  <h2><span class="seal">店</span>出店一覧</h2>
+  <p class="lead">日・ジャンル・言葉でしぼりこめます。その日にお休みの出店はうすく表示します。</p>
+  <div class="filters">
+    <div class="chips days" id="day-chips" role="group" aria-label="日で絞り込む"></div>
+    <div class="chips" id="cat-chips" role="group" aria-label="ジャンルで絞り込む"></div>
+    <input class="search" id="q" type="search" placeholder="店名・メニュー・団体名で検索（例：チュロス、カレー、猫）" autocomplete="off" aria-label="出店を検索">
+    <div class="count" id="count"></div>
+  </div>
+  <div id="list-host"></div>
+</section>
+
+<section id="game">
+  <h2><span class="seal">遊</span>出展紹介アドベンチャー</h2>
+  <p class="lead">りゅうりゅうくんと出店をめぐる、スマホで遊べる紹介ゲーム。出店のクイズに勝ってスタンプを集めよう。</p>
+  <div class="game-card">
+    <div>
+      <div class="eyebrow">りゅうりゅうくんと巡る。</div>
+      <h3>お祭りを、遊ぼう。</h3>
+      <p>出店をめぐって、スタンプを集めよう。会場で実際にブースを見つけたら、ゲームでもそのブースに挑戦！</p>
+      <div class="cta"><a class="btn game big" href="https://toryusai-adventure.vercel.app/" target="_blank" rel="noopener">ゲームをはじめる ↗</a></div>
+      <div class="game-url">toryusai-adventure.vercel.app　※同じ端末・ブラウザなら途中から続きを遊べます</div>
+    </div>
+    <img src="ryuryu.webp" width="256" height="300" alt="" decoding="async">
+  </div>
+  <div class="feat">
+    <div><span class="n">01</span><b>出展をめぐる</b>マップで見つける、おいしいものと楽しい企画。</div>
+    <div><span class="n">02</span><b>クイズに挑戦</b>出展にまつわるクイズで、仲間とバトル。</div>
+    <div><span class="n">03</span><b>スタンプを集める</b>ひとつずつ集めて、お祭りの思い出を一冊に。</div>
+  </div>
+</section>
+
+<section id="access">
+  <h2><span class="seal">交</span>アクセス・バス</h2>
+  <p class="lead">大学の直通バスは高崎駅東口から。前夜祭・本祭は一般のお客様も利用できます。</p>
+  <div class="info-grid">
+    <div class="info">
+      <h4><span class="seal">迎</span>迎え 始発</h4>
+      <ol class="stops"><li><b>高崎駅</b><span>7:30 発</span></li><li><b>紫雲</b><span>7:40 着</span></li><li><b>健大</b><span>7:55 着</span></li></ol>
+    </div>
+    <div class="info">
+      <h4><span class="seal">帰</span>帰り 最終</h4>
+      <ol class="stops"><li><b>健大</b><span>20:10 発</span></li><li><b>高崎駅</b><span>20:30 着</span></li><li><b>紫雲</b><span>20:40 着</span></li></ol>
+      <p class="note" style="margin-top:6px">その他の時刻は公式サイト・Instagramの時刻表で確認してください。時間にお気をつけてお越しください。</p>
+      <div class="links"><a class="btn" href="https://toryu-sai.com/%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%bb%e6%9c%ac%e7%a5%ad/" target="_blank" rel="noopener">本祭のバス時刻表 ↗</a><a class="btn" href="https://toryu-sai.com/%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%bb%e5%89%8d%e5%a4%9c%e7%a5%ad/" target="_blank" rel="noopener">前夜祭のバス時刻表 ↗</a></div>
+    </div>
+    <div class="info">
+      <h4><span class="seal">車</span>駐車場</h4>
+      <p>学内の駐車場は一般の方も利用できます（教職員駐車場も当日は一般利用可）。第2駐車場の赤枠部分は関係者用なので駐車しないでください。</p>
+      <div class="links"><a class="btn" href="https://toryu-sai.com/%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%bb%e6%9c%ac%e7%a5%ad/" target="_blank" rel="noopener">駐車場マップ（公式） ↗</a></div>
+    </div>
+    <div class="info">
+      <h4><span class="seal">注</span>ご来場の皆さまへ</h4>
+      <ul class="rules">
+        <li>大学内は全面禁煙です。</li>
+        <li>酒類（ビールなど）の持ち込みはできません。</li>
+        <li>ゲスト芸人の撮影・録音（スマホ・カメラ）は禁止です。</li>
+        <li>敷地内での自転車の移動はご遠慮ください。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="help">
+  <h2><span class="seal">困</span>困ったら</h2>
+  <div class="info-grid">
+    <div class="info"><h4><span class="seal">本</span>本部テント（D1）</h4><p>1号館屋外・藤龍門を入って右手。総合案内と、お化け屋敷のチケット販売はこちら。藤龍祭実行委員会の本部は1号館1階 第1会議室です。</p></div>
+    <div class="info"><h4><span class="seal">救</span>救護・AED</h4><p>体調が悪くなったら1号館1階の保健室（救護）へ。AEDも1号館1階、階段そばにあります。</p></div>
+    <div class="info"><h4><span class="seal">休</span>休む・食べる</h4><p>飲食スペースは屋外に2か所（模擬店エリアの左下と、レッドブル車展示の右下）。1号館2階202教室のフォトスポットは休憩スペースとしても使えます。</p></div>
+    <div class="info"><h4><span class="seal">手</span>トイレ</h4><p>1号館1階（ロビー右手・左手）、1号館2階（西側に女子・東側に男子）、2号館2階食堂前、体育館ホール、8号館、10号館2階。</p></div>
+    <div class="info"><h4><span class="seal">払</span>支払い</h4><p>PayPayが使える出店には「PayPay可」の印があります。印のない出店や「PayPay不可」の出店は現金をご用意ください。価格は変更になることがあるので売り場でもご確認を。</p></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>この案内は公式サイト・藤龍祭パンフレット（2026年10月16日時点）と、出展紹介アドベンチャーの出展情報をもとに作成しています。価格・時間・場所は変更になることがあります。最新の案内は本部テント（D1）または公式サイトでご確認ください。</p>
+    <p><a href="https://toryu-sai.com/" target="_blank" rel="noopener">藤龍祭 公式サイト</a>　／　<a href="https://toryu-sai.com/2026%e8%97%a4%e9%be%8d%e7%a5%ad%e3%80%80%e4%bc%81%e7%94%bb%e3%83%bb%e5%87%ba%e5%ba%97%e7%b4%b9%e4%bb%8b/" target="_blank" rel="noopener">企画・出店紹介</a>　／　<a href="https://toryu-sai.com/2026%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%91%e3%83%b3%e3%83%95%e3%83%ac%e3%83%83%e3%83%88/" target="_blank" rel="noopener">パンフレット</a>　／　<a href="https://toryusai-adventure.vercel.app/" target="_blank" rel="noopener">出展紹介アドベンチャー</a></p>
+    <p>高崎健康福祉大学 藤龍祭実行委員会</p>
+  </div>
+</footer>
+<button class="totop" id="totop" type="button" aria-label="ページの先頭へ">上</button>
+
+<script>
+(function(){
+'use strict';
+const O='https://toryu-sai.com/';
+const GAME='https://toryusai-adventure.vercel.app/';
+
+const DAYS=[
+  {key:'eve',date:'2026-10-16',md:'10.16',dow:'金',label:'前夜祭',open:'14:00',close:'19:00'},
+  {key:'d1', date:'2026-10-17',md:'10.17',dow:'土',label:'本祭1日目',open:'10:00',close:'17:00'},
+  {key:'d2', date:'2026-10-18',md:'10.18',dow:'日',label:'本祭2日目',open:'10:00',close:'17:00'},
+];
+const TT={
+  eve:[
+    {t:'14:00',e:'19:00',n:'出店スタート（KPAL凍果堂・縁日）',p:'1号館屋外'},
+    {t:'18:00',n:'和太鼓集団「舞」・藤虎',p:'ステージ'},
+    {t:'18:30',n:'花火 打ち上げ開始',p:'大学から見える夜空'},
+  ],
+  d1:[
+    {t:'10:00',e:'10:50',n:'軽音楽部',p:'体育館'},
+    {t:'11:00',e:'11:20',n:'高校ダンス部',p:'体育館'},
+    {t:'11:00',n:'カレーとナン 販売開始（異文化カフェ）',p:'2号館2階 食堂'},
+    {t:'11:45',e:'12:15',n:'Be-ray（特別ゲスト）',p:'体育館'},
+    {t:'12:20',e:'13:40',n:'ダンスサークル POMP',p:'体育館'},
+    {t:'13:00',n:'和太鼓集団「舞」',p:'響和館前'},
+    {t:'13:50',e:'14:50',n:'のど自慢大会',p:'体育館'},
+    {t:'15:00',n:'ラブレター大作戦 放送',p:'1号館'},
+    {t:'15:00',e:'15:50',n:'軽音楽部',p:'体育館'},
+    {t:'16:00',e:'17:00',n:'ビンゴ大会',p:'体育館'},
+  ],
+  d2:[
+    {t:'10:00',e:'10:50',n:'軽音楽部',p:'体育館'},
+    {t:'11:00',e:'12:00',n:'芸人ゲスト（撮影・録音禁止）',p:'体育館'},
+    {t:'11:00',n:'カレーとナン 販売開始（異文化カフェ）',p:'2号館2階 食堂'},
+    {t:'12:00',n:'ラブレター大作戦 放送',p:'1号館'},
+    {t:'12:10',e:'13:40',n:'ダンスサークル POMP',p:'体育館'},
+    {t:'13:50',e:'15:50',n:'軽音楽部',p:'体育館'},
+    {t:'16:00',n:'ラブレター大作戦 放送',p:'1号館'},
+    {t:'16:00',e:'17:00',n:'ビンゴ大会',p:'体育館'},
+  ],
+};
+const TT_NOTE={eve:'前夜祭の出店は14:00から。雨天の場合は公式サイトでお知らせします。',d1:'ビンゴカード（1枚100円）は体育館で。パンフレットには「14時〜」の記載もあるので、販売時間は会場でご確認ください。',d2:'ビンゴカード（1枚100円）は体育館で。パンフレットには「14時〜」の記載もあるので、販売時間は会場でご確認ください。'};
+
+const AREAS=[
+  {id:'outdoor',name:'1号館屋外',sub:'模擬店エリア・藤龍門を入ってすぐ'},
+  {id:'b1f',name:'1号館1階',sub:'ロビー企画・救護'},
+  {id:'b2f',name:'1号館2階',sub:'201〜211教室'},
+  {id:'cafe',name:'2号館2階 食堂',sub:'1号館2階の通路から'},
+  {id:'gym',name:'体育館',sub:'ステージ・1号館の階段から'},
+  {id:'b8',name:'8号館',sub:'こども向け'},
+  {id:'b10',name:'10号館2階',sub:'お化け屋敷'},
+  {id:'other',name:'そのほかの会場',sub:''},
+];
+const AREA_SHORT={outdoor:'屋外',b1f:'1階',b2f:'2階',cafe:'食堂',gym:'体育館',b8:'8号館',b10:'10号館',other:'他'};
+const CATS={food:['食','たべる'],goods:['買','かう'],play:['遊','あそぶ・体験'],stage:['舞','ステージ'],info:['案','案内・展示']};
+const BOTH=['d1','d2'];
+
+const BOOTHS=[
+  // ── 1号館屋外 ──
+  {id:'A1',code:'A1',area:'outdoor',cat:'food',name:'せるさー',shop:'食欲の秋！山のご馳走・鳥キノコ温うどん',ml:'せるさー',items:'鳥キノコ温うどん。秋が旬のきのこと鶏肉の出汁がきいた温かい一杯',price:'',pay:null,days:BOTH,game:true,url:'2026%e9%a3%9f%e6%ac%b2%e3%81%ae%e7%a7%8b%ef%bc%81%e5%b1%b1%e3%81%ae%e3%81%94%e9%a6%b3%e8%b5%b0%e3%83%bb%e9%b3%a5%e3%82%ad%e3%83%8e%e3%82%b3%e6%b8%a9%e3%81%86%e3%81%a9%e3%82%93/'},
+  {id:'A2',code:'A2',area:'outdoor',cat:'food',name:'アグリビジネス研究室',shop:'梅みそうどん',ml:'アグリ',items:'梅みそうどん。油っこいもののあとにお口さっぱり',price:'400〜500円（公式紹介の価格帯）',pay:false,days:BOTH,game:true,url:'2026%e6%a2%85%e3%81%bf%e3%81%9d%e3%81%86%e3%81%a9%e3%82%93/'},
+  {id:'A3',code:'A3',area:'outdoor',cat:'food',name:'たまごぼ〜ろサークル',shop:'鮮やかなベビーカステラ作戦 第2式',ml:'たまご',items:'ベビーカステラ',price:'',pay:true,days:BOTH,game:true,url:'2026%e9%ae%ae%e3%82%84%e3%81%8b%e3%81%aa%e3%83%99%e3%83%93%e3%83%bc%e3%82%ab%e3%82%b9%e3%83%86%e3%83%a9%e4%bd%9c%e6%88%a6%e7%ac%ac2%e5%bc%8f/'},
+  {id:'A4',code:'A4',area:'outdoor',cat:'food',name:'ハンドボールサークル',shop:'ハンド・デ・チュロス',ml:'ハンド',items:'チュロス・ワッフル',price:'チュロス 1個300円／2個500円\nワッフル 300円（変更の可能性あり）',pay:true,days:BOTH,game:true,url:'2026%e3%83%8f%e3%83%b3%e3%83%89%e3%83%bb%e3%83%87%e3%83%bb%e3%83%81%e3%83%a5%e3%83%ad%e3%82%b9/'},
+  {id:'A5',code:'A5',area:'outdoor',cat:'food',name:'ソフトテニス部',shop:'やきとり屋さん',ml:'ソフテニ',items:'焼き鳥（SNSへの写真掲載OK）',price:'1本100円',pay:false,days:BOTH,game:true,url:'2026%e3%82%84%e3%81%8d%e3%81%a8%e3%82%8a%e5%b1%8b%e3%81%95%e3%82%93/'},
+  {id:'A6',code:'A6',area:'outdoor',cat:'food',name:'食品学研究室',shop:'手作りカレー＆漬物の販売',ml:'食品学',items:'トマトベースのスパイスチキンカレー・クラフトコーラ・きゅうりの一本漬け・梅干し・福神漬けなどの漬物',price:'スパイスカレー 500円\nクラフトコーラ 300円\n漬物 各200〜300円',pay:true,days:BOTH,game:true,url:'2026%e6%89%8b%e4%bd%9c%e3%82%8a%e3%82%ab%e3%83%ac%e3%83%bc%ef%bc%86%e6%bc%ac%e7%89%a9%e3%81%ae%e8%b2%a9%e5%a3%b2/'},
+  {id:'A7',code:'A7',area:'outdoor',cat:'food',name:'タコカフェ',shop:'タコス・バタービール',ml:'タコカフェ',items:'タコス・バタービール',price:'タコス 500円\nバタービール 300円',pay:true,days:BOTH,game:true,url:'%e3%82%bf%e3%82%b3%e3%82%ab%e3%83%95%e3%82%a7/'},
+  {id:'A8',code:'A8',area:'outdoor',cat:'food',name:'お料理サークル',shop:'アメリカンドッグ屋さん',ml:'お料理',items:'アメリカンドッグ',price:'200円（300円に変更の可能性あり）',pay:true,days:BOTH,game:true,url:'2026%e3%82%a2%e3%83%a1%e3%83%aa%e3%82%ab%e3%83%b3%e3%83%89%e3%83%83%e3%82%b0%e5%b1%8b%e3%81%95%e3%82%93/'},
+  {id:'A9',code:'A9',area:'outdoor',cat:'food',name:'健康栄養学科有志',shop:'豚キムチ鍋の販売',ml:'栄養学科',items:'豚キムチ鍋',price:'1杯400円\n同時に2杯以上で1杯350円',pay:false,days:BOTH,game:true,url:'%e8%b1%9a%e3%82%ad%e3%83%a0%e3%83%81%e9%8d%8b%e3%81%ae%e8%b2%a9%e5%a3%b2/'},
+  {id:'A10',code:'A10',area:'outdoor',cat:'food',name:'もりプロ',shop:'ポテトを揚げようプロジェクト',ml:'もりプロ',items:'揚げたてポテト・缶ジュース',price:'ポテト 通常350円／Instagramフォローで300円\n缶ジュース 100円',note:'フォロー割引の確認方法は売り場で。',pay:true,days:BOTH,game:true,url:'2026%e3%83%9d%e3%83%86%e3%83%88%e3%82%92%e6%8f%9a%e3%81%92%e3%82%88%e3%81%86%e3%83%97%e3%83%ad%e3%82%b8%e3%82%a7%e3%82%af%e3%83%88/'},
+  {id:'B1',code:'B1',area:'outdoor',cat:'food',name:'大学事務局有志',shop:'焼きそば',ml:'事務局',items:'お祭りの定番、焼きそば',price:'500円',pay:true,days:BOTH,game:true,url:'2026%e7%84%bc%e3%81%8d%e3%81%9d%e3%81%b0/'},
+  {id:'B2',code:'B2',area:'outdoor',cat:'food',name:'学友会執行部',shop:'帰ってきた！オーシャンゼリゼ',ml:'学友会',items:'フルーツを使ったジュース・ホットドッグ',price:'300円',note:'注文する品と金額は売り場でもご確認を。',pay:true,days:BOTH,game:true,url:'%e5%b8%b0%e3%81%a3%e3%81%a6%e3%81%8d%e3%81%9f%ef%bc%81%e3%82%aa%e3%83%bc%e3%82%b7%e3%83%a3%e3%83%b3%e3%83%aa%e3%82%bc/'},
+  {id:'C1',code:'C1',area:'outdoor',cat:'goods',name:'作物学研究室',shop:'特別栽培米の販売',ml:'作物学',items:'精米・玄米',price:'各1.5kg 1,500円',pay:false,days:BOTH,game:true,url:'2026%e7%89%b9%e5%88%a5%e6%a0%bd%e5%9f%b9%e7%b1%b3%e3%81%ae%e8%b2%a9%e5%a3%b2/'},
+  {id:'C2',code:'C2',area:'outdoor',cat:'food',name:'食品微生物学研究室',shop:'微研の冷やし味噌こんにゃく',ml:'微研',items:'群馬名産のこんにゃくを、全国の味噌で食べ比べ',price:'300円',pay:true,days:BOTH,game:true,url:'2026%e5%86%b7%e3%82%84%e3%81%97%e5%91%b3%e5%99%8c%e3%81%93%e3%82%93%e3%81%ab%e3%82%83%e3%81%8f/'},
+  {id:'C3',code:'C3',area:'outdoor',cat:'food',name:'楢府ゼミ',shop:'チュロス販売',ml:'楢府ゼミ',items:'チュロス（ココア・シュガー・イチゴ・シナモン）',price:'300円',pay:true,days:BOTH,game:true},
+  {id:'C4',code:'C4',area:'outdoor',cat:'food',name:'KPAL',shop:'KPAL凍果堂',ml:'KPAL',items:'冷凍フルーツ（いちご・みかん・ブルーベリー・パイン・ミックス）',price:'各200円',pay:true,days:['eve','d1','d2'],time:'前夜祭は14:00〜',game:true,url:'kpal%e5%87%8d%e6%9e%9c%e5%a0%82/'},
+  {id:'D1',code:'D1',area:'outdoor',cat:'info',fac:true,name:'藤龍祭実行委員会',shop:'本部テント',ml:'本部',items:'総合案内・お化け屋敷のチケット販売',days:BOTH},
+  {id:'D2',code:'D2',area:'outdoor',cat:'info',name:'高崎市消防団学生分団',shop:'消防団員募集＆グッズ等配布',ml:'消防団',items:'消防団の紹介・グッズ配布',days:['d1']},
+  {id:'D3',code:'D3',area:'outdoor',cat:'play',name:'藤龍祭実行委員会',shop:'星に願いを大作戦',ml:'星に願いを',items:'企画の内容は会場でご確認ください',days:BOTH,game:true},
+  {id:'E1',code:'E1',area:'outdoor',cat:'goods',name:'犬部',shop:'犬部',ml:'犬部',items:'物販など',days:['d2'],time:'2日目の午後のみ',pay:false,game:true},
+  {id:'RB',area:'outdoor',cat:'info',name:'レッドブル',shop:'レッドブル車展示',ml:'レッドブル車',items:'車の展示・ドリンクのサンプリング',days:BOTH},
+  {id:'JSDF',area:'outdoor',cat:'play',name:'防衛省 自衛隊',shop:'体験型自衛隊説明会',items:'自衛隊制服の試着・自衛隊の説明',loc:'藤龍門の裏',days:['d1']},
+  // ── 1号館1階 ──
+  {id:'POLICE',area:'b1f',cat:'info',name:'群馬県警察 犯罪被害者支援室',shop:'犯罪被害者等支援 広報啓発',ml:'県警',items:'犯罪被害者支援の広報・啓発',days:BOTH,game:true},
+  {id:'POLA',area:'b1f',cat:'info',name:'POLA',shop:'POLA',ml:'POLA',items:'出展内容は会場でご確認ください',days:BOTH,game:true},
+  {id:'LOVE',area:'b1f',cat:'play',name:'藤龍祭実行委員会',shop:'ラブレター大作戦',ml:'ラブレター',items:'想いを書いて投函すると、名前はふせて会場で放送されます。投函場所は1号館エントランス',time:'放送 1日目 15:00／2日目 12:00・16:00',days:BOTH,game:true},
+  {id:'SPONSOR',area:'b1f',cat:'info',name:'協賛企業ブース',shop:'協賛企業ブース',ml:'協賛',items:'藤龍祭を支える協賛企業の紹介',days:BOTH,game:true},
+  {id:'ADMISSIONS',area:'b1f',cat:'info',name:'入試広報センター',shop:'入試相談',ml:'入試',items:'大学・入試の相談',days:BOTH,game:true},
+  // ── 1号館2階 ──
+  {id:'CAT',code:'206',area:'b2f',cat:'goods',name:'猫部',shop:'猫部の物販',ml:'猫部',items:'猫グッズ・ステッカー・ポストカードの販売と展示',price:'',days:BOTH,game:true},
+  {id:'LOCOMO',code:'206',area:'b2f',cat:'play',name:'解良研究室',shop:'ロコモを知ろう！みんなでロコチャレンジ',ml:'ロコモ',items:'かんたんな体力診査であなたのロコモ度を測定。パンフレットも配布',days:['d1'],note:'2日目の実施は確認中です。',pay:false,game:true,url:'2026%e3%83%ad%e3%82%b3%e3%83%a2%e3%82%92%e7%9f%a5%e3%82%8d%e3%81%86%ef%bc%81%e3%81%bf%e3%82%93%e3%81%aa%e3%81%a7%e3%83%ad%e3%82%b3%e3%83%81%e3%83%a3%e3%83%ac%e3%83%b3%e3%82%b8/'},
+  {id:'MENARD',code:'207',area:'b2f',cat:'play',name:'メナード化粧品',shop:'ハンドケア・ストラップ作り・ガチャポン',ml:'メナード',items:'ハンドケア・ストラップ作り・ガチャポン',days:BOTH,game:true},
+  {id:'SHOOT',code:'208',area:'b2f',cat:'play',name:'狩猟サークル',shop:'射的',ml:'射的',items:'射的',price:'1回300円',pay:false,days:BOTH,game:true},
+  {id:'RYU',code:'209',area:'b2f',cat:'goods',name:'藤龍祭広報部門',shop:'りゅうりゅうくんストア',ml:'りゅうストア',items:'りゅうりゅうくんのグッズが盛りだくさん',days:BOTH,game:true},
+  {id:'CRAFT',code:'209',area:'b2f',cat:'goods',name:'ものづくりサークル',shop:'ものづくりサークル',ml:'ものづくり',items:'イラスト・ポストカード・部誌・ハンドメイド作品の展示と販売（SNS掲載OK）',price:'',pay:false,days:BOTH,game:true,url:'2026%e3%82%82%e3%81%ae%e3%81%a5%e3%81%8f%e3%82%8a%e3%82%b5%e3%83%bc%e3%82%af%e3%83%ab/'},
+  {id:'AROMA',code:'210',area:'b2f',cat:'play',name:'薬学イベントサークル',shop:'薬学を体験！アロマ・チャーム・実験！！',ml:'薬学体験',items:'アロマハンドクリームづくり・販売、アクセサリーづくり、科学実験、薬剤師体験',price:'',pay:false,days:BOTH,game:true,url:'2026%e8%96%ac%e5%ad%a6%e3%82%92%e4%bd%93%e9%a8%93%ef%bc%81%e3%82%a2%e3%83%ad%e3%83%9e%e3%83%bb%e3%83%81%e3%83%a3%e3%83%bc%e3%83%a0%e3%83%bb%e5%ae%9f%e9%a8%93%ef%bc%81%ef%bc%81/'},
+  {id:'SMASH',code:'211',area:'b2f',cat:'play',name:'スマブラ藤龍祭',shop:'スマブラ藤龍祭2026',ml:'スマブラ',items:'大乱闘スマッシュブラザーズ SPECIAL トーナメント大会。誰でも参加自由',days:BOTH,game:true,url:'2026%e3%82%b9%e3%83%9e%e3%83%96%e3%83%a9%e8%97%a4%e9%be%8d%e7%a5%ad/'},
+  {id:'INFO',code:'211',area:'b2f',cat:'play',name:'情報サークル',shop:'ゆるっとIT広場',ml:'IT広場',items:'情報サークル制作のゲームや電子工作を遊んで体験',pay:false,days:BOTH,game:true,url:'2026%e3%82%86%e3%82%8b%e3%81%a3%e3%81%a8it%e5%ba%83%e5%a0%b4/'},
+  {id:'NANBYO',area:'b2f',cat:'info',name:'群馬県難病団体連絡協議会',shop:'難病・長期慢性疾患啓発活動',ml:'難病啓発',items:'難病・慢性疾患への啓発活動や相談支援',loc:'1号館2階 通路',days:BOTH},
+  {id:'DRIVING',code:'201',area:'b2f',cat:'info',name:'柳瀬橋自動車教習所',shop:'柳瀬橋自動車教習所',ml:'柳瀬橋',items:'自動車教習所の出展',days:['d1'],game:true},
+  {id:'BEER',code:'201',area:'b2f',cat:'play',name:'ぴあサークル',shop:'ぴあサークル',ml:'ぴあ',items:'ビーズブレスレットづくり・クイズラリー・サークル紹介',days:['d2'],game:true},
+  {id:'PHOTO',code:'202',area:'b2f',cat:'play',name:'藤龍祭実行委員会',shop:'フォトスポット',ml:'フォト',items:'プラネタリウムをイメージした映え空間。休憩スペースとしても',days:BOTH,game:true,url:'2026%e3%83%95%e3%82%a9%e3%83%88%e3%82%b9%e3%83%9d%e3%83%83%e3%83%88/'},
+  {id:'ATELIER',code:'203',area:'b2f',cat:'goods',name:'放課後アトリエ',shop:'箱庭のアトリエ',ml:'アトリエ',items:'イラスト・漫画の冊子、ステッカー、アクリルキーホルダーの展示と販売',price:'',pay:false,days:BOTH,game:true,url:'%e6%94%be%e8%aa%b2%e5%be%8c%e3%82%a2%e3%83%88%e3%83%aa%e3%82%a8/'},
+  {id:'CUTE',code:'203',area:'b2f',cat:'goods',name:'チーム麻辣湯',shop:'かわいいもの屋さん',ml:'かわいい',items:'ハンドメイド作品のフリマ・ワークショップ（名前は麻辣湯ですが飲食ではありません）',price:'',pay:false,days:BOTH,game:true},
+  {id:'MAGIC',code:'204',area:'b2f',cat:'play',name:'MAGIC CLUB',shop:'地球版魔法学園',ml:'魔法学園',items:'マジックの実演・タロット占い',price:'マジック 100円\nタロット占い 300円',pay:false,days:BOTH,game:true,url:'%e5%9c%b0%e7%90%83%e7%89%88%e9%ad%94%e6%b3%95%e5%ad%a6%e5%9c%92/'},
+  {id:'KPALIN',code:'205',area:'b2f',cat:'play',name:'KPAL',shop:'KPALそうじゃないんだよな展',ml:'KPAL展',items:'ガチャゲーム・「そうじゃない」展示',pay:false,days:BOTH,game:true},
+  // ── 2号館2階 食堂 ──
+  {id:'ATARIBA',area:'cafe',cat:'food',name:'わたりば（災害復興支援学生団体）',shop:'ひとくちエール、能登へ',ml:'わたりば',items:'能登の郷土菓子「おだまき」とワッフル。能登半島・熊本地震の募金箱も設置',price:'おだまき 300円\nワッフル 400円',loc:'食堂・手前の入口側',pay:false,days:BOTH,game:true,url:'%e3%82%8f%e3%81%9f%e3%82%8a%e3%81%b0/'},
+  {id:'VSC',area:'cafe',cat:'food',name:'VSC学生スタッフ',shop:'ボラぴよのmogu moguベーカリー',ml:'VSC',items:'ウェルク高崎のクッキー・パウンドケーキ、「社会福祉法人あい」のパン。遊びの提供・展示も',price:'',pay:false,days:BOTH,game:true,url:'2026%e3%83%9c%e3%83%a9%e3%81%b4%e3%82%88%e3%81%aemogu-mogu%e3%83%99%e3%83%bc%e3%82%ab%e3%83%aa%e3%83%bc/'},
+  {id:'CONCEPT',area:'cafe',cat:'food',name:'藤龍祭実行委員会',shop:'異文化カフェ',ml:'異文化カフェ',items:'いろいろな国の料理。カレーとナンのセット、カルボナーラ・トマトのパスタ、ホットドッグ、ワッフル、揚げパン（ココア・きなこ・シュガー）、ドリンク（ファンタグレープ・カルピス・烏龍茶）',price:'カレーとナン 500円（11時〜）\nパスタ 各400円／ホットドッグ 300円\n揚げパン 300円／ワッフル 200円／ドリンク 200円',time:'カレーとナンは11:00〜',pay:true,days:BOTH,game:true,url:'2026%e7%95%b0%e6%96%87%e5%8c%96%e3%82%ab%e3%83%95%e3%82%a7/'},
+  // ── 体育館 ──
+  {id:'MUSIC',area:'gym',cat:'stage',name:'軽音楽部',shop:'軽音楽部ライブ',items:'体育館ステージのほか、2号館212講義室でも演奏',time:'1日目 10:00〜10:50／15:00〜15:50　2日目 10:00〜10:50／13:50〜15:50',days:BOTH,pay:false},
+  {id:'HSDANCE',area:'gym',cat:'stage',name:'高校ダンス部',shop:'高校ダンス部',items:'ダンスパフォーマンス',time:'1日目 11:00〜11:20',days:['d1']},
+  {id:'BERAY',area:'gym',cat:'stage',name:'特別ゲスト',shop:'Be-ray（ビレイ）',items:'X JAPANのYOSHIKIプロデュース楽曲でデビューした、avex所属の4人組ガールズボーカルグループ',time:'1日目 11:45〜12:15',days:['d1']},
+  {id:'POMP',area:'gym',cat:'stage',name:'ダンスサークルPOMP',shop:'ダンスサークルPOMP',items:'はやりの曲で体育館を盛り上げます',time:'1日目 12:20〜13:40／2日目 12:10〜13:40',days:BOTH,pay:false,url:'%e3%83%80%e3%83%b3%e3%82%b9%e3%82%b5%e3%83%bc%e3%82%af%e3%83%abpomp/'},
+  {id:'NODO',area:'gym',cat:'stage',name:'のど自慢大会',shop:'のど自慢大会',items:'オーディションを勝ち抜いた6組。1位には5,000円分のAmazonギフトカード',time:'1日目 13:50〜14:50',days:['d1'],url:'%e3%81%ae%e3%81%a9%e8%87%aa%e6%85%a2%e5%a4%a7%e4%bc%9a%ef%bc%81/'},
+  {id:'GEININ',area:'gym',cat:'stage',name:'芸人ゲスト',shop:'芸人ゲスト',items:'撮影・録音は禁止です',time:'2日目 11:00〜12:00',days:['d2']},
+  {id:'BINGO',area:'gym',cat:'play',name:'藤龍祭実行委員会',shop:'ビンゴ大会',items:'1人1枚ビンゴカードで豪華景品をねらおう',price:'ビンゴカード 1枚100円',time:'両日 16:00〜17:00',pay:false,days:BOTH,game:true,url:'2026%e3%83%93%e3%83%b3%e3%82%b4%e5%a4%a7%e4%bc%9a/'},
+  // ── 8号館・10号館・そのほか ──
+  {id:'PLAY',area:'b8',cat:'play',name:'子ども教育学科',shop:'あそびのひろば',items:'学生が自分たちで作った遊具で遊べる体験型企画。未就学児から小学生まで大歓迎',loc:'8号館（8・9号館）1階・2階',pay:false,days:BOTH,game:true,url:'2026%e3%81%82%e3%81%9d%e3%81%b3%e3%81%ae%e3%81%b2%e3%82%8d%e3%81%b0/'},
+  {id:'HAUNTED',area:'b10',cat:'play',name:'チームお化け屋敷',shop:'お化け屋敷「忘れられた廃神社」',items:'チケットは屋外の本部テント（D1）で販売',loc:'10号館2階 204〜207教室・自習室エリア',days:BOTH,game:true},
+  {id:'TAIKO',area:'other',cat:'stage',name:'和太鼓集団「舞」',shop:'和太鼓「舞」の演奏',items:'本学で歴史ある和太鼓集団。前夜祭はペンライトパフォーマンスの藤虎と共演',loc:'響和館前（バス停そば）',time:'前夜祭 18:00〜／1日目 13:00〜',days:['eve','d1'],url:'%e5%92%8c%e5%a4%aa%e9%bc%93%e9%9b%86%e5%9b%a3%e3%80%80%e8%88%9e%e3%83%bb%e8%97%a4%e8%99%8e/'},
+  {id:'HANABI',area:'other',cat:'stage',name:'藤龍祭実行委員会 花火部門',shop:'花火大会',items:'前夜祭の夜空を彩る花火。雨天の場合は公式サイトでお知らせ',time:'前夜祭 18:30〜 打ち上げ開始',days:['eve'],url:'%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%bb%e5%89%8d%e5%a4%9c%e7%a5%ad/'},
+  {id:'ENNICHI',area:'other',cat:'play',name:'藤龍祭実行委員会 企画部門',shop:'縁日',items:'キッキングスナイパー・ボール転がし・ガチャガチャ・お菓子釣り・スーパーボールすくい（景品はお菓子）',price:'ガチャガチャ 1回100円（ほかは会場で）',loc:'会場は当日ご確認ください',time:'前夜祭は14:00〜',days:['eve','d1','d2'],pay:false,game:true,url:'2026%e7%b8%81%e6%97%a5/'},
+  {id:'NAZO',area:'other',cat:'play',name:'藤龍祭謎解きフェス',shop:'藤龍祭謎解きフェス',items:'会場をめぐる謎解き企画',loc:'会場は当日ご確認ください',days:BOTH},
+  {id:'HOMECOMING',area:'other',cat:'info',name:'健康栄養学科',shop:'健康栄養学科 ホームカミングデー',items:'卒業生向けの企画',loc:'会場は当日ご確認ください',days:BOTH},
+];
+const BY={}; BOOTHS.forEach(b=>BY[b.id]=b);
+
+// 配置図（ゲームの配置図と同じ座標。x,y,w,h はキャンバスの%）
+const MAPS=[
+  {id:'outdoor',title:'1号館屋外',sub:'模擬店エリア・藤龍門を入ってすぐ',
+   deco:'<path class="path" d="M19 43.7H133M28.8 45.8V89M80 46.7V90.7"/><rect class="lawn" x="60" y="68" width="48" height="24" rx="3"/><text class="deco-t" x="84" y="81" text-anchor="middle">芝生</text>',
+   rooms:[
+    {k:'zone',id:'BLDG',label:'1号館 校舎（駐車場側）',x:2,y:2,w:96,h:10},
+    {k:'fac',id:'ENT',label:'出入口',x:2,y:19,w:8.5,h:9},
+    {b:'A10',x:12,y:16,w:7.5,h:15},{b:'A9',x:20.5,y:16,w:7.5,h:15},{b:'A8',x:29,y:16,w:7.5,h:15},{b:'A7',x:37.5,y:16,w:7.5,h:15},{b:'A6',x:46,y:16,w:7.5,h:15},{b:'A5',x:54.5,y:16,w:7.5,h:15},{b:'A4',x:63,y:16,w:7.5,h:15},{b:'A3',x:71.5,y:16,w:7.5,h:15},{b:'A2',x:80,y:16,w:7.5,h:15},{b:'A1',x:88.5,y:16,w:7.5,h:15},
+    {k:'fac',id:'GATE',label:'藤\n龍\n門',x:96.6,y:17,w:3,h:13},
+    {b:'B1',x:3,y:37,w:8,h:13},{b:'B2',x:3,y:58,w:8,h:13},
+    {b:'C1',x:22,y:53,w:8,h:13},{b:'C2',x:32,y:53,w:8,h:13},{b:'C3',x:42,y:53,w:8,h:13},{b:'C4',x:56,y:68,w:8,h:13},
+    {b:'RB',k:'zone',x:66,y:46,w:17,h:13},
+    {b:'D1',k:'fac',x:89,y:40,w:8,h:11},{b:'D2',x:89,y:53,w:8,h:11},{b:'D3',x:89,y:66,w:8,h:11},
+    {b:'E1',x:28,y:77,w:8,h:13},
+    {k:'fac',id:'FS1',label:'飲食\nスペース',x:3,y:84,w:18,h:10},{k:'fac',id:'FS2',label:'飲食\nスペース',x:66,y:77,w:13,h:10},
+   ]},
+  {id:'b1f',title:'1号館1階',sub:'ロビー企画・救護・AED',
+   rooms:[
+    {k:'fac',id:'STAIRS',label:'階段\n↑2階へ',x:4,y:18,w:7,h:13},{k:'fac',id:'WC1',label:'女子\nトイレ',x:15,y:18,w:6,h:10},{k:'fac',id:'EV',label:'EV',x:15,y:30,w:6,h:8},{k:'fac',id:'AED',label:'AED',x:3,y:33,w:6,h:7},
+    {k:'zone',id:'R1',label:'控室',x:22,y:18,w:8,h:20},{k:'fac',id:'AID',label:'救護\n（保健室）',x:31,y:18,w:9,h:20},
+    {k:'zone',id:'R2',label:'印刷室',x:51,y:18,w:6,h:20},{k:'zone',id:'R3',label:'第2\n会議室',x:58,y:18,w:9,h:20},{k:'zone',id:'R4',label:'入試広報\nセンター',x:68,y:18,w:9,h:20},{k:'fac',id:'HQ',label:'藤龍祭\n実行委員会',x:80,y:18,w:16,h:20},
+    {k:'zone',id:'NOENTRY',label:'関係者以外立入禁止',x:40,y:40,w:56,h:20},{k:'zone',id:'OFF',label:'事務室',x:33,y:62,w:58,h:29},
+    {b:'POLICE',x:9,y:42,w:11,h:13},{b:'POLA',x:22,y:42,w:10,h:13},{b:'LOVE',x:16,y:58,w:16,h:12},{b:'SPONSOR',x:6,y:73,w:9,h:17},{b:'ADMISSIONS',x:22,y:74,w:9,h:13},
+    {k:'fac',id:'WCL',label:'トイレ',x:1.5,y:53,w:4,h:11},{k:'fac',id:'WCM',label:'男子\nトイレ',x:92,y:81,w:4.5,h:10},{k:'fac',id:'ENT1',label:'出入口（自動扉）',x:13,y:93,w:22,h:5},
+   ]},
+  {id:'b2f',title:'1号館2階',sub:'上段 206〜211／下段 201〜205',
+   deco:'<text class="deco-t" x="14" y="62">⇐ 食堂側（2号館）</text>',
+   rooms:[
+    {k:'fac',id:'ST2W',label:'階段',x:3,y:19,w:6,h:13},{k:'fac',id:'WC2W',label:'女子\nトイレ',x:10,y:23,w:4.5,h:9},{k:'fac',id:'EV2',label:'EV',x:9,y:36,w:5,h:8},
+    {b:'CAT',x:15.5,y:26,w:11,h:10},{b:'LOCOMO',x:15.5,y:37,w:11,h:10},{b:'MENARD',x:28.5,y:26,w:11,h:21},{b:'SHOOT',x:41.5,y:26,w:11,h:21},{b:'RYU',x:54.5,y:26,w:11,h:10},{b:'CRAFT',x:54.5,y:37,w:11,h:10},{b:'AROMA',x:67.5,y:26,w:11,h:21},{b:'SMASH',x:80.5,y:26,w:11,h:10},{b:'INFO',x:80.5,y:37,w:11,h:10},
+    {b:'NANBYO',x:3,y:48,w:10,h:12},
+    {b:'DRIVING',x:19.5,y:70,w:13,h:11},{b:'BEER',x:19.5,y:82,w:13,h:11},{b:'PHOTO',x:34.5,y:70,w:13,h:23},{b:'ATELIER',x:49.5,y:70,w:13,h:11},{b:'CUTE',x:49.5,y:82,w:13,h:11},{b:'MAGIC',x:64.5,y:70,w:13,h:23},{b:'KPALIN',x:79.5,y:70,w:13,h:23},
+    {k:'zone',id:'VOID',label:'吹き抜け',x:3,y:72,w:13,h:20},
+    {k:'fac',id:'ST2E',label:'階段',x:94,y:65,w:4.5,h:13},{k:'fac',id:'WC2M',label:'男子\nトイレ',x:94,y:82,w:4.5,h:9},
+   ]},
+  {id:'cafe',title:'2号館2階 食堂',sub:'1号館2階の通路からつながっています',
+   rooms:[
+    {b:'VSC',x:7,y:23,w:37,h:29},{b:'ATARIBA',x:7,y:64,w:37,h:19},{b:'CONCEPT',x:52,y:23,w:36,h:60},
+    {k:'zone',id:'COUNTER',label:'食堂\nカウンター',x:90,y:20,w:7,h:65},{k:'fac',id:'CE1',label:'入口（手前）',x:9,y:89,w:20,h:7},{k:'fac',id:'CE2',label:'入口（奥）',x:73,y:89,w:17,h:7},{k:'zone',id:'VEND',label:'自販機',x:44,y:89,w:24,h:7},
+   ]},
+  {id:'gym',title:'体育館',sub:'出入口は1号館の階段から',
+   rooms:[
+    {k:'zone',id:'BACK',label:'バックパネル',x:24,y:3,w:48,h:5},{k:'fac',id:'STAGE',label:'ステージ',x:24,y:9,w:48,h:14},{k:'zone',id:'MACH',label:'機械',x:76,y:3,w:18,h:20},
+    {k:'zone',id:'AUD',label:'観客席（パイプ椅子）',x:5,y:27,w:80,h:66},{k:'zone',id:'PRIO',label:'優先席\n（シート席）',x:36,y:29,w:22,h:18},
+    {k:'fac',id:'GENT',label:'出\n入\n口',x:87,y:44,w:6,h:16},{k:'zone',id:'HALL',label:'ホール\n↓1号館の\n階段から',x:87,y:62,w:11,h:30},
+   ]},
+  {id:'all',title:'会場全体',sub:'建物ごとの見どころ'},
+];
+const MAP_LABEL={outdoor:'屋外',b1f:'1号館1階',b2f:'1号館2階',cafe:'食堂',gym:'体育館',all:'全体'};
+
+// ── utils ──
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function jstNow(){ try{ return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Tokyo'})) }catch(e){ return new Date() } }
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const dayFor=d=>DAYS.find(x=>x.date===ymd(d));
+function defaultDay(){ const now=jstNow(); const t=dayFor(now); if(t) return t.key; return ymd(now)<DAYS[0].date?'eve':'d2' }
+
+const state={day:defaultDay(),cat:'all',q:'',map:'outdoor',sel:null,ttDay:null};
+state.ttDay=state.day;
+
+// ── wisteria ──
+(function(){
+  const svg=document.getElementById('wisteria'); if(!svg) return;
+  const rc=[{x:22,l:78},{x:58,l:52},{x:96,l:90},{x:140,l:60},{x:188,l:84},{x:236,l:48},{x:282,l:92},{x:326,l:62},{x:366,l:80},{x:396,l:46}];
+  let out='';
+  rc.forEach((r,i)=>{
+    out+='<g class="rc" style="--ox:'+r.x+'px;--d:-'+(i*0.7).toFixed(1)+'s">';
+    out+='<path d="M'+r.x+' 0 q1 '+(r.l/2)+' 0 '+r.l+'" stroke="var(--take-deep)" stroke-width="1" fill="none"/>';
+    for(let y=5;y<r.l;y+=6.2){
+      const f=y/r.l, s=Math.max(1.6,5.2*(1-f)+1.4), dx=((y/6.2|0)%2?-1:1)*(3.2*(1-f*.4));
+      const col=f<.3?'var(--fuji-deep)':f<.65?'var(--fuji)':'var(--fuji-light)';
+      out+='<ellipse cx="'+(r.x+dx).toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="'+s.toFixed(1)+'" ry="'+(s*.72).toFixed(1)+'" fill="'+col+'" opacity=".92"/>';
+    }
+    out+='</g>';
+  });
+  svg.innerHTML=out;
+})();
+
+// ── days ──
+(function(){
+  const today=dayFor(jstNow());
+  document.getElementById('days').innerHTML=DAYS.map(d=>'<div class="day'+(today&&today.key===d.key?' today':'')+'"><div class="n">'+d.label+'</div><div class="d">'+d.md+'<small>'+d.dow+'</small></div><div class="h">'+d.open+'〜'+d.close+'</div>'+(today&&today.key===d.key?'<span class="today-lbl">きょう</span>':'')+'</div>').join('');
+})();
+
+// ── timetable ──
+function renderTT(){
+  const tabs=document.getElementById('tt-tabs');
+  tabs.innerHTML=DAYS.map(d=>'<button class="tab" role="tab" type="button" data-day="'+d.key+'" aria-selected="'+(state.ttDay===d.key)+'">'+d.label+'<br><small>'+d.md+'（'+d.dow+'）</small></button>').join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{state.ttDay=b.dataset.day;renderTT()}));
+  const now=jstNow(), today=dayFor(now), t=hm(now), isToday=today&&today.key===state.ttDay;
+  const list=TT[state.ttDay].slice().sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:0);
+  document.getElementById('tt').innerHTML=list.map(e=>{
+    let cls='';
+    if(isToday){ if(e.e? (e.t<=t&&t<e.e) : (e.t<=t && t<addMin(e.t,30))) cls='live'; else if((e.e||addMin(e.t,30))<=t) cls='past'; }
+    return '<li class="'+cls+'"><span class="t">'+e.t+(e.e?'〜'+e.e:'〜')+'</span><span>'+esc(e.n)+(e.p?'<span class="p">'+esc(e.p)+'</span>':'')+'</span></li>';
+  }).join('');
+  document.getElementById('tt-note').textContent=TT_NOTE[state.ttDay]||'';
+}
+function addMin(t,m){ const [h,mm]=t.split(':').map(Number); const x=h*60+mm+m; return pad((x/60|0)%24)+':'+pad(x%60) }
+
+// ── now ──
+function updateNow(){
+  const now=jstNow(), today=dayFor(now), t=hm(now);
+  let status='', items=[], sub='';
+  if(today){
+    const tt=TT[today.key].slice().sort((a,b)=>a.t<b.t?-1:1);
+    if(t<today.open){ status='きょうは'+today.label+'。'+today.open+'に始まります'; items=tt.slice(0,3); }
+    else if(t<today.close){
+      status=today.label+' 開催中（'+today.close+'まで）';
+      const live=tt.filter(e=>e.e? (e.t<=t&&t<e.e) : (e.t<=t&&t<addMin(e.t,30))).map(e=>Object.assign({live:true},e));
+      const next=tt.filter(e=>e.t>t).slice(0,2);
+      items=live.concat(next);
+      sub=today.key==='eve'?'花火は18:30から打ち上げ開始。出店は19:00まで。':'出店は17:00まで。体育館は1号館の階段から。';
+    } else {
+      status='きょうの'+today.label+'は終了しました。ありがとうございました';
+      const nx=DAYS[DAYS.indexOf(today)+1];
+      if(nx) items=[{t:nx.md+'（'+nx.dow+'）',n:nx.label+' '+nx.open+'開場'}];
+      if(today.key==='eve') sub='帰りのバスは健大 20:10発が最終です。';
+    }
+  } else {
+    const first=new Date(DAYS[0].date+'T00:00:00');
+    if(now<first){ const d=Math.ceil((first-now)/86400000); status='前夜祭まで あと'+d+'日'; items=[{t:'10.16（金）',n:'前夜祭 14:00〜19:00・花火 18:30〜'},{t:'10.17・18',n:'本祭 10:00〜17:00'}]; }
+    else { status='藤龍祭2026は終了しました。ご来場ありがとうございました'; }
+  }
+  document.getElementById('now-status').textContent=status;
+  document.getElementById('now-list').innerHTML=items.map(e=>'<li class="'+(e.live?'live':'')+'"><span class="t">'+(e.live?'いま ':'')+esc(e.t)+(e.e&&!e.live?'〜':'')+'</span><span>'+esc(e.n)+(e.p?' <small style="color:var(--ink-2)">'+esc(e.p)+'</small>':'')+'</span></li>').join('');
+  document.getElementById('now-sub').textContent=sub;
+}
+
+// ── map ──
+function textLines(x,y,w,h,lines){
+  const total=lines.reduce((a,l)=>a+l.fs*1.18,0);
+  let cy=y+h/2-total/2; let out='';
+  for(const l of lines){ cy+=l.fs; out+='<text x="'+(x+w/2).toFixed(1)+'" y="'+cy.toFixed(1)+'" text-anchor="middle" font-size="'+l.fs.toFixed(2)+'"'+(l.b?' font-weight="800"':'')+'>'+esc(l.t)+'</text>'; cy+=l.fs*.18; }
+  return out;
+}
+function fitFs(text,w,max,min){ const n=Math.max(1,[...text].length); return Math.max(min,Math.min(max,(w-1.2)/n/1.0)) }
+function renderMap(){
+  const m=MAPS.find(x=>x.id===state.map);
+  document.getElementById('map-title').textContent=m.title;
+  document.getElementById('map-sub').textContent=m.sub;
+  const host=document.getElementById('map-host');
+  const tabs=document.getElementById('map-tabs');
+  tabs.innerHTML=MAPS.map(x=>'<button class="map-tab" role="tab" type="button" data-map="'+x.id+'" aria-selected="'+(state.map===x.id)+'">'+MAP_LABEL[x.id]+'</button>').join('');
+  tabs.querySelectorAll('.map-tab').forEach(b=>b.addEventListener('click',()=>{state.map=b.dataset.map;state.sel=null;renderMap()}));
+  document.getElementById('map-zoom').style.visibility=m.id==='all'?'hidden':'visible';
+  if(m.id==='all'){
+    host.innerHTML='<ul class="all-list">'+[
+      ['1号館屋外','模擬店A〜E列・本部テント（D1）・飲食スペース2か所・レッドブル車展示。藤龍門を入ってすぐ'],
+      ['藤龍門の裏','防衛省 自衛隊の体験型説明会（1日目のみ）'],
+      ['1号館1階','ロビー企画（県警・POLA・ラブレター・協賛・入試）、救護（保健室）、AED'],
+      ['1号館2階','201〜211教室の企画。通路に難病啓発ブース'],
+      ['2号館2階','食堂（異文化カフェ・VSC・わたりば）。212講義室で軽音楽部の演奏'],
+      ['体育館','ステージ企画。1号館の階段から入場'],
+      ['8号館','あそびのひろば（子ども教育学科）。8・9号館'],
+      ['10号館2階','お化け屋敷「忘れられた廃神社」。チケットは本部テントで'],
+      ['響和館前','和太鼓「舞」（17日 13:00〜）。バス停のそば'],
+      ['駐車場','一般の方も利用可。第2駐車場の赤枠は関係者用'],
+    ].map(r=>'<li><b>'+r[0]+'</b><span>'+r[1]+'</span></li>').join('')+'</ul><p class="note" style="padding:0 12px 12px">公式の「健大全体マップ」「駐車場マップ」は <a href="'+O+'%e8%97%a4%e9%be%8d%e7%a5%ad%e3%83%bb%e6%9c%ac%e7%a5%ad/" target="_blank" rel="noopener">本祭ページ ↗</a> にあります。</p>';
+    document.getElementById('map-bar').innerHTML='<span class="hint">建物ごとの案内です</span>';
+    return;
+  }
+  let s='<svg viewBox="0 0 160 98" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(m.title)+'の配置図"><rect class="bg" x="0" y="0" width="160" height="98"/>'+(m.deco||'');
+  for(const r of m.rooms){
+    const b=r.b?BY[r.b]:null; const k=r.k||(b?(b.fac?'fac':'stall'):'zone');
+    const x=r.x*1.6,y=r.y*.98,w=r.w*1.6,h=r.h*.98, id=r.b||r.id;
+    const lines=[];
+    if(b&&b.code&&k!=='zone'){ lines.push({t:b.code,fs:Math.min(4.6,fitFs(b.code,w,4.6,2.6)),b:true}); }
+    const label=r.label||(b?(b.ml||b.shop):'');
+    if(label){ for(const ln of label.split('\n')){ lines.push({t:ln,fs:fitFs(ln,w,(b&&!b.code)?3.2:2.5,1.6)}); } }
+    s+='<g class="room '+k+(state.sel===id?' sel':'')+'" data-id="'+esc(id)+'" tabindex="0" role="button" aria-label="'+esc(b?(b.shop+'（'+b.name+'）'):label.replace(/\n/g,''))+'"><rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="1.2"/>'+textLines(x,y,w,h,lines)+'</g>';
+  }
+  s+='</svg>';
+  host.innerHTML=s;
+  host.querySelectorAll('.room').forEach(g=>{
+    const pick=()=>{state.sel=g.dataset.id;renderMap()};
+    g.addEventListener('click',pick);
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+  });
+  const bar=document.getElementById('map-bar');
+  if(state.sel){
+    const b=BY[state.sel]; const r=m.rooms.find(r=>(r.b||r.id)===state.sel);
+    if(b){ bar.innerHTML='<span class="sel">'+(b.code?'<b>'+esc(b.code)+'</b> ':'')+esc(b.shop)+'</span><button class="btn primary" type="button" id="map-go">詳細へ</button>'; document.getElementById('map-go').addEventListener('click',()=>goCard(b.id)); }
+    else { bar.innerHTML='<span class="sel">'+esc((r&&r.label||'').replace(/\n/g,''))+'</span>'; }
+  } else bar.innerHTML='<span class="hint">ブースをタップすると、ここに名前が出ます</span>';
+}
+document.getElementById('map-zoom').addEventListener('click',()=>{const f=document.getElementById('map-frame');f.classList.toggle('zoom');document.getElementById('map-zoom').textContent=f.classList.contains('zoom')?'もどす':'拡大'});
+function showOnMap(id){
+  const m=MAPS.find(m=>m.rooms&&m.rooms.some(r=>(r.b||r.id)===id)); if(!m) return;
+  state.map=m.id; state.sel=id; renderMap();
+  document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function goCard(id){
+  renderList(); const el=document.getElementById('b-'+id); if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+
+// ── list ──
+function dayTag(b){
+  const d=b.days;
+  if(d.length===2&&d.includes('d1')&&d.includes('d2')) return '';
+  if(d.length===3) return '前夜祭も';
+  if(d.length===1) return {eve:'前夜祭のみ',d1:'1日目のみ',d2:'2日目のみ'}[d[0]];
+  if(d.includes('eve')&&d.includes('d1')) return '前夜祭・1日目';
+  return d.map(k=>DAYS.find(x=>x.key===k).label).join('・');
+}
+function card(b,off){
+  const area=AREAS.find(a=>a.id===b.area);
+  const code=b.code?'<span class="code'+(/^\d/.test(b.code)?' room':'')+'">'+esc(b.code)+'</span>':'<span class="code none">'+esc(AREA_SHORT[b.area]||'他')+'</span>';
+  const tags=[];
+  if(off) tags.push('<span class="tag day">この日はお休み</span>');
+  const dt=dayTag(b); if(dt) tags.push('<span class="tag day">'+dt+'</span>');
+  if(b.time) tags.push('<span class="tag time">'+esc(b.time)+'</span>');
+  if(b.loc) tags.push('<span class="tag loc">'+esc(b.loc)+'</span>');
+  if(b.pay===true) tags.push('<span class="tag ok">PayPay可</span>'); else if(b.pay===false) tags.push('<span class="tag">PayPay不可</span>');
+  if(b.price==='') tags.push('<span class="tag">価格は売り場で確認</span>');
+  if(b.game) tags.push('<span class="tag">ゲームのスタンプ対象</span>');
+  const onMap=MAPS.some(m=>m.rooms&&m.rooms.some(r=>(r.b||r.id)===b.id));
+  const acts=[];
+  if(onMap) acts.push('<button class="btn" type="button" data-map="'+b.id+'">地図で見る</button>');
+  if(b.url) acts.push('<a class="btn" href="'+O+b.url+'" target="_blank" rel="noopener">公式の紹介 ↗</a>');
+  return '<article class="card'+(off?' off':'')+'" id="b-'+esc(b.id)+'"><div class="card-top">'+code+'<div class="titles"><div class="shop">'+esc(b.shop)+'</div><div class="org">'+esc(b.name)+(b.code&&area.id!=='outdoor'?'　'+esc(area.name)+' '+esc(b.code)+'教室':'')+'</div></div><span class="cat '+b.cat+'" title="'+CATS[b.cat][1]+'">'+CATS[b.cat][0]+'</span></div>'
+    +(b.items?'<div class="items">'+esc(b.items)+'</div>':'')
+    +(b.price?'<div class="price">'+esc(b.price)+'</div>':'')
+    +(tags.length?'<div class="meta">'+tags.join('')+'</div>':'')
+    +(b.note?'<div class="note">'+esc(b.note)+'</div>':'')
+    +(acts.length?'<div class="actions">'+acts.join('')+'</div>':'')+'</article>';
+}
+function renderList(){
+  const dayChips=document.getElementById('day-chips');
+  dayChips.innerHTML=DAYS.map(d=>'<button class="chip" type="button" data-day="'+d.key+'" aria-pressed="'+(state.day===d.key)+'">'+d.label+' '+d.md+'</button>').join('');
+  dayChips.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{state.day=c.dataset.day;renderList()}));
+  const catChips=document.getElementById('cat-chips');
+  const cats=[['all','すべて']].concat(Object.keys(CATS).map(k=>[k,CATS[k][0]+' '+CATS[k][1]]));
+  catChips.innerHTML=cats.map(c=>'<button class="chip" type="button" data-cat="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'+c[1]+'</button>').join('');
+  catChips.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{state.cat=c.dataset.cat;renderList()}));
+  const q=state.q.trim().toLowerCase();
+  const hit=b=>(state.cat==='all'||b.cat===state.cat)&&(!q||[b.shop,b.name,b.items,b.price,b.code,b.loc].join(' ').toLowerCase().includes(q));
+  let total=0, html='';
+  for(const a of AREAS){
+    const bs=BOOTHS.filter(b=>b.area===a.id&&hit(b));
+    if(!bs.length) continue;
+    const open=bs.filter(b=>b.days.includes(state.day)), off=bs.filter(b=>!b.days.includes(state.day));
+    total+=bs.length;
+    html+='<h3 class="area-h"><span class="nm">'+esc(a.name)+'</span><span class="cnt">'+(a.sub?esc(a.sub)+'・':'')+open.length+'件'+(off.length?'（お休み'+off.length+'）':'')+'</span></h3><div class="cards">'+open.map(b=>card(b,false)).join('')+off.map(b=>card(b,true)).join('')+'</div>';
+  }
+  const host=document.getElementById('list-host');
+  host.innerHTML=html||'<div class="empty">見つかりませんでした。言葉を変えて探してみてください。</div>';
+  host.querySelectorAll('[data-map]').forEach(b=>b.addEventListener('click',()=>showOnMap(b.dataset.map)));
+  const dl=DAYS.find(d=>d.key===state.day).label;
+  document.getElementById('count').textContent=total+'件（'+dl+'の表示）';
+}
+document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;renderList()});
+
+// ── to top ──
+const totop=document.getElementById('totop');
+window.addEventListener('scroll',()=>{totop.classList.toggle('show',window.scrollY>600)},{passive:true});
+totop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+renderTT(); updateNow(); renderMap(); renderList();
+setInterval(()=>{updateNow();renderTT()},60000);
+})();
+</script>
+</body>
+</html>

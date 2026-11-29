@@ -1,0 +1,16 @@
+.time-hole-entry { position:fixed; inset:0; width:100%; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; overflow:hidden; background:transparent; outline:none; }
+.time-hole-entry::backdrop { background:transparent; }
+.time-hole-entry-vortex { position:absolute; inset:-30%; display:grid; place-items:center; background:radial-gradient(ellipse, #070b19 6%, #64578a99 24%, #b1c8dc44 35%, transparent 65%); animation:time-hole-dive 1.2s ease-in both; }
+.time-hole-entry-vortex i { position:absolute; width:40%; aspect-ratio:1; border-radius:50%; border:2px solid #d9ceff99; box-shadow:0 0 28px #b8a1ff77, inset 0 0 28px #b8a1ff55; }
+.time-hole-entry-vortex i:nth-child(2) { width:60%; border-color:#b4e2d977; }
+.time-hole-entry-vortex i:nth-child(3) { width:80%; opacity:.5; }
+.time-hole-entry-dark { position:absolute; inset:0; background:#070b19; animation:time-hole-cover 1.2s ease-in both; }
+.time-flight-entry-reveal { position:absolute; inset:0; z-index:100; background:#070b19; animation:time-hole-reveal .8s ease-out both; }
+@keyframes time-hole-dive { from { opacity:0; transform:scale(.3) rotate(-18deg); } 35% { opacity:1; } to { opacity:1; transform:scale(3) rotate(20deg); } }
+@keyframes time-hole-cover { from, 50% { opacity:0; } to { opacity:1; } }
+@keyframes time-hole-reveal { from { opacity:1; } to { opacity:0; } }
+@media (prefers-reduced-motion:reduce) {
+  .time-hole-entry-vortex { display:none; }
+  .time-hole-entry-dark { animation:time-hole-reveal .25s ease-in reverse both; }
+  .time-flight-entry-reveal { animation-duration:.25s; }
+}

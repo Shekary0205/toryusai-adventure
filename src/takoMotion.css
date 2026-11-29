@@ -1,0 +1,154 @@
+.tako-sprite { position: relative; width: 100%; height: 100%; isolation: isolate; }
+.tako-sprite-beat, .tako-sprite-action { width: 100%; height: 100%; transform-origin: 50% 82%; }
+.tako-art { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 8px 8px #2c122c33); }
+.tako-art img, .tako-art canvas { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.tako-art canvas { position: absolute; inset: 0; opacity: 0; }
+.tako-art[data-rig-ready='true'] canvas { opacity: 1; }
+.tako-art[data-rig-ready='true'] img { opacity: 0; }
+.tako-sprite[data-motion='attack'] .tako-sprite-action { animation: tako-attack ease-in-out both; }
+.tako-sprite[data-motion='hurt'] .tako-sprite-action { animation: tako-hurt ease-out both; }
+@keyframes tako-attack {
+  0%, 100% { transform: translateY(0) scale(1) rotate(0); }
+  24% { transform: translateY(-5%) scale(1.08, .86) rotate(-5deg); }
+  48% { transform: translateY(12%) scale(1.12, 1.14) rotate(4deg); }
+  68% { transform: translateY(6%) scale(1.06, .96) rotate(-2deg); }
+  86% { transform: translateY(-2%) scale(.98, 1.02); }
+}
+@keyframes tako-hurt {
+  0%, 100% { transform: translateX(0) rotate(0) scale(1); filter: none; }
+  16% { transform: translate(5%, -3%) rotate(7deg) scale(.94, 1.04); filter: brightness(1.45); }
+  38% { transform: translateX(-4%) rotate(-5deg) scale(1.03, .97); }
+  61% { transform: translateX(2%) rotate(3deg); }
+  80% { transform: translateX(-1%) rotate(-1deg); }
+}
+.tako-attack-strokes { position: absolute; inset: 15% 5% -8%; pointer-events: none; }
+.tako-attack-strokes i { position: absolute; top: 18%; left: 25%; width: 5%; height: 70%; border-radius: 50%; background: linear-gradient(transparent, #f7c6a7ee, transparent); rotate: -18deg; opacity: 0; animation: tako-swish 380ms 200ms ease-out both; }
+.tako-attack-strokes i:nth-child(2) { left: 50%; rotate: 0deg; animation-delay: 230ms; }
+.tako-attack-strokes i:nth-child(3) { left: 75%; rotate: 18deg; animation-delay: 260ms; }
+@keyframes tako-swish { 15% { opacity: .9; transform: translateY(-14%) scaleY(.5); } 100% { opacity: 0; transform: translateY(22%) scaleY(1.2); } }
+.tako-hurt-star { position: absolute; top: 9%; right: 8%; color: #ffe4ad; font-size: clamp(24px, 8cqh, 44px); text-shadow: 0 0 10px #dc795c; animation: tako-hit-star 480ms ease-out both; }
+@keyframes tako-hit-star { from { opacity: 0; transform: scale(.2) rotate(-30deg); } 24% { opacity: 1; } to { opacity: 0; transform: translateY(-30%) scale(1.2) rotate(35deg); } }
+.tako-sprite[data-paused='true'] *, .tako-sprite[data-paused='true'] i { animation-play-state: paused; }
+
+/* 過去戦のUIは常にモノクロ。タコの絵だけ原色を18%残す。
+   対象までの透明な親をたどり、脇のUIツリー単位で色を落とす。
+   display:contents にはfilterが効かないため、その子を処理する。
+   戦闘フェーズでは切り替えず、召喚中もHP・問題欄の色を固定する。
+   動く層（拍マーカー、浮かぶ鬼、跳ねる召喚獣）を包む箱も同じように素通りし、
+   その中の止まった部品にだけ色落としをかける。動く層の上でフィルタを毎フレームかけ直さない。
+   素通りする箱は、自分の地や枠が無彩色のもの（拍バーは下で灰色に置き換え）。
+   墨煙はもともと無彩色なので、フィルタをかけない。 */
+.battle-screen--oni[data-past-tako='true'] { filter: none; transition: none; --tako-gray: .82; }
+:is(
+  .battle-screen--oni[data-past-tako='true'],
+  .battle-screen--oni[data-past-tako='true'] :has([data-tako-color]),
+  .battle-screen--oni[data-past-tako='true'] :is(.contents, .battle-stage, .battle-target, .battle-enemy, .summon-sprite, .summon-sprite-idle, .summon-sprite-action, .battle-commands, .battle-question-panel, .battle-beat-area, .battle-timing-slot, .battle-beat-track, [data-rhythm-marker])
+) > :not([data-tako-color]):not(:has([data-tako-color])):not(.contents, .battle-stage, .battle-target, .battle-enemy, .summon-sprite, .summon-sprite-idle, .summon-sprite-action, .battle-commands, .battle-question-panel, .battle-beat-area, .battle-timing-slot, .battle-beat-track, [data-rhythm-marker], .oni-smoke) {
+  /* 部品自身の影やぼかしは、色落としの前にかける（親ごと色を落としていた時と同じ順）。 */
+  filter: var(--past-own-filter,) grayscale(1);
+}
+.battle-screen--oni[data-past-tako='true'] .battle-enemy > img { --past-own-filter: drop-shadow(0 8px 12px #0009); }
+.battle-screen--oni[data-past-tako='true'] .summon-sprite img { --past-own-filter: drop-shadow(0 8px 9px #100b1644); }
+.battle-screen--oni[data-past-tako='true'] .battle-target:not(:has([data-tako-color])) > [class~='blur-[3px]'] { --past-own-filter: blur(3px); }
+/* フィルタを外した操作欄は、重なり順の単位だけ残す。 */
+.battle-screen--oni[data-past-tako='true'] .battle-commands { isolation: isolate; }
+/* 色落としで自分の重なり層を持った必殺ゲージは、元どおり問題欄の影の下に描く。 */
+.battle-screen--oni[data-past-tako='true'] .battle-special-gauge:not(.z-50) { position: relative; z-index: -1; }
+/* 素通りする拍バーの地と枠は、色落とし後の値（#0c0a18 と #3f3963 の灰色）。 */
+.battle-screen--oni[data-past-tako='true'] .battle-beat-track { background: #0b0b0b !important; border-color: #3d3d3d !important; }
+.battle-screen--oni[data-past-tako='true'] [data-tako-color] { filter: grayscale(var(--tako-gray)); }
+/* タコを描く canvas は --tako-gray と同じ割合で色を落として描くので、フィルタを重ねない。 */
+.battle-screen--oni[data-past-tako='true'] [data-tako-color][data-tako-muted='true'] { filter: none; }
+/* 半透明のHP欄にも、背後のタコの色を透かさない。背景を読む backdrop-filter の代わりに、
+   タコが出ている間だけ地を少し明るく、不透明に近くする。 */
+.battle-screen--oni[data-oni-tako='true'] .battle-boss-plate { background: #202020db; }
+.battle-screen--oni[data-past-summoned='true'] { animation: none; }
+.battle-screen--oni[data-oni-summon] .oni-smoke { opacity: .18; }
+/* 巨大化したタコへの追加の影処理は省き、ゲソは描き置き画像のまま動かす。 */
+
+.battle-screen--oni[data-oni-tako='true'] .oni-smoke { opacity: .18; }
+.battle-screen--oni[data-past-tako='true'] .battle-target { width: clamp(60px, calc(100cqh - 90px), 250px); height: clamp(60px, calc(100cqh - 90px), 250px); }
+.battle-screen--oni[data-past-tako='true'] .battle-enemy { width: 100%; height: 100%; }
+.battle-screen--oni[data-past-tako='true'] .battle-boss-plate { position: absolute; top: 4px; }
+/* Center combat feedback within the screen, independently of the opponent's stage height. */
+.battle-screen--oni[data-past-tako='true'] .battle-judgement-slot { position: absolute; top: 45%; left: 50%; bottom: auto; translate: -50% -50%; width: calc(100% - 24px); height: 64px; z-index: 45; }
+.battle-screen--oni[data-oni-tako='true'] .battle-target { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(118cqh, 118cqw, 700px); height: min(118cqh, 118cqw, 700px); }
+.battle-screen--oni[data-past-tako='true'] .battle-boss-plate { z-index: 25; }
+.battle-screen--oni[data-oni-tako='true'] .battle-target { transition: width 1500ms cubic-bezier(.2,.7,.2,1), height 1500ms cubic-bezier(.2,.7,.2,1), translate 1500ms cubic-bezier(.2,.7,.2,1); }
+.battle-screen--oni[data-tako-enlarged='true'] .battle-target { width: min(310cqh, 230cqw, 1400px); height: min(310cqh, 230cqw, 1400px); translate: -50% -34%; }
+.battle-screen--oni[data-oni-tako='true'] .battle-boss-plate { top: auto; bottom: 7px; right: 12px; width: min(255px, 80%); }
+.battle-screen--oni[data-past-tako='true'] .battle-question-panel { padding: 9px 12px; }
+.battle-screen--oni[data-past-tako='true'] .battle-question-text { font-size: clamp(16px, 2.2vw, 21px); }
+.battle-screen--oni[data-past-tako='true'] .battle-answer { padding-block: 8px; }
+/* Keep answer markers from rewrapping a choice and moving the opponent. */
+.battle-screen--oni[data-past-tako='true'] .battle-answer { position: relative; }
+.oni-answer-mark:not(:empty) { position: absolute; top: -7px; right: 5px; min-width: 16px; border: 1px solid #555; border-radius: 3px; background: #fff; color: #111; font-size: 10px; line-height: 14px; text-align: center; text-shadow: none; }
+.tako-battle-status { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 12px; padding: 5px 10px; color: #f7c3b5; font-size: 11px; z-index: 10; }
+.tako-battle-status strong { color: #f9e5bc; }
+.battle-screen--oni:is([data-oni-summon='dog'], [data-oni-summon='bird']) .battle-target { width: min(70cqh, 64cqw, 310px); height: min(70cqh, 64cqw, 310px); }
+.summon-sprite, .summon-sprite-idle, .summon-sprite-action { width: 100%; height: 100%; transform-origin: 50% 85%; }
+.summon-sprite img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 9px #100b1644); }
+.summon-sprite[data-kind='dog'] .summon-sprite-idle { animation: summon-dog-bob 857ms ease-in-out infinite; }
+.summon-sprite[data-kind='bird'] .summon-sprite-idle { animation: summon-bird-float 1714ms ease-in-out infinite; }
+.summon-sprite-action[data-motion='hurt'] { animation: tako-hurt 480ms ease-out both; }
+.summon-sprite-action[data-motion='attack'] { animation: tako-attack 660ms ease-in-out both; }
+.summon-sprite[data-paused='true'] * { animation-play-state: paused; }
+@keyframes summon-dog-bob { 0%, 100% { transform: translateY(0) rotate(-1.8deg) scale(1.02,.985); } 50% { transform: translateY(-5px) rotate(1.8deg) scale(.985,1.015); } }
+@keyframes summon-bird-float { 0%, 100% { transform: translateY(1px) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+
+.battle-screen--oni:is([data-oni-phase='takoSummon'], [data-oni-phase='takoRecall'], [data-oni-phase='takoDefeat'], [data-oni-phase='takoReturn']) .battle-target { visibility: hidden; }
+.battle-screen--oni:is([data-oni-phase='takoSummon'], [data-oni-phase='takoRecall'], [data-oni-phase='takoDefeat'], [data-oni-phase='takoReturn']) .battle-commands { opacity: .68; }
+.battle-screen--oni:is([data-oni-phase='takoSummon'], [data-oni-phase='takoRecall'], [data-oni-phase='takoDefeat'], [data-oni-phase='takoReturn']) .battle-boss-plate { opacity: .2; }
+.tako-handoff { position: absolute; inset: 0; z-index: 35; pointer-events: none; color: #fff3dd; --actor-size: min(118cqh, 118cqw, 700px); }
+.tako-handoff:not([data-kind='tako']) { --actor-size: min(66cqh, 62cqw, 290px); }
+.tako-handoff-previous { width: min(62cqh, 58cqw, 260px) !important; height: min(62cqh, 58cqw, 260px) !important; animation: summon-guest-farewell 800ms ease both; }
+@keyframes summon-guest-farewell { 0% { opacity: 1; transform: none; } 35% { opacity: .85; transform: translateY(-8%) rotate(-7deg); } 100% { opacity: 0; transform: translateY(20%) scale(.3); } }
+.tako-handoff-actor { position: absolute; top: 48%; left: 50%; width: var(--actor-size); height: var(--actor-size); translate: -50% -50%; }
+.tako-handoff-oni { width: clamp(60px, 38cqh, 180px); height: clamp(60px, 38cqh, 180px); z-index: 4; transition: transform 1300ms cubic-bezier(.25,.1,.25,1), opacity 900ms ease; will-change: transform, opacity; }
+.tako-handoff-oni > img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px #0009); }
+.tako-handoff-tako { opacity: 0; z-index: 3; }
+.tako-handoff[data-cue='call'] .tako-handoff-oni { animation: tako-oni-call 700ms ease both; }
+
+.tako-handoff:is([data-cue='ink'], [data-cue='arrive']) .tako-handoff-oni { transform: translate(calc(var(--actor-size) * -.43), -6%) scale(.86) rotate(-2deg); }
+.tako-handoff:is([data-cue='arrive'], [data-cue='leave'], [data-cue='ready']) .tako-handoff-tako { opacity: 1; animation: tako-rise 1000ms cubic-bezier(.2,.8,.3,1.2) both; }
+.tako-handoff[data-cue='leave'] .tako-handoff-oni { animation: tako-oni-exit 2000ms cubic-bezier(.33,0,.4,1) both; }
+.tako-handoff[data-cue='ready'] .tako-handoff-oni { opacity: 0; transform: translate(calc(var(--actor-size) * -.49), -28%) scale(.83) rotate(2deg); }
+@keyframes tako-oni-call { 50% { transform: translateY(-2%) rotate(-.6deg); } }
+@keyframes tako-rise { from { opacity: 0; transform: translateY(42%) scale(.12,.05) rotate(-24deg); } 65% { opacity: 1; transform: translateY(-9%) scale(1.2,1.12) rotate(5deg); } to { opacity: 1; transform: none; } }
+@keyframes tako-oni-exit {
+  0% { opacity: 1; filter: blur(0); transform: translate(calc(var(--actor-size) * -.43), -6%) scale(.86) rotate(-2deg); }
+  35% { opacity: .85; filter: blur(.4px); transform: translate(calc(var(--actor-size) * -.45), -11%) scale(.86) rotate(-.5deg); }
+  70% { opacity: .38; filter: blur(2px); transform: translate(calc(var(--actor-size) * -.47), -20%) scale(.85) rotate(1deg); }
+  100% { opacity: 0; filter: blur(6px); transform: translate(calc(var(--actor-size) * -.49), -28%) scale(.83) rotate(2deg); }
+}
+.tako-handoff-portal { position: absolute; left: 50%; top: 66%; width: calc(var(--actor-size) * 1.2); height: calc(var(--actor-size) * .26); translate: -50% -50%; opacity: 0; border-radius: 50%; background: radial-gradient(ellipse, #0c0816 12%, #282030 47%, #c185aa70 67%, transparent 74%); }
+.tako-handoff-portal i { position: absolute; inset: -30% 4%; border: 3px solid #efd2b699; border-radius: 50%; }
+.tako-handoff-portal i:nth-child(2) { inset: -65% -15%; border-color: #9f80b399; }
+.tako-handoff-portal i:nth-child(3) { inset: -100% -30%; border-color: #d7977d77; }
+.tako-handoff[data-cue='ink'] .tako-handoff-portal { animation: tako-ink-open 650ms ease-out both; }
+.tako-handoff:is([data-cue='arrive'], [data-cue='leave']) .tako-handoff-portal { animation: tako-ink-burst 1400ms ease-out both; }
+@keyframes tako-ink-open { from { opacity: 0; transform: scale(.1); } to { opacity: 1; transform: scale(1.1); } }
+@keyframes tako-ink-burst { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(2.3,1.8); } }
+.tako-handoff-burst { position: absolute; inset: 0; opacity: 0; background: repeating-conic-gradient(from 12deg at 50% 44%, #f9d6b733 0 5deg, transparent 5deg 24deg); mask-image: radial-gradient(ellipse, #000 0, transparent 70%); }
+.tako-handoff[data-cue='arrive'] .tako-handoff-burst { animation: tako-stage-flash 950ms ease-out both; }
+@keyframes tako-stage-flash { 15% { opacity: .8; transform: scale(.9); } to { opacity: 0; transform: scale(1.4); } }
+.tako-handoff-copy { position: absolute; z-index: 6; bottom: 6px; left: 50%; translate: -50% 0; width: min(94%, 680px); padding: 8px 14px; text-align: center; background: linear-gradient(90deg, transparent, #14101dda 15% 85%, transparent); text-shadow: 0 2px 6px #000; }
+.tako-handoff-copy strong { display: block; font-size: clamp(15px, 4.8cqh, 25px); font-weight: 900; color: #f9d6b4; }
+.tako-handoff-copy p { margin: 4px 0 0; font-size: clamp(10px, 3cqh, 13px); line-height: 1.6; }
+.tako-handoff-skip { position: absolute; z-index: 6; right: 10px; top: 8px; padding: 9px 12px; border: 1px solid #e0c6aa44; border-radius: 20px; background: #14101d88; color: #d7c9c0; font-size: 10px; pointer-events: auto; }
+.tako-handoff-skip:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.tako-handoff[data-returning='true'] .tako-handoff-oni { opacity: 0; animation: none; transform: none; }
+.tako-handoff[data-returning='true'] .tako-handoff-tako { opacity: 1; animation: none; }
+.tako-handoff[data-returning='true']:is([data-cue='ink'], [data-cue='arrive'], [data-cue='ready']) .tako-handoff-tako { animation: tako-retreat 850ms ease-in both; }
+.tako-handoff[data-returning='true']:is([data-cue='arrive'], [data-cue='ready']) .tako-handoff-oni { opacity: 1; animation: tako-oni-return 900ms ease-out both; }
+@keyframes tako-retreat { to { opacity: 0; transform: translateY(35%) scale(.15,.05) rotate(15deg); } }
+@keyframes tako-oni-return { from { opacity: 0; filter: blur(5px); transform: translate(-4%, -15%) scale(.94) rotate(-2deg); } to { opacity: 1; filter: blur(0); transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .battle-screen--oni[data-past-tako='true'] { transition: none; }
+  .battle-screen--oni[data-past-tako='true'] .battle-target, .tako-sprite *, .tako-handoff *, .summon-sprite * { animation: none !important; transition: none !important; }
+  .tako-handoff-previous { display: none; }
+  .tako-attack-strokes, .tako-hurt-star { display: none; }
+  .tako-sprite[data-motion='hurt'] .tako-art { opacity: .72; }
+  .tako-handoff[data-cue='leave'] .tako-handoff-oni { opacity: 0; }
+  .tako-handoff[data-returning='true']:is([data-cue='arrive'], [data-cue='ready']) .tako-handoff-tako { opacity: 0; }
+}

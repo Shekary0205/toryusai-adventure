@@ -1,0 +1,73 @@
+.indoor-chapter {
+  position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: auto; color: #fff5df;
+  background: radial-gradient(ellipse at 50% 40%, #605679 0%, #283e37 58%, #142b24 100%);
+  animation: indoor-chapter-in 450ms ease-out both;
+}
+.indoor-chapter::backdrop { background: #142b24; }
+.indoor-chapter-doors { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.indoor-chapter-door {
+  position: absolute; inset-block: 0; width: 50%; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 68px, #d6bf9130 69px 70px),
+    repeating-linear-gradient(0deg, #143c2be8 0 108px, #d6bf9140 109px 110px);
+  border-inline: 1px solid #e2c99566;
+}
+.indoor-chapter-door--left { left: 0; }
+.indoor-chapter-door--right { right: 0; }
+.indoor-chapter--opening .indoor-chapter-door--left { animation: indoor-door-left 1400ms ease-in-out both; }
+.indoor-chapter--opening .indoor-chapter-door--right { animation: indoor-door-right 1400ms ease-in-out both; }
+.indoor-chapter-scene {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100%; gap: clamp(12px, 2.4dvh, 22px); padding: 36px 20px;
+  text-align: center; overflow: hidden; animation: indoor-chapter-rise 900ms 200ms ease-out both;
+}
+.indoor-chapter-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .15em; color: #d6d6b8; }
+.indoor-chapter-eyebrow span { margin-inline: 10px; color: #e5c996; }
+.indoor-chapter-ornament { font-size: 19px; letter-spacing: .25em; color: #dfc695; }
+.indoor-chapter h1 { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; font-size: clamp(23px, 5vw, 34px); font-weight: 700; line-height: 1.8; letter-spacing: .1em; text-shadow: 0 3px 20px #0008; }
+.indoor-chapter h1 strong { display: block; font-size: clamp(46px, 10vw, 78px); line-height: 1.35; color: #ffe5ad; }
+.indoor-chapter-caption { font-size: 13px; letter-spacing: .1em; color: #e4dfed; }
+.indoor-chapter-party { display: flex; align-items: end; justify-content: center; gap: 12px; padding-block: 8px; }
+.indoor-chapter-party img { width: clamp(64px, 15vw, 116px); height: clamp(78px, 18dvh, 146px); object-fit: contain; filter: drop-shadow(0 5px 12px #0005); }
+.indoor-chapter-party img:nth-child(2) { width: clamp(84px, 19vw, 140px); height: clamp(102px, 22dvh, 174px); }
+.indoor-chapter-destination { font-size: 11px; letter-spacing: .18em; color: #c7d8c9; }
+.indoor-chapter button { min-height: 44px; padding: 10px 28px; border-radius: 999px; border: 1px solid #f1d3a577; background: #fff4d911; color: #ffedc7; font-size: 13px; font-weight: 700; }
+.indoor-chapter button:hover:not(:disabled) { background: #fff4d926; }
+.indoor-chapter button:disabled { cursor: wait; }
+.indoor-chapter button:focus-visible { outline: 2px solid #ffe4a9; outline-offset: 4px; }
+.indoor-switcher-guide { position: relative; outline: 3px solid #f5b301; outline-offset: 3px; box-shadow: 0 0 28px #f5b30155; }
+.indoor-switch-target { outline: 2px solid #b36d00; outline-offset: -2px; background: #fff0bd !important; color: #614113 !important; }
+.indoor-map-tutorial { border-bottom: 1px solid #d8c397; background: #fffaf0; color: #3b493a; padding: 14px 20px 16px; }
+.indoor-map-tutorial h2 { font-weight: 900; font-size: 18px; color: #3b684b; margin: 4px 0; }
+.indoor-map-tutorial p { font-size: 13px; line-height: 1.75; }
+.indoor-map-tutorial small { display: block; color: #756747; font-size: 11px; margin-top: 5px; }
+.indoor-booth-guide { background: #fff6d9; border-bottom: 1px solid #e2c47b; }
+@keyframes indoor-chapter-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes indoor-chapter-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes indoor-door-left { to { transform: translateX(-100%); } }
+@keyframes indoor-door-right { to { transform: translateX(100%); } }
+@media (max-height: 550px) {
+  .indoor-chapter-scene { gap: 8px; padding-block: 20px; }
+  .indoor-chapter-ornament, .indoor-chapter-party { display: none; }
+  .indoor-map-tutorial { padding-block: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .indoor-chapter, .indoor-chapter * { animation: none !important; }
+  .indoor-chapter--opening .indoor-chapter-door { display: none; }
+  .indoor-guide-marker { animation: none !important; }
+}
+
+/* Cover the departure scene before revealing the prepared indoor map. */
+.indoor-chapter[data-phase='fadeIn'] { background: transparent; }
+.indoor-chapter[data-phase='fadeIn']::backdrop { background: transparent; }
+.indoor-chapter[data-phase='fadeIn'] > .indoor-chapter-scene,
+.indoor-chapter[data-phase='fadeIn'] > .indoor-chapter-doors { visibility: hidden; }
+.indoor-chapter-fade { position: fixed; inset: 0; z-index: 1; background: #101914; }
+.indoor-chapter[data-phase='fadeOut'] .indoor-chapter-fade { animation: indoor-scene-darken 650ms ease-in-out both; }
+.indoor-chapter[data-phase='fadeIn'] .indoor-chapter-fade { animation: indoor-scene-reveal 850ms ease-in-out both; }
+@keyframes indoor-scene-darken { from { opacity: 0; } to { opacity: 1; } }
+@keyframes indoor-scene-reveal { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .indoor-chapter[data-phase] .indoor-chapter-fade { animation: indoor-scene-darken 200ms ease-in-out both !important; }
+  .indoor-chapter[data-phase='fadeIn'] .indoor-chapter-fade { animation: indoor-scene-reveal 200ms ease-in-out both !important; }
+}

@@ -1,0 +1,48 @@
+/* The ring attack is anchored to the actual enemy; the original battlefield stays visible. */
+.star-ring-stage { position: absolute; left: 50%; top: 50%; width: clamp(154px, calc(100% + 100px), 350px); aspect-ratio: 1; translate: -50% -50%; z-index: 18; pointer-events: none; color: #ffe3a4; }
+.star-ring-stage[data-verdict='miss'] .star-ring-burst { stroke: #ff978a; }
+.star-ring-tap { position: absolute; inset: 6%; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; cursor: pointer; touch-action: manipulation; }
+.star-ring-tap:focus-visible { outline: 2px dashed #ffe3a4; outline-offset: -4px; }
+.star-ring-label { position: absolute; bottom: 6%; left: 50%; translate: -50% 0; padding: 4px 12px; border: 1px solid #e9c69266; border-radius: 20px; color: #fff0c5; background: #20192fe6; font-size: clamp(9px, 2vw, 12px); font-weight: 900; letter-spacing: .1em; white-space: nowrap; box-shadow: 0 3px 12px #08041477; }
+.star-ring-stage[data-verdict='miss'] .star-ring-label { color: #ffb5a6; }
+.star-ring-stage:is([data-verdict='perfect'], [data-verdict='good']) .star-ring-label { color: #b8f5d2; }
+.star-command-slot { position: absolute; inset: 0; z-index: 2; }
+.star-inline-commands { display: flex; flex-direction: column; justify-content: center; height: 100%; gap: 6px; }
+.star-dodge-action { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 9px 12px; border: 1.5px solid #e1c1ff; border-radius: 11px; background: linear-gradient(115deg, #7657a5, #423051); color: #fff2d7; box-shadow: 0 3px 0 #241632, inset 0 1px 0 #ead5ff22; cursor: pointer; touch-action: manipulation; }
+.star-dodge-action strong { font-size: clamp(13px, 3.6vw, 19px); font-weight: 900; }
+.star-dodge-action > span { font-size: 10px; white-space: nowrap; }
+.star-dodge-action > small { font-size: 8px; white-space: nowrap; color: #ddcfe9; }
+.star-dodge-action[aria-disabled='true'] { cursor: default; border-color: #aa95bc77; }
+.star-dodge-action:focus-visible { outline: 2px solid #ffe3a4; outline-offset: 3px; }
+.star-dodge-action:active:not([aria-disabled='true']) { transform: translateY(1px); }
+.star-inline-commands:is([data-verdict='perfect'], [data-verdict='good']) .star-dodge-action { border-color: #c5f8d9; color: #d0ffe3; background: linear-gradient(110deg, #325d59, #34304e); }
+.star-inline-commands[data-verdict='miss'] .star-dodge-action { border-color: #e5a193; background: linear-gradient(110deg, #713c47, #47304e); }
+.star-inline-status { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; color: #d2c6df; line-height: 1.4; min-height: 14px; }
+.star-ring-progress { display: flex; gap: 5px; flex: none; }
+.star-ring-progress i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #a28bbd; }
+.star-ring-progress [data-value='active'] { background: #e4c4ff; box-shadow: 0 0 6px #dac0ff88; }
+.star-ring-progress :is([data-value='perfect'], [data-value='good']) { background: #adf1c7; border-color: #adf1c7; }
+.star-ring-progress [data-value='miss'] { background: #e49d91; border-color: #e49d91; }
+.battle-screen[data-star-live='true'] .battle-question-panel { position: relative; z-index: 21; }
+.battle-screen[data-star-live='true'] .battle-target { animation-play-state: paused !important; }
+.star-ring-stage[data-paused='true'] * { animation-play-state: paused !important; }
+.battle-screen[data-department='external'] { background: radial-gradient(ellipse at 50% 24%, #4a356b, #13101f 76%); }
+.dept-battle-status { position: relative; z-index: 12; display: flex; align-items: center; justify-content: center; gap: 12px; margin: 10px 12px 0; color: #ead3b2; font-size: 10px; min-height: 16px; }
+.dept-battle-status small { color: #c3b4cb; font-size: 9px; }
+.dept-battle-status[data-reversed='true'] > span { color: #ffdc92; }
+.battle-beat-track[data-perfect-layout='edges'] { border-color: #d6aa6580 !important; box-shadow: inset 0 0 16px #e9ba5f0a, 0 0 12px #d3a16411; }
+@keyframes star-edge-arrive { from { opacity: .2; filter: brightness(2); } to { opacity: 1; filter: none; } }
+@media (max-height: 700px) {
+  .star-inline-commands { gap: 4px; }
+  .star-dodge-action { padding: 6px 9px; }
+  .star-inline-status { font-size: 8px; }
+  .star-ring-label { bottom: 11%; padding: 2px 8px; font-size: 8px; }
+  .dept-battle-status { margin-top: 4px; gap: 7px; font-size: 9px; }
+  .dept-battle-status small { font-size: 8px; }
+}
+@media (max-width: 360px) { .star-dodge-action small { font-size: 7px; } .battle-timing-zone > span { font-size: 7px; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .star-ring-stage *, .battle-timing-zone--edge { animation: none !important; }
+  .star-ring-burst { display: none; }
+  /* The shrinking ring carries timing information and remains visible. */
+}
