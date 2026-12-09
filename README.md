@@ -8,6 +8,15 @@
 
 <!-- スクリーンショットを docs/screenshots/ に置いて、ここに 2〜3 枚並べる -->
 
+<p>
+  <img src="docs/screenshots/map.png" alt="会場マップ（1号館屋外の模擬店エリア）" width="600">
+</p>
+<p>
+  <img src="docs/screenshots/stamp-book.png" alt="スタンプ帳" width="200">
+  <img src="docs/screenshots/battle-intro.png" alt="お料理サークルのバトル導入画面" width="200">
+  <img src="docs/screenshots/quiz-battle.png" alt="KPALのクイズバトル画面" width="200">
+</p>
+
 ## 見どころ
 
 - **出展を「覚える」仕掛け**：各ブースの紹介をクイズにし、ビートに合わせて答えるタイミング判定（PERFECT / GOOD）とコンボで、楽しみながら出展内容が頭に残るようにした。バトルに勝利すると一定確率でキャラクターが仲間になり、一緒に旅を続けることができる。様々な学生団体のキャラクターが出てくるため、仲間目当てで複数回プレイする学生が多く、反復学習を生み出展内容が記憶にのこる設計となっている。
